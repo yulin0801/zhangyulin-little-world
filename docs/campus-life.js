@@ -1,3 +1,4 @@
+import {mountCampusWalls} from './campus-wall.js?v=1.0';
 import {campusConferences} from './campus-conferences.js?v=1.0';
 
 const campusRoot = '#/life/campus';
@@ -103,35 +104,56 @@ function activityLink(activity) {
   </article>`;
 }
 
-function lifeCover(entries, index) {
-  const entry = entries[index];
-  const photo = entry.activity.photos[entry.index];
-  return `<button type="button" class="campus-cover-photo" ${photoTarget(entry.activity, entry.index)}>
-    <img src="${escapeHtml(photo.thumb)}" alt="" decoding="async" draggable="false">
-  </button>`;
+function wallEntries() {
+  const groups = campusActivities.map(activity => {
+    const photos = activity.photos.map((photo, index) => ({activity, photo, index})).filter(entry => !entry.photo.isMaterial);
+    const cover = photos.findIndex(entry => entry.index === activity.cover);
+    if (cover > 0) photos.unshift(photos.splice(cover, 1)[0]);
+    return photos;
+  });
+  const entries = [];
+  for (let row = 0; groups.some(group => row < group.length); row++) {
+    for (const group of groups) if (group[row]) entries.push(group[row]);
+  }
+  return entries;
 }
 
-function lifeEntries() {
-  return campusActivities.flatMap(activity => activity.photos.map((_, index) => ({activity, index})));
+function photoWall(scope) {
+  const entries = wallEntries();
+  const compact = scope === 'life';
+  const visible = compact ? entries.slice(0, 4) : entries;
+  const angles = [-3, 2, -1, 3, 1, -2];
+  return `<div class="campus-wall-wrap${compact ? ' campus-wall-compact' : ''}">
+    <div class="campus-wall-tools">
+      <p>拖动照片右上角可自由摆放，轻点照片可放大。</p>
+      <button type="button" data-wall-reset hidden>恢复初始摆放</button>
+    </div>
+    <p class="sr-only" id="wall-keys-${scope}">键盘可用方向键移动照片，按回车查看大图。</p>
+    <div class="campus-wall-board" data-campus-wall="${scope}" role="group" aria-label="可自由摆放的校园照片墙">
+      ${visible.map(({activity, photo, index}, n) => `<div class="campus-wall-slot">
+        <button type="button" class="campus-wall-card" ${photoTarget(activity, index)} data-wall-key="${escapeHtml(photo.src)}"
+          aria-describedby="wall-keys-${scope}" style="--wall-angle:${angles[n % angles.length]}deg">
+          <img src="${escapeHtml(photo.thumb)}" width="${photo.width}" height="${photo.height}" alt="" loading="${n < 4 ? 'eager' : 'lazy'}" decoding="async" draggable="false">
+          <span class="campus-wall-caption">${escapeHtml(photo.caption)}</span>
+          <span class="campus-wall-grip" data-wall-grip aria-hidden="true"></span>
+        </button>
+      </div>`).join('')}
+    </div>
+  </div>`;
 }
 
 export function campusLifePortal() {
-  const entries = lifeEntries();
-  const center = entries[0].activity.cover ?? 0;
-  return `<article class="life-portal">
-    <div class="life-portal-image life-campus-preview" data-campus-preview="all" data-campus-index="${center}" role="group" aria-label="校园活动照片预览">
-      <div data-campus-frame>${lifeCover(entries, center)}</div>
-      ${controls(center, entries.length)}
-    </div>
-    <div><a class="life-campus-link" href="${campusRoot}"><h2>校园生活</h2><span>校园活动与照片合集 ↗</span></a></div>
+  return `<article class="life-portal campus-wall-portal">
+    ${photoWall('life')}
+    <div><a class="life-campus-link" href="${campusRoot}"><h2>校园生活</h2><span>进入照片墙 ↗</span></a></div>
   </article>`;
 }
 
 export function mountCampusPreviews(root) {
+  mountCampusWalls(root);
   for (const preview of root.querySelectorAll('[data-campus-preview]')) {
-    const all = preview.dataset.campusPreview === 'all';
-    const activity = all ? null : getCampusActivity(preview.dataset.campusPreview);
-    const entries = all ? lifeEntries() : activity.photos;
+    const activity = getCampusActivity(preview.dataset.campusPreview);
+    const entries = activity.photos;
     if (entries.length < 2) continue;
     const frame = preview.querySelector('[data-campus-frame]');
     const position = preview.querySelector('output');
@@ -139,10 +161,10 @@ export function mountCampusPreviews(root) {
       const index = wrap(Number(preview.dataset.campusIndex) + delta, entries.length);
       const restore = frame.contains(document.activeElement);
       preview.dataset.campusIndex = String(index);
-      frame.innerHTML = all ? lifeCover(entries, index) : fanLeaves(activity, index);
+      frame.innerHTML = fanLeaves(activity, index);
       position.textContent = `${index + 1} / ${entries.length}`;
       if (restore) {
-        const active = all ? frame.querySelector('button') : frame.querySelector(`[data-campus-photo="${index}"]`);
+        const active = frame.querySelector(`[data-campus-photo="${index}"]`);
         active.focus({preventScroll:true});
       }
     }
@@ -177,7 +199,11 @@ function indexPage() {
   return `<section class="page campus-page">
     <a class="back-link" href="#/life">← 返回生活足迹</a>
     <header class="campus-heading"><h1 tabindex="-1">校园生活</h1><p>${campusActivities.length} 个活动</p></header>
-    <div class="campus-albums">${[swimActivity, conferenceGroup].map(activityLink).join('')}</div>
+    <nav class="campus-wall-albums" aria-label="活动合集"><span>活动合集</span>
+      <a href="${campusRoot}/${swimActivity.id}">${escapeHtml(swimActivity.title)} ↗</a>
+      <a href="${campusRoot}/conferences">参加会议 ↗</a>
+    </nav>
+    ${photoWall('campus')}
   </section>`;
 }
 
