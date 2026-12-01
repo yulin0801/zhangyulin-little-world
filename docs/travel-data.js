@@ -1750,6 +1750,84 @@ export const travelCities = [
             "location": "深圳 / 深圳之眼"
           }
         ]
+      },
+      {
+        "id": "destination-04-album-05",
+        "name": "深圳湾公园",
+        "photos": [
+          {
+            "id": "sz-202611-bay-01",
+            "thumbnail": "assets/travel/destination-04/sz-202611-bay-01-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-bay-01-large.webp",
+            "width": 2048,
+            "height": 1152,
+            "location": "深圳 / 深圳湾公园"
+          },
+          {
+            "id": "sz-202611-bay-02",
+            "thumbnail": "assets/travel/destination-04/sz-202611-bay-02-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-bay-02-large.webp",
+            "width": 1713,
+            "height": 2048,
+            "location": "深圳 / 深圳湾公园"
+          },
+          {
+            "id": "sz-202611-bay-03",
+            "thumbnail": "assets/travel/destination-04/sz-202611-bay-03-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-bay-03-large.webp",
+            "width": 1536,
+            "height": 2048,
+            "location": "深圳 / 深圳湾公园"
+          },
+          {
+            "id": "sz-202611-bay-04",
+            "thumbnail": "assets/travel/destination-04/sz-202611-bay-04-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-bay-04-large.webp",
+            "width": 1536,
+            "height": 2048,
+            "location": "深圳 / 深圳湾公园"
+          },
+          {
+            "id": "sz-202611-bay-05",
+            "thumbnail": "assets/travel/destination-04/sz-202611-bay-05-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-bay-05-large.webp",
+            "width": 1536,
+            "height": 2048,
+            "location": "深圳 / 深圳湾公园"
+          },
+          {
+            "id": "sz-202611-bay-06",
+            "thumbnail": "assets/travel/destination-04/sz-202611-bay-06-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-bay-06-large.webp",
+            "width": 1536,
+            "height": 2048,
+            "location": "深圳 / 深圳湾公园"
+          },
+          {
+            "id": "sz-202611-bay-07",
+            "thumbnail": "assets/travel/destination-04/sz-202611-bay-07-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-bay-07-large.webp",
+            "width": 2048,
+            "height": 1536,
+            "location": "深圳 / 深圳湾公园"
+          },
+          {
+            "id": "sz-202611-bay-08",
+            "thumbnail": "assets/travel/destination-04/sz-202611-bay-08-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-bay-08-large.webp",
+            "width": 2048,
+            "height": 1536,
+            "location": "深圳 / 深圳湾公园"
+          },
+          {
+            "id": "sz-202611-bay-09",
+            "thumbnail": "assets/travel/destination-04/sz-202611-bay-09-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-bay-09-large.webp",
+            "width": 1536,
+            "height": 2048,
+            "location": "深圳 / 深圳湾公园"
+          }
+        ]
       }
     ]
   },
