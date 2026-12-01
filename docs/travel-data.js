@@ -1728,6 +1728,14 @@ export const travelCities = [
             "width": 2048,
             "height": 1152,
             "location": "深圳"
+          },
+          {
+            "id": "travel-shenzhen-cityscape",
+            "thumbnail": "assets/travel/travel-shenzhen-cityscape-thumb.webp",
+            "large": "assets/travel/travel-shenzhen-cityscape-large.webp",
+            "width": 2048,
+            "height": 1365,
+            "location": "深圳"
           }
         ]
       },
@@ -4281,6 +4289,75 @@ export const travelCities = [
             "width": 1536,
             "height": 2048,
             "location": "鄂尔多斯 / 敖包"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "destination-30",
+    "name": "宜春",
+    "cover": "assets/travel/travel-yichun-02-thumb.webp",
+    "albums": [
+      {
+        "id": "destination-30-album-01",
+        "name": "宜春",
+        "photos": [
+          {
+            "id": "travel-yichun-02",
+            "thumbnail": "assets/travel/travel-yichun-02-thumb.webp",
+            "large": "assets/travel/travel-yichun-02-large.webp",
+            "width": 2048,
+            "height": 1365,
+            "location": "宜春"
+          },
+          {
+            "id": "travel-yichun-03",
+            "thumbnail": "assets/travel/travel-yichun-03-thumb.webp",
+            "large": "assets/travel/travel-yichun-03-large.webp",
+            "width": 1365,
+            "height": 2048,
+            "location": "宜春"
+          },
+          {
+            "id": "travel-yichun-04",
+            "thumbnail": "assets/travel/travel-yichun-04-thumb.webp",
+            "large": "assets/travel/travel-yichun-04-large.webp",
+            "width": 2048,
+            "height": 1365,
+            "location": "宜春"
+          },
+          {
+            "id": "travel-yichun-05",
+            "thumbnail": "assets/travel/travel-yichun-05-thumb.webp",
+            "large": "assets/travel/travel-yichun-05-large.webp",
+            "width": 1365,
+            "height": 2048,
+            "location": "宜春"
+          },
+          {
+            "id": "travel-yichun-06",
+            "thumbnail": "assets/travel/travel-yichun-06-thumb.webp",
+            "large": "assets/travel/travel-yichun-06-large.webp",
+            "width": 1365,
+            "height": 2048,
+            "location": "宜春"
+          },
+          {
+            "id": "travel-yichun-07",
+            "thumbnail": "assets/travel/travel-yichun-07-thumb.webp",
+            "large": "assets/travel/travel-yichun-07-large.webp",
+            "width": 1365,
+            "height": 2048,
+            "location": "宜春"
+          },
+          {
+            "id": "travel-yichun-08",
+            "thumbnail": "assets/travel/travel-yichun-08-thumb.webp",
+            "large": "assets/travel/travel-yichun-08-large.webp",
+            "width": 1536,
+            "height": 2048,
+            "location": "宜春"
           }
         ]
       }
