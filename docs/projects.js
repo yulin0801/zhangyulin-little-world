@@ -557,6 +557,7 @@ export const projects={
     "title": "需求如何成为线路？数字平台介入社区出行服务的需求转译与媒介化协同生产——以北京含章园站点巴士为例",
     "tone": "cream",
     "conference": "中国新闻史学会新闻传播思想史专业委员会2026学术年会",
+    "presentation": "assets/documents/刘子叶、张渝琳、朱莹.pptx",
     "previewImage": "assets/readers/research/bus-demand-2026/page-002.webp",
     "fullTitle": "需求如何成为线路？数字平台介入社区出行服务的需求转译与媒介化协同生产——以北京含章园站点巴士为例"
   }

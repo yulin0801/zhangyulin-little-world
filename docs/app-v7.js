@@ -62,6 +62,7 @@ function projectContent(p,isDialog=false){
  return `<header class="detail-heading">
    <span class="card-kind">${e(p.type||'论文')}</span>
    <${titleTag} tabindex="-1"${isDialog?' id="paper-dialog-title"':''}${p.language?` lang="${e(p.language)}"`:''}>${e(p.title)}</${titleTag}>
+   ${p.presentation?`<a class="text-link" href="${e(p.presentation)}" download>下载年会汇报 PPT（.pptx）</a>`:''}
  </header><div class="reader-layout"><section class="document-reader" aria-label="作品全文阅读">
    <div class="document-tabs" aria-label="选择文稿">${(reader?.docs||[]).map((doc,index)=>`<button type="button" data-document="${index}" aria-pressed="${index===reader.documentIndex}">${e(doc.title)}<span>${doc.pages.length} 页</span></button>`).join('')}</div>
    <div id="reader-body">${reader?readerBody():'<p>暂无正文。</p>'}</div>

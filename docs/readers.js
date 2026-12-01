@@ -1566,6 +1566,158 @@ export const readers={
             "page": 18
           }
         ]
+      },
+      {
+        "id": "bus-demand-2026-slides",
+        "title": "年会汇报 PPT",
+        "kind": "slides",
+        "note": "完整演示文稿",
+        "pages": [
+          {
+            "src": "assets/readers/research/bus-demand-2026/slide-001.webp",
+            "width": 1728,
+            "height": 1152,
+            "page": 1
+          },
+          {
+            "src": "assets/readers/research/bus-demand-2026/slide-002.webp",
+            "width": 1728,
+            "height": 1152,
+            "page": 2
+          },
+          {
+            "src": "assets/readers/research/bus-demand-2026/slide-003.webp",
+            "width": 1728,
+            "height": 1152,
+            "page": 3
+          },
+          {
+            "src": "assets/readers/research/bus-demand-2026/slide-004.webp",
+            "width": 1728,
+            "height": 1152,
+            "page": 4
+          },
+          {
+            "src": "assets/readers/research/bus-demand-2026/slide-005.webp",
+            "width": 1728,
+            "height": 1152,
+            "page": 5
+          },
+          {
+            "src": "assets/readers/research/bus-demand-2026/slide-006.webp",
+            "width": 1728,
+            "height": 1152,
+            "page": 6
+          },
+          {
+            "src": "assets/readers/research/bus-demand-2026/slide-007.webp",
+            "width": 1728,
+            "height": 1152,
+            "page": 7
+          },
+          {
+            "src": "assets/readers/research/bus-demand-2026/slide-008.webp",
+            "width": 1728,
+            "height": 1152,
+            "page": 8
+          },
+          {
+            "src": "assets/readers/research/bus-demand-2026/slide-009.webp",
+            "width": 1728,
+            "height": 1152,
+            "page": 9
+          },
+          {
+            "src": "assets/readers/research/bus-demand-2026/slide-010.webp",
+            "width": 1728,
+            "height": 1152,
+            "page": 10
+          },
+          {
+            "src": "assets/readers/research/bus-demand-2026/slide-011.webp",
+            "width": 1728,
+            "height": 1152,
+            "page": 11
+          },
+          {
+            "src": "assets/readers/research/bus-demand-2026/slide-012.webp",
+            "width": 1728,
+            "height": 1152,
+            "page": 12
+          },
+          {
+            "src": "assets/readers/research/bus-demand-2026/slide-013.webp",
+            "width": 1728,
+            "height": 1152,
+            "page": 13
+          },
+          {
+            "src": "assets/readers/research/bus-demand-2026/slide-014.webp",
+            "width": 1728,
+            "height": 1152,
+            "page": 14
+          },
+          {
+            "src": "assets/readers/research/bus-demand-2026/slide-015.webp",
+            "width": 1728,
+            "height": 1152,
+            "page": 15
+          },
+          {
+            "src": "assets/readers/research/bus-demand-2026/slide-016.webp",
+            "width": 1728,
+            "height": 1152,
+            "page": 16
+          },
+          {
+            "src": "assets/readers/research/bus-demand-2026/slide-017.webp",
+            "width": 1728,
+            "height": 1152,
+            "page": 17
+          },
+          {
+            "src": "assets/readers/research/bus-demand-2026/slide-018.webp",
+            "width": 1728,
+            "height": 1152,
+            "page": 18
+          },
+          {
+            "src": "assets/readers/research/bus-demand-2026/slide-019.webp",
+            "width": 1728,
+            "height": 1152,
+            "page": 19
+          },
+          {
+            "src": "assets/readers/research/bus-demand-2026/slide-020.webp",
+            "width": 1728,
+            "height": 1152,
+            "page": 20
+          },
+          {
+            "src": "assets/readers/research/bus-demand-2026/slide-021.webp",
+            "width": 1728,
+            "height": 1152,
+            "page": 21
+          },
+          {
+            "src": "assets/readers/research/bus-demand-2026/slide-022.webp",
+            "width": 1728,
+            "height": 1152,
+            "page": 22
+          },
+          {
+            "src": "assets/readers/research/bus-demand-2026/slide-023.webp",
+            "width": 1728,
+            "height": 1152,
+            "page": 23
+          },
+          {
+            "src": "assets/readers/research/bus-demand-2026/slide-024.webp",
+            "width": 1728,
+            "height": 1152,
+            "page": 24
+          }
+        ]
       }
     ]
   }
