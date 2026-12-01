@@ -3936,6 +3936,147 @@ export const travelCities = [
         ]
       }
     ]
+  },
+  {
+    "id": "destination-29",
+    "name": "鄂尔多斯",
+    "cover": "assets/travel/ordos-20240629-02-thumb.webp",
+    "albums": [
+      {
+        "id": "destination-29-album-01",
+        "name": "鄂尔多斯",
+        "photos": [
+          {
+            "id": "ordos-20240629-01",
+            "thumbnail": "assets/travel/ordos-20240629-01-thumb.webp",
+            "large": "assets/travel/ordos-20240629-01-large.webp",
+            "width": 2048,
+            "height": 1536,
+            "location": "鄂尔多斯"
+          },
+          {
+            "id": "ordos-20240629-02",
+            "thumbnail": "assets/travel/ordos-20240629-02-thumb.webp",
+            "large": "assets/travel/ordos-20240629-02-large.webp",
+            "width": 2048,
+            "height": 1536,
+            "location": "鄂尔多斯"
+          },
+          {
+            "id": "ordos-20240629-03",
+            "thumbnail": "assets/travel/ordos-20240629-03-thumb.webp",
+            "large": "assets/travel/ordos-20240629-03-large.webp",
+            "width": 2048,
+            "height": 1536,
+            "location": "鄂尔多斯"
+          },
+          {
+            "id": "ordos-20240629-04",
+            "thumbnail": "assets/travel/ordos-20240629-04-thumb.webp",
+            "large": "assets/travel/ordos-20240629-04-large.webp",
+            "width": 2048,
+            "height": 1536,
+            "location": "鄂尔多斯"
+          },
+          {
+            "id": "ordos-20240629-05",
+            "thumbnail": "assets/travel/ordos-20240629-05-thumb.webp",
+            "large": "assets/travel/ordos-20240629-05-large.webp",
+            "width": 2048,
+            "height": 1536,
+            "location": "鄂尔多斯"
+          },
+          {
+            "id": "ordos-20240629-06",
+            "thumbnail": "assets/travel/ordos-20240629-06-thumb.webp",
+            "large": "assets/travel/ordos-20240629-06-large.webp",
+            "width": 2048,
+            "height": 1536,
+            "location": "鄂尔多斯"
+          },
+          {
+            "id": "ordos-20240629-07",
+            "thumbnail": "assets/travel/ordos-20240629-07-thumb.webp",
+            "large": "assets/travel/ordos-20240629-07-large.webp",
+            "width": 2048,
+            "height": 1536,
+            "location": "鄂尔多斯"
+          },
+          {
+            "id": "ordos-20240629-08",
+            "thumbnail": "assets/travel/ordos-20240629-08-thumb.webp",
+            "large": "assets/travel/ordos-20240629-08-large.webp",
+            "width": 2048,
+            "height": 1542,
+            "location": "鄂尔多斯"
+          },
+          {
+            "id": "ordos-20240629-09",
+            "thumbnail": "assets/travel/ordos-20240629-09-thumb.webp",
+            "large": "assets/travel/ordos-20240629-09-large.webp",
+            "width": 2048,
+            "height": 1542,
+            "location": "鄂尔多斯"
+          },
+          {
+            "id": "ordos-20240629-10",
+            "thumbnail": "assets/travel/ordos-20240629-10-thumb.webp",
+            "large": "assets/travel/ordos-20240629-10-large.webp",
+            "width": 1536,
+            "height": 2048,
+            "location": "鄂尔多斯"
+          },
+          {
+            "id": "ordos-20240629-11",
+            "thumbnail": "assets/travel/ordos-20240629-11-thumb.webp",
+            "large": "assets/travel/ordos-20240629-11-large.webp",
+            "width": 1536,
+            "height": 2048,
+            "location": "鄂尔多斯"
+          },
+          {
+            "id": "ordos-20240629-12",
+            "thumbnail": "assets/travel/ordos-20240629-12-thumb.webp",
+            "large": "assets/travel/ordos-20240629-12-large.webp",
+            "width": 1536,
+            "height": 2048,
+            "location": "鄂尔多斯"
+          },
+          {
+            "id": "ordos-20240629-13",
+            "thumbnail": "assets/travel/ordos-20240629-13-thumb.webp",
+            "large": "assets/travel/ordos-20240629-13-large.webp",
+            "width": 2042,
+            "height": 2041,
+            "location": "鄂尔多斯"
+          },
+          {
+            "id": "ordos-20240629-14",
+            "thumbnail": "assets/travel/ordos-20240629-14-thumb.webp",
+            "large": "assets/travel/ordos-20240629-14-large.webp",
+            "width": 2048,
+            "height": 2047,
+            "location": "鄂尔多斯"
+          },
+          {
+            "id": "ordos-20240629-15",
+            "thumbnail": "assets/travel/ordos-20240629-15-thumb.webp",
+            "large": "assets/travel/ordos-20240629-15-large.webp",
+            "width": 2048,
+            "height": 2048,
+            "location": "鄂尔多斯"
+          },
+          {
+            "id": "ordos-20240629-16",
+            "thumbnail": "assets/travel/ordos-20240629-16-thumb.webp",
+            "large": "assets/travel/ordos-20240629-16-large.webp",
+            "width": 1536,
+            "height": 2048,
+            "location": "鄂尔多斯"
+          }
+        ]
+      }
+    ]
   }
 ];
 

@@ -1,5 +1,5 @@
-import {travelData} from './travel-data.js?v=29.2';
-import {mountGlobe} from './travel-globe.js?v=10.0';
+import {travelData} from './travel-data.js?v=29.3';
+import {mountGlobe} from './travel-globe.js?v=10.1';
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cities=travelData.cities||[];
