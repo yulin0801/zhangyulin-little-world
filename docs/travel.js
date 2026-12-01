@@ -1,4 +1,4 @@
-import {travelData} from './travel-data.js?v=29.4';
+import {travelData} from './travel-data.js?v=29.5';
 import {mountGlobe} from './travel-globe.js?v=10.1';
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -37,7 +37,7 @@ function albumFilter(city,selection){
 }
 
 function photoButton(photo,index,cls='travel-photo',group='gallery'){
-  return `<button type="button" class="${cls}" style="aspect-ratio:${photo.width}/${photo.height}" data-travel-photo="${index}" data-photo-group="${group}" aria-label="查看${esc(locationOf(photo))}的照片"><img src="${esc(photo.thumbnail||photo.large)}" alt="${esc(locationOf(photo))}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async"><span>${esc(locationOf(photo))}</span></button>`;
+  return `<button type="button" class="${cls}" style="aspect-ratio:${photo.width}/${photo.height}" data-travel-photo="${index}" data-photo-group="${group}" aria-label="查看${esc(photo.alt||locationOf(photo)+'的照片')}"><img src="${esc(photo.thumbnail||photo.large)}" alt="${esc(photo.alt||locationOf(photo))}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async"><span>${esc(locationOf(photo))}</span></button>`;
 }
 function buildRiver(){
   const perCity=cities.map(city=>{const photos=allPhotos(city);const step=Math.max(1,Math.floor(photos.length/5));return photos.filter((_,i)=>i%step===0).slice(0,5);});

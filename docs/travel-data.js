@@ -371,11 +371,12 @@ export const travelCities = [
           },
           {
             "id": "photo-0037",
-            "thumbnail": "assets/travel/destination-02/destination-02-album-02/photo-0037-thumb.webp",
-            "large": "assets/travel/destination-02/destination-02-album-02/photo-0037-large.webp",
-            "width": 1800,
-            "height": 1192,
-            "location": "北京 / 北京野生动物园"
+            "thumbnail": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-01-thumb.webp",
+            "large": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-01.webp",
+            "width": 2048,
+            "height": 1356,
+            "location": "北京 / 北京野生动物园",
+            "alt": "林间观光车旁的熊"
           },
           {
             "id": "photo-0038",
@@ -416,6 +417,123 @@ export const travelCities = [
             "width": 1192,
             "height": 1800,
             "location": "北京 / 北京野生动物园"
+          },
+          {
+            "id": "bj-wildlife-02",
+            "thumbnail": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-02-thumb.webp",
+            "large": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-02.webp",
+            "width": 2048,
+            "height": 1356,
+            "location": "北京 / 北京野生动物园",
+            "alt": "迎面走来的棕熊"
+          },
+          {
+            "id": "bj-wildlife-03",
+            "thumbnail": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-03-thumb.webp",
+            "large": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-03.webp",
+            "width": 2048,
+            "height": 1356,
+            "location": "北京 / 北京野生动物园",
+            "alt": "树荫下并肩走过的大象"
+          },
+          {
+            "id": "bj-wildlife-04",
+            "thumbnail": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-04-thumb.webp",
+            "large": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-04.webp",
+            "width": 2048,
+            "height": 1356,
+            "location": "北京 / 北京野生动物园",
+            "alt": "池塘对岸的草地与绿树"
+          },
+          {
+            "id": "bj-wildlife-05",
+            "thumbnail": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-05-thumb.webp",
+            "large": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-05.webp",
+            "width": 2048,
+            "height": 1356,
+            "location": "北京 / 北京野生动物园",
+            "alt": "站起身举爪的熊"
+          },
+          {
+            "id": "bj-wildlife-06",
+            "thumbnail": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-06-thumb.webp",
+            "large": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-06.webp",
+            "width": 2048,
+            "height": 1356,
+            "location": "北京 / 北京野生动物园",
+            "alt": "低头行走的犀牛"
+          },
+          {
+            "id": "bj-wildlife-07",
+            "thumbnail": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-07-thumb.webp",
+            "large": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-07.webp",
+            "width": 1356,
+            "height": 2048,
+            "location": "北京 / 北京野生动物园",
+            "alt": "结伴走过的斑马"
+          },
+          {
+            "id": "bj-wildlife-08",
+            "thumbnail": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-08-thumb.webp",
+            "large": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-08.webp",
+            "width": 1356,
+            "height": 2048,
+            "location": "北京 / 北京野生动物园",
+            "alt": "水边树下的火烈鸟"
+          },
+          {
+            "id": "bj-wildlife-09",
+            "thumbnail": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-09-thumb.webp",
+            "large": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-09.webp",
+            "width": 2048,
+            "height": 1365,
+            "location": "北京 / 北京野生动物园",
+            "alt": "靠近围栏的鸵鸟"
+          },
+          {
+            "id": "bj-wildlife-10",
+            "thumbnail": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-10-thumb.webp",
+            "large": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-10.webp",
+            "width": 2048,
+            "height": 1365,
+            "location": "北京 / 北京野生动物园",
+            "alt": "游客给鹿喂胡萝卜"
+          },
+          {
+            "id": "bj-wildlife-11",
+            "thumbnail": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-11-thumb.webp",
+            "large": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-11.webp",
+            "width": 2048,
+            "height": 1152,
+            "location": "北京 / 北京野生动物园",
+            "alt": "游客用长柄勺给鸵鸟喂食"
+          },
+          {
+            "id": "bj-wildlife-12",
+            "thumbnail": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-12-thumb.webp",
+            "large": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-12.webp",
+            "width": 2048,
+            "height": 1365,
+            "location": "北京 / 北京野生动物园",
+            "alt": "游客和木栏上的小熊猫"
+          },
+          {
+            "id": "bj-wildlife-13",
+            "thumbnail": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-13-thumb.webp",
+            "large": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-13.webp",
+            "width": 2048,
+            "height": 1152,
+            "location": "北京 / 北京野生动物园",
+            "alt": "园区标牌旁的自拍"
+          },
+          {
+            "id": "bj-wildlife-14",
+            "thumbnail": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-14-thumb.webp",
+            "large": "assets/travel/destination-02/destination-02-album-02/bj-wildlife-14.webp",
+            "width": 2048,
+            "height": 1356,
+            "location": "北京 / 北京野生动物园",
+            "alt": "趴在木栏上的小熊猫特写"
           }
         ]
       },
