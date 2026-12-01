@@ -2230,6 +2230,80 @@ export const travelCities = [
             "location": "香港 / 香港迪士尼"
           }
         ]
+      },
+      {
+        "id": "destination-06-album-04",
+        "name": "海港城",
+        "photos": [
+          {
+            "id": "hk-harbour-city-01",
+            "thumbnail": "assets/travel/destination-06/hk-harbour-city-01-thumb.webp",
+            "large": "assets/travel/destination-06/hk-harbour-city-01-large.webp",
+            "width": 2048,
+            "height": 1365,
+            "location": "香港 / 海港城"
+          },
+          {
+            "id": "hk-harbour-city-02",
+            "thumbnail": "assets/travel/destination-06/hk-harbour-city-02-thumb.webp",
+            "large": "assets/travel/destination-06/hk-harbour-city-02-large.webp",
+            "width": 2048,
+            "height": 1365,
+            "location": "香港 / 海港城"
+          },
+          {
+            "id": "hk-harbour-city-03",
+            "thumbnail": "assets/travel/destination-06/hk-harbour-city-03-thumb.webp",
+            "large": "assets/travel/destination-06/hk-harbour-city-03-large.webp",
+            "width": 2048,
+            "height": 1365,
+            "location": "香港 / 海港城"
+          }
+        ]
+      },
+      {
+        "id": "destination-06-album-05",
+        "name": "旺角",
+        "photos": [
+          {
+            "id": "hk-mong-kok-01",
+            "thumbnail": "assets/travel/destination-06/hk-mong-kok-01-thumb.webp",
+            "large": "assets/travel/destination-06/hk-mong-kok-01-large.webp",
+            "width": 2048,
+            "height": 1365,
+            "location": "香港 / 旺角"
+          }
+        ]
+      },
+      {
+        "id": "destination-06-album-06",
+        "name": "香港理工大学",
+        "photos": [
+          {
+            "id": "hk-polyu-01",
+            "thumbnail": "assets/travel/destination-06/hk-polyu-01-thumb.webp",
+            "large": "assets/travel/destination-06/hk-polyu-01-large.webp",
+            "width": 2048,
+            "height": 1365,
+            "location": "香港 / 香港理工大学"
+          },
+          {
+            "id": "hk-polyu-02",
+            "thumbnail": "assets/travel/destination-06/hk-polyu-02-thumb.webp",
+            "large": "assets/travel/destination-06/hk-polyu-02-large.webp",
+            "width": 2048,
+            "height": 1365,
+            "location": "香港 / 香港理工大学"
+          },
+          {
+            "id": "hk-polyu-03",
+            "thumbnail": "assets/travel/destination-06/hk-polyu-03-thumb.webp",
+            "large": "assets/travel/destination-06/hk-polyu-03-large.webp",
+            "width": 2048,
+            "height": 1376,
+            "location": "香港 / 香港理工大学"
+          }
+        ]
       }
     ]
   },
