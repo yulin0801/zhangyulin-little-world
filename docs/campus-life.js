@@ -1,4 +1,4 @@
-import {campusConferences} from './campus-conferences.js?v=1.1';
+import {campusConferences} from './campus-conferences.js?v=1.2';
 
 const campusRoot = '#/life/campus';
 
@@ -87,7 +87,7 @@ function fanLeaves(activity, center) {
     const slot = fanSlot(index, center, activity.photos.length);
     const visible = Math.abs(slot) <= 2;
     const action = activity.isGroup ? '查看会议' : '查看相册';
-    return `<a class="campus-leaf" href="${href}" data-fan-photo="${index}" tabindex="${slot === 0 ? 0 : -1}" aria-hidden="${!visible}" style="${fanStyle(slot)}" aria-label="${action} · ${escapeHtml(activity.title)} · ${escapeHtml(photo.caption)}" draggable="false">
+    return `<a class="campus-leaf" href="${href}" data-fan-photo="${index}" tabindex="${slot === 0 ? 0 : -1}" aria-hidden="${!visible}" style="${fanStyle(slot)}" aria-label="${action} · ${escapeHtml(activity.title)} · ${escapeHtml(photo.alt || photo.caption)}" draggable="false">
       <img ${visible ? `src="${escapeHtml(photo.thumb)}"` : ''} alt="" decoding="async" draggable="false">
     </a>`;
   }).join('') + '<span class="campus-pin" aria-hidden="true"></span>';
@@ -101,41 +101,37 @@ function albumFan(activity) {
   </div>`;
 }
 
+function activityTitle(activity, tag) {
+  const title = escapeHtml(activity.title);
+  const focus = tag === 'h1' ? ' tabindex="-1"' : '';
+  if (!activity.titleLines) return `<${tag}${focus}>${title}</${tag}>`;
+  const lines = activity.titleLines.map(words =>
+    `<span>${words.map(escapeHtml).join('<wbr>')}</span>`
+  ).join('');
+  return `<${tag}${focus} class="campus-title-long" aria-label="${title}">${lines}</${tag}>`;
+}
+
 function activityLink(activity) {
   const link = activityHref(activity);
   const action = activity.isGroup ? '查看会议' : '查看相册';
   return `<article class="campus-album-link">
     <a class="campus-album-copy" href="${link}" aria-label="${action} · ${escapeHtml(activity.title)}">
       ${dateAndCount(activity)}
-      <h2>${escapeHtml(activity.title)}</h2>
+      ${activityTitle(activity, 'h2')}
       <span class="campus-open">${action} <span aria-hidden="true">↗</span></span>
     </a>
     ${albumFan(activity)}
   </article>`;
 }
 
-function lifeCover(entries, index) {
-  const {activity, index: photoIndex} = entries[index];
-  const photo = activity.photos[photoIndex];
-  return `<a class="campus-cover-photo" href="${campusRoot}" aria-label="进入校园生活" draggable="false">
-    <img src="${escapeHtml(photo.thumb)}" alt="${escapeHtml(photo.caption)}" decoding="async" draggable="false">
-  </a>`;
-}
-
-function lifeEntries() {
-  return campusActivities.flatMap(activity => activity.photos.map((_, index) => ({activity, index})));
-}
-
 export function campusLifePortal() {
-  const entries = lifeEntries();
-  const center = entries[0].activity.cover ?? 0;
-  return `<article class="life-portal">
-    <div class="life-portal-image life-campus-preview" data-campus-preview="all" data-campus-index="${center}" role="group" aria-label="校园活动照片预览">
-      <div data-campus-frame>${lifeCover(entries, center)}</div>
-      ${controls(center, entries.length)}
+  const photo = swimActivity.photos[swimActivity.cover];
+  return `<a class="life-portal" href="${campusRoot}">
+    <div class="life-portal-image">
+      <img src="${escapeHtml(photo.thumb)}" srcset="${escapeHtml(photo.thumb)} 960w, ${escapeHtml(photo.src)} ${photo.width}w" sizes="(max-width: 720px) 90vw, 45vw" alt="${escapeHtml(photo.caption)}" width="${photo.width}" height="${photo.height}" decoding="async">
     </div>
-    <div class="life-campus-caption"><a class="life-campus-link" href="${campusRoot}"><h2>校园生活</h2><span>校园活动与照片合集 ↗</span></a></div>
-  </article>`;
+    <div><h2>校园生活</h2><span>校园活动与照片合集 ↗</span></div>
+  </a>`;
 }
 
 // Select only after the pointer rests on a print. Moving prints underneath a
@@ -166,9 +162,8 @@ function mountFanHover(frame, select) {
 
 export function mountCampusPreviews(root) {
   for (const preview of root.querySelectorAll('[data-campus-preview]')) {
-    const all = preview.dataset.campusPreview === 'all';
-    const activity = all ? null : getCampusActivity(preview.dataset.campusPreview);
-    const entries = all ? lifeEntries() : activity.photos;
+    const activity = getCampusActivity(preview.dataset.campusPreview);
+    const entries = activity.photos;
     if (entries.length < 2) continue;
     const frame = preview.querySelector('[data-campus-frame]');
     const position = preview.querySelector('output');
@@ -178,15 +173,6 @@ export function mountCampusPreviews(root) {
       if (index === Number(preview.dataset.campusIndex)) return;
       preview.dataset.campusIndex = String(index);
       position.textContent = `${index + 1} / ${entries.length}`;
-      if (all) {
-        const {activity: owner, index: photoIndex} = entries[index];
-        const photo = owner.photos[photoIndex];
-        const image = frame.querySelector('img');
-        image.src = photo.thumb;
-        image.alt = photo.caption;
-        return;
-      }
-
       frame.classList.add('has-selection');
       for (const [photoIndex, leaf] of leaves.entries()) {
         const slot = fanSlot(photoIndex, index, leaves.length);
@@ -202,7 +188,7 @@ export function mountCampusPreviews(root) {
     function step(delta, focusCenter = false) {
       select(wrap(Number(preview.dataset.campusIndex) + delta, entries.length), focusCenter);
     }
-    if (!all) mountFanHover(frame, select);
+    mountFanHover(frame, select);
     preview.addEventListener('click', event => {
       const button = event.target.closest('[data-campus-step]');
       if (button) step(Number(button.dataset.campusStep));
@@ -247,12 +233,13 @@ function conferencesPage() {
 }
 
 function photoFigure(activity, photo, index) {
+  const alt = escapeHtml(photo.alt || photo.caption);
   return `<figure class="campus-figure">
-    <button type="button" class="campus-photo" data-campus-activity="${escapeHtml(activity.id)}" data-campus-photo="${index}" aria-label="放大第 ${index + 1} 张图片 · ${escapeHtml(photo.caption)}">
-      <img src="${escapeHtml(photo.thumb)}" alt="${escapeHtml(photo.caption)}" width="${photo.width}" height="${photo.height}" loading="${index < 2 ? 'eager' : 'lazy'}" decoding="async">
+    <button type="button" class="campus-photo" data-campus-activity="${escapeHtml(activity.id)}" data-campus-photo="${index}" aria-label="放大第 ${index + 1} 张图片 · ${alt}">
+      <img src="${escapeHtml(photo.thumb)}" alt="${alt}" width="${photo.width}" height="${photo.height}" loading="${index < 2 ? 'eager' : 'lazy'}" decoding="async">
       <span class="campus-zoom" aria-hidden="true">＋</span>
     </button>
-    <figcaption>${escapeHtml(photo.caption)}</figcaption>
+    ${photo.caption ? `<figcaption>${escapeHtml(photo.caption)}</figcaption>` : ''}
   </figure>`;
 }
 
@@ -265,7 +252,7 @@ function activityPage(activity) {
   });
   return `<section class="page campus-page campus-detail">
     <a class="back-link" href="${isConference ? campusRoot + '/conferences' : campusRoot}">← 返回${isConference ? '参加会议' : '校园生活'}</a>
-    <header class="campus-heading"><h1 tabindex="-1">${escapeHtml(activity.title)}</h1>${dateAndCount(activity)}</header>
+    <header class="campus-heading">${activityTitle(activity, 'h1')}${dateAndCount(activity)}</header>
     ${isConference ? '<h2 class="campus-meeting-heading">会议现场</h2>' : ''}
     <div class="campus-gallery">${scenes.join('')}</div>
     ${materials.length ? `<section class="campus-meeting-materials"><h2 class="campus-meeting-heading">评审与录用材料</h2><div class="campus-gallery">${materials.join('')}</div></section>` : ''}

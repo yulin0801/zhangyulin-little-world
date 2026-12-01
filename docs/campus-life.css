@@ -63,6 +63,26 @@ html[data-theme="day"] .campus-page {
 .campus-meta time { font-variant-numeric: tabular-nums; letter-spacing: .07em; }
 .campus-meta > span { border-inline-start: 1px solid var(--line); padding-inline-start: .75rem; }
 .campus-album-copy h2 { font-size: clamp(2rem, 3.7vw, 3.45rem); margin: .7rem 0 1.9rem; }
+.campus-album-copy h2.campus-title-long {
+  max-width: 100%;
+  font-size: clamp(1.075rem, 1.83vw, 1.5rem);
+  line-height: 1.45;
+  letter-spacing: .01em;
+  margin: .65rem 0 1.4rem;
+}
+.campus-heading h1.campus-title-long {
+  flex-basis: 100%;
+  max-width: 100%;
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  line-height: 1.4;
+  letter-spacing: .01em;
+}
+.campus-title-long > span {
+  display: inline-block;
+  max-width: 100%;
+  word-break: keep-all;
+}
+.campus-album-copy .campus-title-long > span { display: block; }
 .campus-open {
   display: inline-flex;
   align-items: center;
@@ -185,6 +205,12 @@ html[data-theme="day"] .campus-page {
   .campus-album-copy { grid-area: 2 / 1; padding: 1.25rem 1.35rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .35rem .8rem; }
   .campus-album-copy .campus-meta { grid-column: 1 / -1; }
   .campus-album-copy h2 { margin: 0; font-size: clamp(1.8rem, 6vw, 2.4rem); }
+  .campus-album-copy h2.campus-title-long {
+    grid-column: 1 / -1;
+    margin: .15rem 0 .35rem;
+    font-size: clamp(1.125rem, 4.8vw, 1.4rem);
+  }
+  .campus-title-long + .campus-open { grid-column: 1 / -1; }
   .campus-open { align-self: end; justify-self: end; }
   .campus-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .campus-gallery .campus-figure { grid-column: auto; }
@@ -201,7 +227,7 @@ html[data-theme="day"] .campus-page {
   .campus-leaf { --spread: 27deg; }
 }
 .campus-leaf:focus-visible { z-index: 7 !important; }
-.campus-fan-stage, .life-campus-preview { touch-action: pan-y pinch-zoom; }
+.campus-fan-stage { touch-action: pan-y pinch-zoom; }
 .campus-fan-stage { padding-bottom: 2.4rem; }
 .campus-preview-controls {
   position: absolute;
@@ -233,13 +259,6 @@ html[data-theme="day"] .campus-page {
 .campus-preview-controls button:is(:hover,:focus-visible) { background: #ffffff24; }
 .campus-preview-controls button:focus-visible { outline: 2px solid white; outline-offset: -3px; }
 .campus-preview-controls output { min-width: 3.3ch; text-align: center; font: 600 .8rem/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.life-campus-preview [data-campus-frame], .campus-cover-photo, .campus-cover-photo img { width: 100%; height: 100%; }
-.campus-cover-photo { display: block; padding: 0; border: 0; background: transparent; cursor: pointer; }
-.campus-cover-photo img { object-fit: cover; }
-.campus-cover-photo:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; }
-.life-campus-caption { position: relative; }
-.life-campus-link::after { content: ""; position: absolute; inset: 0; }
-.life-campus-link { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .25rem 1rem; width: 100%; }
 
 .campus-meeting-heading {
   font-family: var(--campus-serif);

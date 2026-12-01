@@ -18,6 +18,12 @@ const pictures = [
   [4, 'AEJMC 年会正式邀请函', 1316, 1701]
 ];
 
+const shenzhenTitleLines = [
+  ['中国新闻史学会'],
+  ['新闻传播思想史', '专业委员会'],
+  ['2026学术年会']
+];
+
 const shenzhenPhotos = [
   ['会议主题展板前留影', 2048, 1536],
   ['会议论文集中的站点巴士研究摘要', 1536, 2048],
@@ -42,21 +48,22 @@ export const campusConferences = [{
   title: '2026 AEJMC 年会',
   date: '2026-08-07',
   cover: 6,
-  photos: pictures.map(([number, caption, width, height]) => {
+  photos: pictures.map(([number, alt, width, height]) => {
     const path = meetingAssets + String(number).padStart(2, '0');
-    return {src: path + '.webp', thumb: path + '-thumb.webp', caption, width, height, isMaterial: number <= 4};
+    return {src: path + '.webp', thumb: path + '-thumb.webp', alt, caption: number <= 4 ? alt : '', width, height, isMaterial: number <= 4};
   }),
   documents: [{href: meetingAssets + '16.pdf', title: '会议论文', pages: 10}]
 }, {
   id: 'szu-2026',
   route: 'conferences/szu-2026',
-  title: '中国新闻史学会新闻传播思想史专业委员会2026学术年会',
+  title: shenzhenTitleLines.flat().join(''),
+  titleLines: shenzhenTitleLines,
   date: '2026-11-27',
   dateLabel: '2026年11月27–28日',
   location: '深圳大学',
   cover: 0,
-  photos: shenzhenPhotos.map(([caption, width, height], index) => {
+  photos: shenzhenPhotos.map(([alt, width, height], index) => {
     const path = 'assets/life/szu-2026-' + String(index + 1).padStart(2, '0');
-    return {src: path + '.webp', thumb: path + '-thumb.webp', caption, width, height};
+    return {src: path + '.webp', thumb: path + '-thumb.webp', alt, caption: '', width, height};
   })
 }];

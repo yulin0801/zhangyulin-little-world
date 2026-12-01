@@ -5,8 +5,8 @@ import {readers} from './readers.js?v=22.2';
 import {metadata,topics,kinds,order} from './catalogue.js?v=22.1';
 import './navigation.js?v=16.0';
 import {setIslandHomeActive} from './island-home.js?v=37.0';
-import {academicIntro,awardsPage,worksPage,worksRoute,lifeOverview} from './academic.js?v=37.7';
-import {campusPage,getCampusActivity,mountCampusPreviews} from './campus-life.js?v=1.5';
+import {academicIntro,awardsPage,worksPage,worksRoute,lifeOverview} from './academic.js?v=37.8';
+import {campusPage,getCampusActivity,mountCampusPreviews} from './campus-life.js?v=1.6';
 import {mountPaperLibrary,paperEntry} from './works-library.js?v=37.0';
 import {renderTravel,mountTravel,destroyTravel} from './travel.js?v=29.8';
 import {travelData} from './travel-data.js?v=29.7';
@@ -206,7 +206,21 @@ function render(){
  }
 }
 function openViewer(images,index,title,options={}){savedFocus=document.activeElement;viewerGallery=images;viewerIndex=index;viewerHeading=title;viewerLoop=options.loop===true;viewerLocationOnly=options.locationOnly===true||images[index]?.locationOnly===true;viewerScroll.classList.remove('is-zoomed');document.getElementById('viewer-zoom').textContent='放大 ＋';document.getElementById('viewer-zoom').setAttribute('aria-label','放大图片');updateViewer();viewer.showModal();document.body.classList.add('viewer-open');document.getElementById('viewer-close').focus();}
-function updateViewer(){const image=viewerGallery[viewerIndex];if(!image)return;viewerImage.src=image.src;viewerImage.alt=image.caption||`${viewerHeading} · 第 ${viewerIndex+1} 页`;document.getElementById('viewer-title').textContent=viewerHeading;document.getElementById('viewer-caption').textContent=`${image.caption||viewerHeading}${!viewerLocationOnly&&viewerGallery.length>1?' · '+(viewerIndex+1)+' / '+viewerGallery.length:''}`;document.getElementById('viewer-prev').hidden=viewerGallery.length===1;document.getElementById('viewer-next').hidden=viewerGallery.length===1;document.getElementById('viewer-prev').disabled=!viewerLoop&&viewerIndex===0;document.getElementById('viewer-next').disabled=!viewerLoop&&viewerIndex===viewerGallery.length-1;viewerScroll.scrollTo(0,0);}
+function updateViewer(){
+ const image=viewerGallery[viewerIndex];
+ if(!image)return;
+ viewerImage.src=image.src;
+ viewerImage.alt=image.alt||image.caption||`${viewerHeading} · 第 ${viewerIndex+1} 页`;
+ document.getElementById('viewer-title').textContent=viewerHeading;
+ const caption=image.caption??viewerHeading;
+ const count=!viewerLocationOnly&&viewerGallery.length>1?`${viewerIndex+1} / ${viewerGallery.length}`:'';
+ document.getElementById('viewer-caption').textContent=[caption,count].filter(Boolean).join(' · ');
+ document.getElementById('viewer-prev').hidden=viewerGallery.length===1;
+ document.getElementById('viewer-next').hidden=viewerGallery.length===1;
+ document.getElementById('viewer-prev').disabled=!viewerLoop&&viewerIndex===0;
+ document.getElementById('viewer-next').disabled=!viewerLoop&&viewerIndex===viewerGallery.length-1;
+ viewerScroll.scrollTo(0,0);
+}
 function closeViewer(){if(viewer.open)viewer.close();document.body.classList.remove('viewer-open');}
 view.addEventListener('click',event=>{const t=event.target.closest('button');if(!t)return;if(t.dataset.certificateGroup){const group=certificateGroups[t.dataset.certificateGroup],index=Number(t.dataset.certificateIndex);if(group&&Number.isInteger(index)&&group[index])openViewer(group,index,t.dataset.certificateGroup==='educationRank'?'成绩排名':t.dataset.certificateGroup==='educationTranscript'?'成绩单':t.dataset.certificateGroup==='english'?'英语成绩证明':t.dataset.certificateGroup==='project'?'项目证明':t.dataset.certificateGroup==='volunteer'?'志愿服务证明':t.dataset.certificateGroup==='educationMcu'?'研习證書':t.dataset.certificateGroup==='oceanSelection'?'海洋杯入选材料':t.dataset.certificateGroup.startsWith('internship')?'实习鉴定':'荣誉');}else if(t.hasAttribute('data-campus-photo')){
   const activity=getCampusActivity(t.dataset.campusActivity);
