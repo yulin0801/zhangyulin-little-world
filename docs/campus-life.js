@@ -1,4 +1,4 @@
-import {campusConferences} from './campus-conferences.js?v=1.0';
+import {campusConferences} from './campus-conferences.js?v=1.1';
 
 const campusRoot = '#/life/campus';
 
@@ -45,11 +45,13 @@ const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
 function dateAndCount(activity) {
   if (activity.isGroup) return `<span class="campus-meta">${activity.groupCount} 场会议</span>`;
   const date = activity.date;
+  const displayDate = activity.dateLabel ?? date.replaceAll('-', '.');
   const materialCount = activity.photos.filter(photo => photo.isMaterial).length;
   const items = [`${activity.photos.length - materialCount} 张照片`];
   if (materialCount) items.push(`${materialCount} 份图文材料`);
   if (activity.documents?.length) items.push(`${activity.documents.length} 份 PDF`);
-  return `<span class="campus-meta"><time datetime="${escapeHtml(date)}">${escapeHtml(date.replaceAll('-', '.'))}</time><span>${items.join(' · ')}</span></span>`;
+  const location = activity.location ? `<span>${escapeHtml(activity.location)}</span>` : '';
+  return `<span class="campus-meta"><time datetime="${escapeHtml(date)}">${escapeHtml(displayDate)}</time>${location}<span>${items.join(' · ')}</span></span>`;
 }
 
 function wrap(index, length) {
