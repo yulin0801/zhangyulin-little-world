@@ -1,4 +1,4 @@
-import {travelData} from './travel-data.js?v=29.0';
+import {travelData} from './travel-data.js?v=29.1';
 import {mountGlobe} from './travel-globe.js?v=10.0';
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

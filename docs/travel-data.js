@@ -1546,6 +1546,70 @@ export const travelCities = [
             "width": 1192,
             "height": 1800,
             "location": "深圳"
+          },
+          {
+            "id": "sz-202611-street-01",
+            "thumbnail": "assets/travel/destination-04/sz-202611-street-01-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-street-01-large.webp",
+            "width": 1713,
+            "height": 2048,
+            "location": "深圳"
+          },
+          {
+            "id": "sz-202611-street-02",
+            "thumbnail": "assets/travel/destination-04/sz-202611-street-02-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-street-02-large.webp",
+            "width": 1536,
+            "height": 2048,
+            "location": "深圳"
+          },
+          {
+            "id": "sz-202611-street-03",
+            "thumbnail": "assets/travel/destination-04/sz-202611-street-03-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-street-03-large.webp",
+            "width": 1536,
+            "height": 2048,
+            "location": "深圳"
+          },
+          {
+            "id": "sz-202611-street-04",
+            "thumbnail": "assets/travel/destination-04/sz-202611-street-04-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-street-04-large.webp",
+            "width": 2048,
+            "height": 1536,
+            "location": "深圳"
+          },
+          {
+            "id": "sz-202611-street-05",
+            "thumbnail": "assets/travel/destination-04/sz-202611-street-05-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-street-05-large.webp",
+            "width": 1536,
+            "height": 2048,
+            "location": "深圳"
+          },
+          {
+            "id": "sz-202611-street-06",
+            "thumbnail": "assets/travel/destination-04/sz-202611-street-06-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-street-06-large.webp",
+            "width": 1536,
+            "height": 2048,
+            "location": "深圳"
+          },
+          {
+            "id": "sz-202611-street-07",
+            "thumbnail": "assets/travel/destination-04/sz-202611-street-07-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-street-07-large.webp",
+            "width": 2020,
+            "height": 2047,
+            "location": "深圳"
+          },
+          {
+            "id": "sz-202611-street-08",
+            "thumbnail": "assets/travel/destination-04/sz-202611-street-08-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-street-08-large.webp",
+            "width": 2048,
+            "height": 1152,
+            "location": "深圳"
           }
         ]
       },
@@ -1600,6 +1664,90 @@ export const travelCities = [
             "height": 1279,
             "thumbnail": "assets/travel/destination-04/destination-04-album-01/photo-0301-thumb.webp",
             "location": "深圳 / 早茶"
+          },
+          {
+            "id": "sz-202611-food-01",
+            "thumbnail": "assets/travel/destination-04/sz-202611-food-01-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-food-01-large.webp",
+            "width": 1536,
+            "height": 2048,
+            "location": "深圳 / 美食"
+          },
+          {
+            "id": "sz-202611-food-02",
+            "thumbnail": "assets/travel/destination-04/sz-202611-food-02-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-food-02-large.webp",
+            "width": 1536,
+            "height": 2048,
+            "location": "深圳 / 美食"
+          },
+          {
+            "id": "sz-202611-food-03",
+            "thumbnail": "assets/travel/destination-04/sz-202611-food-03-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-food-03-large.webp",
+            "width": 1536,
+            "height": 2048,
+            "location": "深圳 / 美食"
+          },
+          {
+            "id": "sz-202611-food-04",
+            "thumbnail": "assets/travel/destination-04/sz-202611-food-04-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-food-04-large.webp",
+            "width": 1536,
+            "height": 2048,
+            "location": "深圳 / 美食"
+          }
+        ]
+      },
+      {
+        "id": "destination-04-album-03",
+        "name": "深圳大学",
+        "photos": [
+          {
+            "id": "sz-202611-campus-01",
+            "thumbnail": "assets/travel/destination-04/sz-202611-campus-01-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-campus-01-large.webp",
+            "width": 2048,
+            "height": 1536,
+            "location": "深圳 / 深圳大学"
+          },
+          {
+            "id": "sz-202611-campus-02",
+            "thumbnail": "assets/travel/destination-04/sz-202611-campus-02-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-campus-02-large.webp",
+            "width": 1536,
+            "height": 2048,
+            "location": "深圳 / 深圳大学"
+          },
+          {
+            "id": "sz-202611-campus-03",
+            "thumbnail": "assets/travel/destination-04/sz-202611-campus-03-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-campus-03-large.webp",
+            "width": 1536,
+            "height": 2048,
+            "location": "深圳 / 深圳大学"
+          },
+          {
+            "id": "sz-202611-campus-04",
+            "thumbnail": "assets/travel/destination-04/sz-202611-campus-04-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-campus-04-large.webp",
+            "width": 1536,
+            "height": 2048,
+            "location": "深圳 / 深圳大学"
+          }
+        ]
+      },
+      {
+        "id": "destination-04-album-04",
+        "name": "深圳之眼",
+        "photos": [
+          {
+            "id": "sz-202611-eye-01",
+            "thumbnail": "assets/travel/destination-04/sz-202611-eye-01-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-eye-01-large.webp",
+            "width": 1365,
+            "height": 2048,
+            "location": "深圳 / 深圳之眼"
           }
         ]
       }
