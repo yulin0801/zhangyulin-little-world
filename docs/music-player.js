@@ -37,10 +37,13 @@ function mountMusic() {
   player.setAttribute('role', 'group');
   player.setAttribute('aria-label', '背景音乐');
   player.innerHTML = `<span class="music-note" aria-hidden="true">♫</span>
-    <span class="music-title" data-music-title></span>
+    <span class="music-title" data-music-title><span class="music-title-strip"><span class="music-title-text"></span><span class="music-title-repeat" aria-hidden="true"></span></span></span>
     <button type="button" data-music-toggle aria-label="暂停背景音乐"><span class="music-symbol" aria-hidden="true"></span></button>
     <button type="button" data-music-next aria-label="下一首背景音乐" title="下一首背景音乐"><span class="music-skip" aria-hidden="true"></span></button>`;
   const title = player.querySelector('[data-music-title]');
+  const titleStrip = title.firstElementChild;
+  const titleText = title.querySelector('.music-title-text');
+  const titleRepeat = title.querySelector('.music-title-repeat');
   const toggle = player.querySelector('[data-music-toggle]');
   const nextButton = player.querySelector('[data-music-next]');
   const content = document.getElementById('site-content');
@@ -54,6 +57,18 @@ function mountMusic() {
     player.classList.toggle('music-floating', floating);
   }
   placeControls();
+  function measureTitle() {
+    const available = title.getBoundingClientRect().width;
+    const width = titleText.getBoundingClientRect().width;
+    const overflowing = available > 0 && width > available + 0.25;
+    title.classList.toggle('music-title-scrolling', overflowing);
+    if (overflowing) {
+      title.style.setProperty('--music-title-duration', ((width + 18) / 22 + 1).toFixed(2) + 's');
+    }
+  }
+  const titleSizes = new ResizeObserver(measureTitle);
+  titleSizes.observe(title);
+  titleSizes.observe(titleText);
   const placement = new MutationObserver(placeControls);
   placement.observe(document.body, {attributes: true, attributeFilter: ['data-view']});
   if (content) placement.observe(content, {attributes: true, attributeFilter: ['inert']});
@@ -86,8 +101,6 @@ function mountMusic() {
     if (state === 'blocked') toggle.setAttribute('aria-description', waiting);
     else toggle.removeAttribute('aria-description');
     toggle.title = state === 'blocked' ? action + '（' + waiting + '）' : action;
-    title.textContent = current?.title || '';
-    title.title = current ? current.title + ' · ' + current.artist : '';
   }
 
   function suspend() {
@@ -142,6 +155,11 @@ function mountMusic() {
     }
     if (!queue.length) queue = shuffleCycle(available, current);
     current = queue.shift();
+    titleText.textContent = current.title;
+    titleRepeat.dataset.copy = current.title;
+    title.title = current.title + ' · ' + current.artist;
+    measureTitle();
+    for (const animation of titleStrip.getAnimations()) animation.currentTime = 0;
     audio.autoplay = wantsMusic && !hasForeground;
     audio.preload = audio.autoplay ? 'auto' : 'none';
     audio.src = new URL('./assets/' + current.file + '.mp3', import.meta.url).href;
