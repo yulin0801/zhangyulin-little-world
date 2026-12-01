@@ -1,7 +1,7 @@
 import {audioWorks,audioWorkCard,audioWorkPage} from './audio-works.js?v=30.0';
 import {certificateGroups} from './certificates.js?v=30.0';
-import {projects,videos} from './projects.js?v=24.0';
-import {readers} from './readers.js?v=22.1';
+import {projects,videos} from './projects.js?v=24.1';
+import {readers} from './readers.js?v=22.2';
 import {metadata,topics,kinds,order} from './catalogue.js?v=22.1';
 import './motion.js?v=36.0';
 import './navigation.js?v=16.0';
