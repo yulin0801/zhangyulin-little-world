@@ -1944,6 +1944,14 @@ export const travelCities = [
             "width": 1536,
             "height": 2048,
             "location": "深圳 / 深圳湾公园"
+          },
+          {
+            "id": "sz-202611-bay-10",
+            "thumbnail": "assets/travel/destination-04/sz-202611-bay-10-thumb.webp",
+            "large": "assets/travel/destination-04/sz-202611-bay-10-large.webp",
+            "width": 2048,
+            "height": 1152,
+            "location": "深圳 / 深圳湾公园"
           }
         ]
       }
@@ -4265,6 +4273,14 @@ export const travelCities = [
             "width": 1536,
             "height": 2048,
             "location": "鄂尔多斯"
+          },
+          {
+            "id": "ordos-aobao-01",
+            "thumbnail": "assets/travel/ordos-aobao-01-thumb.webp",
+            "large": "assets/travel/ordos-aobao-01-large.webp",
+            "width": 1536,
+            "height": 2048,
+            "location": "鄂尔多斯 / 敖包"
           }
         ]
       }

@@ -43,7 +43,7 @@ html[data-theme="day"] .campus-page {
   color: var(--ink);
   isolation: isolate;
 }
-.campus-album-link:focus-visible, .campus-photo:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+.campus-album-copy:focus-visible, .campus-leaf:focus-visible, .campus-photo:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
 .campus-album-copy {
   grid-area: 1 / 1;
   display: flex;
@@ -98,9 +98,10 @@ html[data-theme="day"] .campus-page {
   position: relative;
   width: min(100%, 660px);
   aspect-ratio: 1.66;
-  pointer-events: none;
 }
 .campus-leaf {
+  border: 0;
+  cursor: zoom-in;
   --spread: 19deg;
   position: absolute;
   width: 35%;
@@ -117,6 +118,7 @@ html[data-theme="day"] .campus-page {
 }
 .campus-leaf img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 54%; border-radius: 1px; }
 .campus-pin {
+  pointer-events: none;
   position: absolute;
   z-index: 6;
   left: 50%;
@@ -128,8 +130,8 @@ html[data-theme="day"] .campus-page {
   background: radial-gradient(circle at 35% 25%, #fce8b3, #bf9d64 64%, #80633d 100%);
   box-shadow: 0 0 0 1px #7b5c3680, 0 1px 2px #47362285;
 }
-.campus-album-link:focus-visible .campus-leaf { --spread: 27deg; }
-.campus-album-link:focus-visible .campus-open span { transform: translate(2px,-2px); }
+.campus-album-link:focus-within .campus-leaf { --spread: 27deg; }
+.campus-album-link:focus-within .campus-open span { transform: translate(2px,-2px); }
 @media (hover: hover) {
   .campus-album-link:hover .campus-leaf { --spread: 27deg; }
   .campus-album-link:hover .campus-open span { transform: translate(2px,-2px); }
@@ -185,4 +187,73 @@ html[data-theme="day"] .campus-page {
 }
 @media (prefers-reduced-motion: reduce) {
   .campus-leaf, .campus-open span { transition: none; }
+}
+
+@media (hover: none) {
+  .campus-leaf { --spread: 27deg; }
+}
+.campus-leaf:focus-visible { z-index: 7 !important; }
+.campus-fan-stage, .life-campus-preview { touch-action: pan-y pinch-zoom; }
+.campus-fan-stage { padding-bottom: 2.4rem; }
+.campus-preview-controls {
+  position: absolute;
+  left: 50%;
+  bottom: .45rem;
+  z-index: 8;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: .15rem;
+  padding: 0 .12rem;
+  color: white;
+  background: #162334e8;
+  border: 1px solid #c9dadf6e;
+  border-radius: 30px;
+}
+.campus-preview-controls button {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+  font: 1.1rem/1 system-ui, sans-serif;
+}
+.campus-preview-controls button:is(:hover,:focus-visible) { background: #ffffff24; }
+.campus-preview-controls button:focus-visible { outline: 2px solid white; outline-offset: -3px; }
+.campus-preview-controls output { min-width: 3.3ch; text-align: center; font: 600 .8rem/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.life-campus-preview [data-campus-frame], .campus-cover-photo, .campus-cover-photo img { width: 100%; height: 100%; }
+.campus-cover-photo { display: block; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.campus-cover-photo img { object-fit: cover; }
+.campus-cover-photo:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; }
+.life-campus-link { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .25rem 1rem; width: 100%; }
+
+.campus-meeting-heading {
+  font-family: var(--campus-serif);
+  font-size: clamp(1.3rem, 2.6vw, 2rem);
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0 0 1.1rem;
+}
+.campus-meeting-materials, .campus-meeting-documents {
+  margin-top: clamp(2.5rem, 5vw, 4.2rem);
+  border-top: 1px solid var(--line);
+  padding-top: 1.8rem;
+}
+.campus-meeting-materials .campus-gallery {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+.campus-meeting-materials .campus-figure { grid-column: auto; }
+.campus-meeting-materials .campus-photo {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--campus-sheet);
+}
+.campus-meeting-materials .campus-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }

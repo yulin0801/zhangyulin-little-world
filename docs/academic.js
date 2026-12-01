@@ -1,3 +1,4 @@
+import {campusLifePortal} from './campus-life.js?v=1.1';
 import {certificateCard} from './certificates.js?v=30.0';
 import {honorsWall} from './honors-motion.js?v=30.0';
 import {projects,videos} from './projects.js?v=24.0';
@@ -43,7 +44,7 @@ export function worksPage(params,card){
  ${format==='text'?paperLibraryMarkup(topics,topic,(params.get('q')||'').slice(0,120)):`<div class="catalogue-status"><span>${format==='video'?'视频作品':'音频作品'} · ${entries.length} 件</span></div><div class="catalogue-grid">${entries.map(card).join('')}</div>`}
  ${format==='video'?'<div class="video-collection"><div><span class="page-label">VIDEO COLLECTION</span><p>全部视频收录于同一个合集。</p></div><a class="collection-button" href="https://pan.quark.cn/s/b5a089cf54de" target="_blank" rel="noopener noreferrer">打开视频作品合集 ↗</a></div>':''}</section>`;
 }
-export function lifeOverview(){return `<section class="page life-overview"><a class="back-link" href="#/home">← 首页</a><div class="life-intro"><span class="page-label">生活足迹 / LIFE</span><h1 tabindex="-1">生活，还有很多面。</h1></div><div class="life-portals"><a href="#/life/travel" class="life-portal"><div class="life-portal-image life-travel-cover"><img src="assets/travel/aosen-20261103/aosen-k0a3723-large.webp" alt="我在奥林匹克森林公园南园的秋叶旁"></div><div><h2>旅行相册</h2><span>城市与沿途的风景 ↗</span></div></a><a href="#/life/campus" class="life-portal"><div class="life-portal-image"><img src="assets/life/campus-swim-05-thumb.webp" alt="泳耀中传活动中，同学在泳道里向前游"></div><div><h2>校园生活</h2><span>校园活动与照片合集 ↗</span></div></a></div></section>`;}
+export function lifeOverview(){return `<section class="page life-overview"><a class="back-link" href="#/home">← 首页</a><div class="life-intro"><span class="page-label">生活足迹 / LIFE</span><h1 tabindex="-1">生活，还有很多面。</h1></div><div class="life-portals"><a href="#/life/travel" class="life-portal"><div class="life-portal-image life-travel-cover"><img src="assets/travel/aosen-20261103/aosen-k0a3723-large.webp" alt="我在奥林匹克森林公园南园的秋叶旁"></div><div><h2>旅行相册</h2><span>城市与沿途的风景 ↗</span></div></a>${campusLifePortal()}</div></section>`;}
 // Older entry modules still import these two names.
-export {campusPage as performancesPage} from './campus-life.js?v=1.0';
+export {campusPage as performancesPage} from './campus-life.js?v=1.1';
 export const livePhotos = [];

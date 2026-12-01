@@ -1,0 +1,32 @@
+const meetingAssets = 'assets/life/aejmc-2026-';
+
+const pictures = [
+  [5, '29 号展板上的研究海报', 1707, 1280],
+  [6, '海报与展板编号', 1707, 1280],
+  [7, '展示区内的研究海报', 1707, 1280],
+  [8, '研究海报全貌', 1707, 1280],
+  [9, '海报中的实验设计与研究结果', 1707, 1280],
+  [10, '从侧面看研究海报', 1707, 1280],
+  [11, '海报交流区的参会者', 1707, 1280],
+  [12, '年会欢迎展牌', 1707, 1280],
+  [13, 'AEJMC Expo 入口指引', 1280, 1707],
+  [14, '会议现场注册处', 1707, 1280],
+  [15, '分会场的研究汇报', 1707, 1280],
+  [1, '同行评审评分表', 522, 2048],
+  [2, '评审人给作者与分会的意见', 1080, 1655],
+  [3, '视觉传播分会的海报录用通知', 394, 2048],
+  [4, 'AEJMC 年会正式邀请函', 1316, 1701]
+];
+
+export const campusConferences = [{
+  id: 'aejmc-2026',
+  route: 'conferences/aejmc-2026',
+  title: '2026 AEJMC 年会',
+  date: '2026-08-07',
+  cover: 6,
+  photos: pictures.map(([number, caption, width, height]) => {
+    const path = meetingAssets + String(number).padStart(2, '0');
+    return {src: path + '.webp', thumb: path + '-thumb.webp', caption, width, height, isMaterial: number <= 4};
+  }),
+  documents: [{href: meetingAssets + '16.pdf', title: '会议论文', pages: 10}]
+}];
