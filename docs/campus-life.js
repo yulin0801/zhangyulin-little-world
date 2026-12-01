@@ -1,4 +1,3 @@
-import {mountCampusWalls} from './campus-wall.js?v=1.0';
 import {campusConferences} from './campus-conferences.js?v=1.0';
 
 const campusRoot = '#/life/campus';
@@ -104,67 +103,163 @@ function activityLink(activity) {
   </article>`;
 }
 
-function wallEntries() {
-  const groups = campusActivities.map(activity => {
-    const photos = activity.photos.map((photo, index) => ({activity, photo, index})).filter(entry => !entry.photo.isMaterial);
-    const cover = photos.findIndex(entry => entry.index === activity.cover);
-    if (cover > 0) photos.unshift(photos.splice(cover, 1)[0]);
-    return photos;
-  });
-  const entries = [];
-  for (let row = 0; groups.some(group => row < group.length); row++) {
-    for (const group of groups) if (group[row]) entries.push(group[row]);
-  }
-  return entries;
+function lifeCover(entries, index) {
+  const entry = entries[index];
+  const photo = entry.activity.photos[entry.index];
+  return `<button type="button" class="campus-cover-photo" ${photoTarget(entry.activity, entry.index)}>
+    <img src="${escapeHtml(photo.thumb)}" alt="" decoding="async" draggable="false">
+  </button>`;
 }
 
-function photoWall(scope) {
-  const entries = wallEntries();
-  const compact = scope === 'life';
-  const visible = compact ? entries.slice(0, 4) : entries;
-  const angles = [-3, 2, -1, 3, 1, -2];
-  return `<div class="campus-wall-wrap${compact ? ' campus-wall-compact' : ''}">
-    <div class="campus-wall-tools">
-      <p>拖动照片右上角可自由摆放，轻点照片可放大。</p>
-      <button type="button" data-wall-reset hidden>恢复初始摆放</button>
-    </div>
-    <p class="sr-only" id="wall-keys-${scope}">键盘可用方向键移动照片，按回车查看大图。</p>
-    <div class="campus-wall-board" data-campus-wall="${scope}" role="group" aria-label="可自由摆放的校园照片墙">
-      ${visible.map(({activity, photo, index}, n) => `<div class="campus-wall-slot">
-        <button type="button" class="campus-wall-card" ${photoTarget(activity, index)} data-wall-key="${escapeHtml(photo.src)}"
-          aria-describedby="wall-keys-${scope}" style="--wall-angle:${angles[n % angles.length]}deg">
-          <img src="${escapeHtml(photo.thumb)}" width="${photo.width}" height="${photo.height}" alt="" loading="${n < 4 ? 'eager' : 'lazy'}" decoding="async" draggable="false">
-          <span class="campus-wall-caption">${escapeHtml(photo.caption)}</span>
-          <span class="campus-wall-grip" data-wall-grip aria-hidden="true"></span>
-        </button>
-      </div>`).join('')}
-    </div>
-  </div>`;
+function lifeEntries() {
+  return campusActivities.flatMap(activity => activity.photos.map((_, index) => ({activity, index})));
 }
 
 export function campusLifePortal() {
-  return `<article class="life-portal campus-wall-portal">
-    ${photoWall('life')}
-    <div><a class="life-campus-link" href="${campusRoot}"><h2>校园生活</h2><span>进入照片墙 ↗</span></a></div>
+  const entries = lifeEntries();
+  const center = entries[0].activity.cover ?? 0;
+  return `<article class="life-portal">
+    <div class="life-portal-image life-campus-preview" data-campus-preview="all" data-campus-index="${center}" role="group" aria-label="校园活动照片预览">
+      <div data-campus-frame>${lifeCover(entries, center)}</div>
+      ${controls(center, entries.length)}
+    </div>
+    <div><a class="life-campus-link" href="${campusRoot}"><h2>校园生活</h2><span>校园活动与照片合集 ↗</span></a></div>
   </article>`;
 }
 
+// Keep each small offset on its own photo, even as the carousel changes its slot.
+function mountFanDrag(frame, activity) {
+  const key = 'yulin.campus-fan.v1.' + activity.id;
+  let offsets = {};
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (saved && typeof saved === 'object' && !Array.isArray(saved)) offsets = saved;
+  } catch {}
+  let drag = null;
+  let suppressMouseClick = false;
+
+  const limit = (n, max) => Math.min(max, Math.max(-max, n));
+  const source = leaf => activity.photos[Number(leaf.dataset.campusPhoto)].src;
+  function apply(leaf, offset) {
+    if (!offset || !Number.isFinite(offset.x) || !Number.isFinite(offset.y)) return;
+    leaf.style.translate = `clamp(-65px, ${limit(offset.x,42)}%, 65px) clamp(-45px, ${limit(offset.y,27)}%, 45px)`;
+  }
+  function restore() {
+    for (const leaf of frame.querySelectorAll('.campus-leaf')) apply(leaf, offsets[source(leaf)]);
+  }
+  function begin(leaf, x, y, id) {
+    const saved = offsets[source(leaf)];
+    drag = {leaf, startX:x, startY:y, id, time:performance.now(), moved:false,
+      x:Number.isFinite(saved?.x) ? limit(saved.x,42) : 0,
+      y:Number.isFinite(saved?.y) ? limit(saved.y,27) : 0};
+  }
+  function move(dx, dy) {
+    const {leaf} = drag;
+    drag.offset = {
+      x:limit(drag.x + 100 * dx / leaf.offsetWidth, 42),
+      y:limit(drag.y + 100 * dy / leaf.offsetHeight, 27)
+    };
+    drag.moved = true;
+    leaf.classList.add('is-dragging');
+    apply(leaf, drag.offset);
+  }
+  function finish() {
+    if (!drag) return;
+    if (drag.moved) {
+      offsets[source(drag.leaf)] = drag.offset;
+      try { localStorage.setItem(key, JSON.stringify(offsets)); } catch {}
+      drag.leaf.classList.remove('is-dragging');
+    }
+    drag = null;
+  }
+
+  frame.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch' || !event.isPrimary || event.button !== 0) return;
+    const leaf = event.target.closest('.campus-leaf');
+    suppressMouseClick = false;
+    if (!leaf) return;
+    begin(leaf, event.clientX, event.clientY, event.pointerId);
+    leaf.setPointerCapture(event.pointerId);
+  });
+  frame.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch' || drag?.id !== event.pointerId) return;
+    const dx = event.clientX - drag.startX, dy = event.clientY - drag.startY;
+    if (drag.moved || Math.hypot(dx, dy) >= 6) move(dx, dy);
+  });
+  function endPointer(event) {
+    if (event.pointerType === 'touch' || drag?.id !== event.pointerId) return;
+    suppressMouseClick = drag.moved;
+    finish();
+  }
+  frame.addEventListener('pointerup', endPointer);
+  frame.addEventListener('pointercancel', endPointer);
+  frame.addEventListener('lostpointercapture', endPointer);
+  frame.addEventListener('click', event => {
+    if (!suppressMouseClick || event.detail === 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+    suppressMouseClick = false;
+  }, true);
+
+  frame.addEventListener('touchstart', event => {
+    suppressMouseClick = false;
+    if (event.touches.length !== 1) { finish(); return; }
+    const leaf = event.target.closest('.campus-leaf');
+    if (!leaf) return;
+    const point = event.touches[0];
+    begin(leaf, point.clientX, point.clientY, point.identifier);
+  }, {passive:true});
+  frame.addEventListener('touchmove', event => {
+    if (!drag || event.touches.length !== 1 || !event.cancelable) return;
+    const point = event.touches[0];
+    const dx = point.clientX - drag.startX, dy = point.clientY - drag.startY;
+    if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+    if (!drag.moved && Math.abs(dy) > Math.abs(dx) && performance.now() - drag.time < 260) {
+      finish();
+      return;
+    }
+    event.preventDefault();
+    move(dx, dy);
+  }, {passive:false});
+  frame.addEventListener('touchend', event => {
+    if (!drag) return;
+    const point = event.changedTouches[0];
+    const dx = Math.abs(point.clientX - drag.startX), dy = Math.abs(point.clientY - drag.startY);
+    if (drag.moved && dx >= 56 && dx > 1.5 * dy && performance.now() - drag.time <= 320) {
+      // Let the original carousel finish a fast swipe, without moving this photo.
+      drag.leaf.style.removeProperty('translate');
+      apply(drag.leaf, offsets[source(drag.leaf)]);
+      drag.leaf.classList.remove('is-dragging');
+      drag.moved = false;
+    } else if (drag.moved) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    finish();
+  }, {passive:false});
+  frame.addEventListener('touchcancel', finish);
+  restore();
+  return restore;
+}
+
 export function mountCampusPreviews(root) {
-  mountCampusWalls(root);
   for (const preview of root.querySelectorAll('[data-campus-preview]')) {
-    const activity = getCampusActivity(preview.dataset.campusPreview);
-    const entries = activity.photos;
-    if (entries.length < 2) continue;
+    const all = preview.dataset.campusPreview === 'all';
+    const activity = all ? null : getCampusActivity(preview.dataset.campusPreview);
+    const entries = all ? lifeEntries() : activity.photos;
     const frame = preview.querySelector('[data-campus-frame]');
+    const restoreOffsets = all ? null : mountFanDrag(frame, activity);
+    if (entries.length < 2) continue;
     const position = preview.querySelector('output');
     function step(delta) {
       const index = wrap(Number(preview.dataset.campusIndex) + delta, entries.length);
       const restore = frame.contains(document.activeElement);
       preview.dataset.campusIndex = String(index);
-      frame.innerHTML = fanLeaves(activity, index);
+      frame.innerHTML = all ? lifeCover(entries, index) : fanLeaves(activity, index);
+      restoreOffsets?.();
       position.textContent = `${index + 1} / ${entries.length}`;
       if (restore) {
-        const active = frame.querySelector(`[data-campus-photo="${index}"]`);
+        const active = all ? frame.querySelector('button') : frame.querySelector(`[data-campus-photo="${index}"]`);
         active.focus({preventScroll:true});
       }
     }
@@ -199,11 +294,7 @@ function indexPage() {
   return `<section class="page campus-page">
     <a class="back-link" href="#/life">← 返回生活足迹</a>
     <header class="campus-heading"><h1 tabindex="-1">校园生活</h1><p>${campusActivities.length} 个活动</p></header>
-    <nav class="campus-wall-albums" aria-label="活动合集"><span>活动合集</span>
-      <a href="${campusRoot}/${swimActivity.id}">${escapeHtml(swimActivity.title)} ↗</a>
-      <a href="${campusRoot}/conferences">参加会议 ↗</a>
-    </nav>
-    ${photoWall('campus')}
+    <div class="campus-albums">${[swimActivity, conferenceGroup].map(activityLink).join('')}</div>
   </section>`;
 }
 

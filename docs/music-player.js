@@ -38,7 +38,7 @@ function mountMusic() {
   player.setAttribute('aria-label', '背景音乐');
   player.innerHTML = `<span class="music-note" aria-hidden="true">♫</span>
     <span class="music-title" data-music-title></span>
-    <button type="button" data-music-toggle aria-label="播放背景音乐"><span class="music-symbol" aria-hidden="true"></span></button>
+    <button type="button" data-music-toggle aria-label="暂停背景音乐"><span class="music-symbol" aria-hidden="true"></span></button>
     <button type="button" data-music-next aria-label="下一首背景音乐" title="下一首背景音乐"><span class="music-skip" aria-hidden="true"></span></button>`;
   const title = player.querySelector('[data-music-title]');
   const toggle = player.querySelector('[data-music-toggle]');
@@ -60,7 +60,9 @@ function mountMusic() {
 
   const audio = document.createElement('audio');
   audio.id = 'site-bgm-audio';
-  audio.preload = 'none';
+  audio.autoplay = true;
+  audio.preload = 'auto';
+  audio.muted = false;
   audio.volume = 0.24;
   audio.hidden = true;
   document.body.append(audio);
@@ -77,10 +79,13 @@ function mountMusic() {
 
   function render() {
     const state = exhausted ? 'error' : !wantsMusic ? 'paused' : hasForeground ? 'foreground' : blocked ? 'blocked' : pending || audio.paused ? 'loading' : 'playing';
-    const action = {error: '重试背景音乐', paused: '播放背景音乐', blocked: '播放背景音乐', foreground: '取消自动恢复背景音乐', loading: '暂停背景音乐', playing: '暂停背景音乐'}[state];
+    const action = {error: '重试背景音乐', paused: '播放背景音乐', blocked: '暂停背景音乐', foreground: '取消自动恢复背景音乐', loading: '暂停背景音乐', playing: '暂停背景音乐'}[state];
     player.dataset.state = state;
     toggle.setAttribute('aria-label', action);
-    toggle.title = action;
+    const waiting = '背景音乐已开启，浏览器正在等待页面互动。';
+    if (state === 'blocked') toggle.setAttribute('aria-description', waiting);
+    else toggle.removeAttribute('aria-description');
+    toggle.title = state === 'blocked' ? action + '（' + waiting + '）' : action;
     title.textContent = current?.title || '';
     title.title = current ? current.title + ' · ' + current.artist : '';
   }
@@ -88,6 +93,7 @@ function mountMusic() {
   function suspend() {
     request++;
     pending = false;
+    audio.autoplay = false;
     audio.pause();
     render();
   }
@@ -98,9 +104,11 @@ function mountMusic() {
     advance();
   }
 
-  async function play() {
-    if (!wantsMusic || hasForeground || exhausted || pending) return;
+  async function play(fromGesture = false) {
+    if (!wantsMusic || hasForeground || exhausted || (pending && !fromGesture)) return;
     const attempt = ++request;
+    audio.autoplay = true;
+    audio.preload = 'auto';
     blocked = false;
     pending = true;
     render();
@@ -134,6 +142,8 @@ function mountMusic() {
     }
     if (!queue.length) queue = shuffleCycle(available, current);
     current = queue.shift();
+    audio.autoplay = wantsMusic && !hasForeground;
+    audio.preload = audio.autoplay ? 'auto' : 'none';
     audio.src = new URL('./assets/' + current.file + '.mp3', import.meta.url).href;
     render();
     if (wantsMusic && !hasForeground) play();
@@ -150,13 +160,14 @@ function mountMusic() {
       resetFailed();
       wantsMusic = true;
       advance();
-    } else if (!wantsMusic || blocked) {
+    } else if (!wantsMusic) {
       wantsMusic = true;
       blocked = false;
       render();
       play();
     } else {
       wantsMusic = false;
+      blocked = false;
       suspend();
     }
   });
@@ -166,21 +177,40 @@ function mountMusic() {
   });
 
   function retryOnGesture(event) {
-    if (!event.isTrusted || !blocked || !wantsMusic || hasForeground || event.target.closest?.('#site-music, audio, video')) return;
-    if (event.type === 'keydown' && (event.repeat || event.ctrlKey || event.metaKey || event.altKey || ['Shift','Control','Alt','Meta','Escape'].includes(event.key))) return;
-    play();
+    if (!event.isTrusted || !wantsMusic || hasForeground || exhausted) return;
+    if (!blocked && !(pending && audio.paused)) return;
+    if (event.type === 'keydown' && (event.repeat || event.ctrlKey || event.metaKey || event.altKey || ['Shift', 'Control', 'Alt', 'Meta', 'Escape'].includes(event.key))) return;
+    if (event.target.closest?.('[data-music-toggle]')) {
+      // A press intended to cancel waiting must not unlock native autoplay.
+      if (event.type !== 'keydown' || [' ', 'Enter'].includes(event.key)) audio.autoplay = false;
+      return;
+    }
+    if (event.target.closest?.('[data-music-next], audio, video')) return;
+    if (event.type === 'pointerdown' && event.pointerType !== 'mouse') return;
+    play(true);
   }
-  document.addEventListener('pointerup', retryOnGesture, true);
-  document.addEventListener('click', retryOnGesture, true);
-  document.addEventListener('keydown', retryOnGesture, true);
+  for (const type of ['pointerdown', 'mousedown', 'pointerup', 'touchend', 'click', 'keydown']) {
+    document.addEventListener(type, retryOnGesture, {capture: true, passive: true});
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && blocked) play();
+  });
 
   audio.addEventListener('ended', () => { if (audio.ended) advance(); });
   audio.addEventListener('error', () => { if (audio.error) skipFailed(); });
-  audio.addEventListener('playing', render);
+  audio.addEventListener('playing', () => {
+    if (!wantsMusic || hasForeground || exhausted) {
+      suspend();
+      return;
+    }
+    blocked = false;
+    render();
+  });
   audio.addEventListener('pause', () => {
     // Also reflect a pause sent by the operating system's media controls.
     if (audio.paused && wantsMusic && !hasForeground && !pending && !audio.ended && !audio.error && !blocked && !exhausted && audio.readyState >= 2) {
       wantsMusic = false;
+      audio.autoplay = false;
     }
     render();
   });

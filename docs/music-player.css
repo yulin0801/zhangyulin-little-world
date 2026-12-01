@@ -64,7 +64,7 @@ body.intro-running .site-music {
   border-left: 7px solid currentColor;
 }
 .site-music .music-skip::after { content: ''; width: 2px; height: 9px; margin-left: 1px; background: currentColor; }
-.site-music:is([data-state="playing"],[data-state="loading"],[data-state="foreground"]) .music-symbol::before {
+.site-music:is([data-state="playing"],[data-state="loading"],[data-state="blocked"],[data-state="foreground"]) .music-symbol::before {
   width: 8px;
   height: 9px;
   box-sizing: border-box;
