@@ -443,11 +443,10 @@ html[data-theme="day"] .theatre-page {
   letter-spacing: -.045em;
 }
 .theatre-hero-deck {
-  margin: 1rem 0 .55rem;
+  margin: 1rem 0 1.45rem;
   color: #f1e2d4;
   font: 400 clamp(.99rem, 1.65vw, 1.27rem)/1.65 var(--theatre-serif);
 }
-.theatre-role-credit { margin: 0 0 1.45rem; color: #d6bda8; font-size: .81rem; }
 .theatre-watch {
   display: inline-flex;
   align-items: center;
@@ -476,7 +475,7 @@ html[data-theme="day"] .theatre-page {
   top: var(--theatre-header-height);
   z-index: 4;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   border-bottom: 1px solid var(--theatre-line);
   background: var(--theatre-nav);
 }
@@ -660,40 +659,74 @@ html[data-theme="day"] .theatre-page {
   outline: 2px solid var(--theatre-accent);
   outline-offset: 3px;
 }
-.theatre-cast-grid, .theatre-stage-grid, .theatre-backstage-grid, .theatre-director-grid {
+.theatre-cast-grid, .theatre-stage-grid, .theatre-backstage-grid, .theatre-rehearsal-grid {
   display: grid;
   gap: clamp(1rem, 3.5vw, 2.15rem);
 }
-.theatre-cast-grid, .theatre-backstage-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.theatre-stage-grid, .theatre-director-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.theatre-backstage-grid, .theatre-rehearsal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.theatre-cast-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.theatre-role { grid-column: span 3; }
+.theatre-role:nth-child(5) { grid-column: 2 / span 3; }
+.theatre-stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .theatre-role .theatre-photo img { aspect-ratio: 4/4.85; object-fit: cover; object-position: center 36%; }
 .theatre-role figcaption { padding: .3rem 0 .85rem; border-bottom: 1px solid var(--theatre-line); }
 .theatre-role h3 { margin-top: 0; }
 .theatre-role p.theatre-role-relation { color: var(--theatre-accent); font-size: .76rem; margin-bottom: .29rem; }
-.theatre-stage-grid img, .theatre-backstage-grid img, .theatre-director-grid img {
+.theatre-stage-grid img, .theatre-backstage-grid img {
   aspect-ratio: 16/10;
   object-fit: cover;
 }
 .theatre-stage-grid figure > figcaption { border-bottom: 1px solid var(--theatre-line); padding-bottom: .55rem; }
-.theatre-backstage-grid, .theatre-director-grid { padding: .35rem 0 1.1rem; }
-.theatre-director-grid {
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
-  width: min(100%, 34rem);
+.theatre-rehearsal-grid {
+  margin-bottom: clamp(1.15rem, 4vw, 2.75rem);
+  padding-bottom: clamp(1rem, 3vw, 1.9rem);
+  border-bottom: 1px solid var(--theatre-line);
 }
-.theatre-director-grid img { object-fit: contain; }
+.theatre-rehearsal-grid img {
+  aspect-ratio: 4/4.2;
+  object-fit: contain;
+}
 
-.theatre-note-layout {
-  display: grid;
-  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
-  align-items: center;
-  gap: clamp(1.05rem, 6vw, 5rem);
-  padding: clamp(1rem, 4vw, 2.65rem);
-  background: var(--theatre-paper);
-  border: 1px solid var(--theatre-line);
+.theatre-message-wall {
+  columns: 2;
+  column-gap: clamp(1rem, 3vw, 2.15rem);
 }
-.theatre-rehearsal-lead { justify-self: center; width: min(100%, 15rem); }
-.theatre-personal-note { margin: 0; }
-.theatre-colophon { padding-top: 1.15rem; color: var(--theatre-muted); font-size: .75rem; line-height: 1.6; }
+.theatre-message {
+  display: inline-block;
+  width: 100%;
+  break-inside: avoid;
+  margin-bottom: clamp(1rem, 3vw, 1.85rem);
+  padding: clamp(1.2rem, 3.3vw, 2.65rem);
+  border: 1px solid var(--theatre-line);
+  border-top: 2px solid var(--theatre-accent);
+  background: var(--theatre-paper);
+}
+.theatre-message:nth-child(3n + 2) { background: var(--theatre-raised); }
+.theatre-message h3 {
+  margin: 0 0 .9rem;
+  color: var(--theatre-accent);
+  font: 550 clamp(1.15rem, 2.4vw, 1.6rem)/1.3 var(--theatre-serif);
+}
+.theatre-message p {
+  margin: .78rem 0 0;
+  color: var(--theatre-ink);
+  font-size: clamp(.88rem, 1.25vw, .98rem);
+  line-height: 1.95;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .theatre-message-arrived {
+    animation: theatre-message-float .68s cubic-bezier(.22, .64, .28, 1);
+  }
+  .theatre-message-arrived:nth-child(even) { animation-delay: .07s; animation-fill-mode: backwards; }
+  @keyframes theatre-message-float {
+    0% { opacity: .72; transform: translateY(14px); }
+    70% { transform: translateY(-2px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+}
+@media (max-width: 740px) {
+  .theatre-message-wall { columns: 1; }
+}
 
 @media (max-width: 850px) {
   .theatre-page { --theatre-header-height: 74px; }
@@ -719,29 +752,20 @@ html[data-theme="day"] .theatre-page {
   .theatre-hero-image { inset: 0 0 auto; width: 100%; height: 58%; object-position: center; }
   .theatre-hero::after { background: linear-gradient(0deg, #17130f 39%, #17130fd9 50%, transparent 75%); }
   .theatre-hero h1 { font-size: clamp(2.5rem, 11vw, 3.3rem); }
-  .theatre-hero-deck { margin: .6rem 0 .35rem; }
-  .theatre-role-credit { margin-bottom: .8rem; }
+  .theatre-hero-deck { margin: .6rem 0 .8rem; }
   .theatre-hero-caption { position: static; margin-top: .9rem; font-size: .7rem; }
-  .theatre-guide button { font-size: .74rem; }
+  .theatre-guide button { font-size: .73rem; padding-inline: .12rem; }
   .theatre-intro, .theatre-exhibit-head { grid-template-columns: 1fr; }
   .theatre-poster { width: min(76%, 15rem); justify-self: start; }
-  .theatre-cast-grid, .theatre-backstage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .theatre-note-layout, .theatre-analysis dl { grid-template-columns: 1fr; }
-  .theatre-rehearsal-lead { width: min(68%, 13rem); justify-self: start; }
+  .theatre-backstage-grid, .theatre-rehearsal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .theatre-cast-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .theatre-role, .theatre-role:nth-child(5) { grid-column: span 2; }
+  .theatre-role:last-child { grid-column: 2 / span 2; }
+  .theatre-analysis dl { grid-template-columns: 1fr; }
 }
 @media (max-width: 350px) {
   .theatre-page { padding-inline: .7rem; }
+  .theatre-guide button { font-size: .69rem; }
   .theatre-hero-deck { font-size: .95rem; }
 }
 
-.theatre-colophon dl {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .6rem 1rem;
-  margin: 0;
-  padding-bottom: .9rem;
-  border-bottom: 1px solid var(--theatre-line);
-}
-.theatre-colophon dt { color: var(--theatre-muted); }
-.theatre-colophon dd { margin: .18rem 0 0; color: var(--theatre-ink); }
-.theatre-colophon p { margin: .75rem 0 0; }

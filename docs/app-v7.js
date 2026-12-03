@@ -5,8 +5,8 @@ import {readers} from './readers.js?v=22.2';
 import {metadata,topics,kinds,order} from './catalogue.js?v=22.1';
 import './navigation.js?v=16.0';
 import {setIslandHomeActive} from './island-home.js?v=38.2';
-import {academicIntro,awardsPage,worksPage,worksRoute,lifeOverview} from './academic.js?v=38.3';
-import {campusPage,getCampusActivity,mountCampusPreviews} from './campus-life.js?v=2.0';
+import {academicIntro,awardsPage,worksPage,worksRoute,lifeOverview} from './academic.js?v=38.4';
+import {campusPage,getCampusActivity,mountCampusPreviews} from './campus-life.js?v=2.1';
 import {mountPaperLibrary,paperEntry} from './works-library.js?v=37.0';
 import {internshipPage,internshipWorkPage,mountInternship,destroyInternship} from './internship.js?v=30.1';
 import {educationPage,skillsPage,contactPage,mountProfile,destroyProfile} from './profile.js?v=35.0';
@@ -22,6 +22,7 @@ const e=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 let catalogueRoute='academic/works?format=text',reader=null,viewerGallery=[],viewerIndex=0,viewerHeading='',savedFocus=null,readingObserver=null,viewerLocationOnly=false,viewerLoop=false;
 let unmountLibrary=null,paperOpener=null,travelModule;
 let renderVersion=0;
+let unmountCampus;
 try{const saved=sessionStorage.getItem('yulin-catalogue-route');if(saved&&/^academic\/works(?:\?[^#]*)?$/.test(saved))catalogueRoute=saved;}catch{}
 const link=(route,label,cls='text-link')=>`<a class="${cls}" href="#/${e(route)}">${label}</a>`;
 const back=(route,label)=>link(route,`← ${e(label)}`,'back-link');
@@ -172,6 +173,7 @@ function videoPage(v,fromLife=false){return `<article class="page video-detail">
 async function render(){
  const version=++renderVersion;
  closeViewer();closePaperDialog();unmountLibrary?.();unmountLibrary=null;
+ unmountCampus?.();unmountCampus=undefined;
  travelModule?.destroyTravel();destroyInternship();destroyProfile();destroyEducationJourney();destroyHonors();readingObserver?.disconnect();reader=null;
  const [route,query='']=location.hash.replace(/^#\/?/,'').split('?');let path=route||'home';const params=new URLSearchParams(query);
  const aliases={downloads:'academic/works',aejmc:'project/aejmc',challenge:'project/challenge',works:'academic/works',research:'academic','research/courses':'academic/works'};
@@ -190,7 +192,7 @@ async function render(){
  document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  window.scrollTo({top:0,behavior:'instant'});const h=view.querySelector('h1');if(h)h.focus({preventScroll:true});document.title=path==='home'?'张渝琳 · 我的小世界':(path==='academic'?'学业探索':h?.textContent||'作品')+' · 张渝琳';
  if(reader){if(reader.mode==='all'&&reader.index>0)document.getElementById('document-page-'+reader.index)?.scrollIntoView({block:'start',behavior:'instant'});observeReading();}
- if(nav==='life')mountCampusPreviews(view);
+ if(nav==='life')unmountCampus=mountCampusPreviews(view);
  if(travelRoute){
   if(travelModule) travelModule.mountTravel({openViewer});
   else {

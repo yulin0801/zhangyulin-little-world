@@ -1,4 +1,4 @@
-import {theatreActivity, theatrePage, getTheatreGallery, mountTheatreGuide} from './theatre.js?v=2.0';
+import {theatreActivity, theatrePage, getTheatreGallery, mountTheatreGuide} from './theatre.js?v=2.1';
 import {campusConferences} from './campus-conferences.js?v=1.2';
 import {practiceEvidenceGroups} from './practice-evidence.js?v=30.0';
 
@@ -181,7 +181,7 @@ function mountFanHover(frame, select) {
 }
 
 export function mountCampusPreviews(root) {
-  mountTheatreGuide(root);
+  const unmountGuide = mountTheatreGuide(root);
   for (const preview of root.querySelectorAll('[data-campus-preview]')) {
     const activity = getCampusActivity(preview.dataset.campusPreview);
     const entries = activity.photos;
@@ -235,6 +235,7 @@ export function mountCampusPreviews(root) {
       step(x < 0 ? 1 : -1);
     }, {passive:false});
   }
+  return unmountGuide;
 }
 
 const volunteerActivities = [
