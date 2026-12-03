@@ -60,20 +60,3 @@ html[data-theme="day"] { color-scheme: light; }
   .island-theme-switch { right: .75rem; }
 }
 
-.island-3d-toggle {
-  position: absolute;
-  right: .35rem;
-  bottom: .35rem;
-  min-height: 2.75rem;
-  padding: .35rem .8rem;
-  border: 1px solid #a48ba7;
-  border-radius: 999px;
-  background: #22243a;
-  color: #fff1eb;
-  font: 500 .8rem/1.3 system-ui, sans-serif;
-}
-[data-theme="day"] .island-3d-toggle {
-  border-color: #be83a2;
-  background: #fffbfd;
-  color: #61294b;
-}

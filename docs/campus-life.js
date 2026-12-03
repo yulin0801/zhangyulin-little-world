@@ -1,3 +1,4 @@
+import {theatreActivity, theatrePage, getTheatreGallery} from './theatre.js';
 import {campusConferences} from './campus-conferences.js?v=1.2';
 import {practiceEvidenceGroups} from './practice-evidence.js?v=30.0';
 
@@ -36,7 +37,7 @@ const conferenceGroup = {
 };
 
 export function getCampusActivity(id) {
-  return id === conferenceGroup.id ? conferenceGroup : campusActivities.find(activity => activity.id === id);
+  return id === conferenceGroup.id ? conferenceGroup : campusActivities.find(activity => activity.id === id) || getTheatreGallery(id);
 }
 
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
@@ -48,7 +49,10 @@ const volunteerGroup = {
   title: '志愿服务',
   summary: '累计 260 小时',
   action: '查看项目',
-  coverImage: 'campus-volunteer-hours.jpg',
+  coverImage: {
+    src: 'campus-volunteer-hours.jpg', width: 1234, height: 780,
+    alt: '志愿档案截图，服务时长 260 小时',
+  },
 };
 
 function dateAndCount(activity) {
@@ -124,9 +128,10 @@ function activityTitle(activity, tag) {
 function activityLink(activity) {
   const link = activityHref(activity);
   const action = activity.action || (activity.isGroup ? '查看会议' : '查看相册');
-  const preview = activity.coverImage
-    ? `<a class="campus-fan-stage campus-cover" href="${link}" aria-label="${action} · ${escapeHtml(activity.title)}">
-        <img src="${escapeHtml(activity.coverImage)}" width="1234" height="780" loading="lazy" decoding="async" alt="志愿档案截图，服务时长 260 小时">
+  const cover = activity.coverImage;
+  const preview = cover
+    ? `<a class="campus-fan-stage campus-cover${cover.width < cover.height ? ' campus-cover--poster' : ''}" href="${link}" aria-label="${action} · ${escapeHtml(activity.title)}">
+        <img src="${escapeHtml(cover.src)}" width="${cover.width}" height="${cover.height}" loading="lazy" decoding="async" alt="${escapeHtml(cover.alt)}">
       </a>`
     : albumFan(activity);
   return `<article class="campus-album-link">
@@ -259,7 +264,7 @@ function indexPage() {
   return `<section class="page campus-page">
     <a class="back-link" href="#/life">← 返回生活足迹</a>
     <header class="campus-heading"><h1 tabindex="-1">校园生活</h1></header>
-    <div class="campus-albums">${[swimActivity, conferenceGroup, volunteerGroup].map(activityLink).join('')}</div>
+    <div class="campus-albums">${[swimActivity, conferenceGroup, theatreActivity, volunteerGroup].map(activityLink).join('')}</div>
   </section>`;
 }
 
@@ -300,6 +305,7 @@ function activityPage(activity) {
 }
 
 export function campusPage(path = '') {
+  if (path === theatreActivity.id) return theatrePage();
   if (path === volunteerGroup.id) return volunteerPage();
   if (path === conferenceGroup.id) return conferencesPage();
   const activity = campusActivities.find(entry => (entry.route || entry.id) === path);

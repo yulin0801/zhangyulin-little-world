@@ -331,3 +331,229 @@ html[data-theme="day"] .campus-page {
 @media (max-width: 720px) {
   .campus-volunteer-list { grid-template-columns: 1fr; }
 }
+
+.campus-cover--poster {
+  background: radial-gradient(ellipse at 62% 45%, #633522 0, #312021 64%, #21191b 100%);
+}
+.campus-cover--poster img {
+  max-width: min(58%, 12rem);
+  border-color: #e7c3a2;
+}
+
+.theatre-page {
+  --theatre-serif: "Songti SC", "Noto Serif CJK SC", STSong, SimSun, serif;
+  --theatre-line: #845d50;
+  --theatre-accent: #edaa80;
+  --theatre-panel: #211b1d;
+  --theatre-caption: #cfc2bf;
+  color: var(--ink);
+}
+html[data-theme="day"] .theatre-page {
+  --theatre-line: #c7a795;
+  --theatre-accent: #914d38;
+  --theatre-panel: #fcf0e8;
+  --theatre-caption: #725653;
+}
+.theatre-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  min-height: clamp(31rem, 54vw, 43rem);
+  padding: clamp(2rem, 6vw, 6rem);
+  margin-block: 1.25rem 0;
+  overflow: hidden;
+  border: 1px solid #764934;
+  border-radius: 9px;
+  background:
+    radial-gradient(ellipse at 80% 31%, #8a4a31 0%, #472c27 33%, transparent 64%),
+    #201719;
+  color: #f8eee1;
+}
+.theatre-kicker {
+  margin: 0 0 1.5rem;
+  color: #f0b690;
+  font-size: .82rem;
+  letter-spacing: .2em;
+}
+.theatre-hero h1 {
+  margin: 0;
+  color: inherit;
+  font: 500 clamp(3.6rem, 8.7vw, 7.4rem)/1.05 var(--theatre-serif);
+  letter-spacing: -.06em;
+}
+.theatre-hero h1 span {
+  display: block;
+  color: #f6c98f;
+}
+.theatre-setting {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1rem;
+  margin: 1.6rem 0 1.15rem;
+  color: #e2c4b2;
+  font-size: .84rem;
+}
+.theatre-watch {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 44px;
+  padding: .6rem .95rem;
+  border-radius: 4px;
+  background: #f2c090;
+  color: #281816;
+  font-weight: 650;
+  font-size: .85rem;
+}
+.theatre-watch:hover { background: #ffe2bb; }
+.theatre-poster { width: min(100%, 21rem); justify-self: center; margin: 0; }
+.theatre-photo {
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--theatre-panel);
+  cursor: zoom-in;
+}
+.theatre-poster .theatre-photo {
+  box-shadow: 0 15px 44px #1a0c0bcf, 0 0 0 1px #f4be9166;
+}
+.theatre-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+.theatre-enlarge {
+  position: absolute;
+  right: .6rem;
+  bottom: .6rem;
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #1a1315e6;
+  color: #fae6d5;
+  border: 1px solid #f5dec88f;
+  font: 1rem/1 system-ui, sans-serif;
+}
+.theatre-photo:focus-visible, .theatre-watch:focus-visible, .theatre-backstage summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.theatre-story {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(1.7rem, 6vw, 5rem);
+  padding: clamp(1.4rem, 4vw, 3rem);
+  margin: 1rem 0 clamp(3.3rem, 8vw, 6.6rem);
+  border: 1px solid var(--theatre-line);
+  border-radius: 8px;
+  background: var(--theatre-panel);
+}
+.theatre-story h2, .theatre-section > h2 {
+  margin: 0;
+  color: var(--ink);
+  font: 500 clamp(1.65rem, 3.3vw, 2.55rem)/1.25 var(--theatre-serif);
+}
+.theatre-story p {
+  margin: .85rem 0 0;
+  color: var(--theatre-caption);
+  font-size: .94rem;
+  line-height: 1.9;
+}
+.theatre-timeline {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.theatre-timeline li {
+  display: grid;
+  align-content: start;
+  gap: .5rem;
+  padding: .65rem .28rem 0;
+  border-top: 1px solid var(--theatre-line);
+  color: var(--theatre-caption);
+  font-size: .76rem;
+}
+.theatre-timeline strong { color: var(--theatre-accent); font-size: .9rem; }
+.theatre-section { margin-bottom: clamp(3rem, 8vw, 6.8rem); }
+.theatre-section > h2 {
+  margin-bottom: clamp(1.1rem, 3vw, 2rem);
+  padding-bottom: .8rem;
+  border-bottom: 1px solid var(--theatre-line);
+}
+.theatre-section figure { margin: 0; min-width: 0; }
+.theatre-section figcaption {
+  margin-top: .6rem;
+  color: var(--theatre-caption);
+  font-size: .84rem;
+  line-height: 1.5;
+}
+.theatre-stage-grid, .theatre-rehearsal-grid, .theatre-backstage-grid, .theatre-cast-grid {
+  display: grid;
+  gap: clamp(.8rem, 2.8vw, 1.6rem);
+}
+.theatre-stage-grid, .theatre-rehearsal-grid, .theatre-backstage-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.theatre-stage-grid > :first-child { grid-column: 1 / -1; }
+.theatre-stage-grid > :first-child img { max-height: 36rem; object-fit: cover; }
+.theatre-stage-grid figure:not(:first-child) img, .theatre-backstage-grid img { aspect-ratio: 16 / 10; object-fit: cover; }
+.theatre-cast-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.theatre-cast-grid img { aspect-ratio: 2 / 3; object-fit: cover; }
+.theatre-cast-grid figure:last-child img { object-position: 45% center; }
+.theatre-rehearsal-grid img { aspect-ratio: 4 / 5; object-fit: contain; }
+.theatre-backstage {
+  margin-top: 1.35rem;
+  border-top: 1px solid var(--theatre-line);
+  border-bottom: 1px solid var(--theatre-line);
+}
+.theatre-backstage summary {
+  padding-block: .85rem;
+  color: var(--theatre-accent);
+  cursor: pointer;
+}
+.theatre-backstage summary span {
+  margin-inline-start: .55rem;
+  color: var(--theatre-caption);
+  font-size: .8rem;
+}
+.theatre-backstage-grid { padding: .3rem 0 1.25rem; }
+
+@media (max-width: 780px) {
+  .theatre-hero {
+    min-height: unset;
+    gap: clamp(.85rem, 3vw, 2rem);
+    padding: clamp(1rem, 4.8vw, 2.8rem);
+  }
+  .theatre-story { grid-template-columns: 1fr; }
+  .theatre-cast-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 510px) {
+  .theatre-hero {
+    grid-template-columns: 1fr;
+    padding-block: 1.8rem;
+  }
+  .theatre-kicker { margin-bottom: .8rem; }
+  .theatre-hero h1 { font-size: clamp(2.5rem, 9.5vw, 3.3rem); letter-spacing: -.04em; }
+  .theatre-hero h1 span { display: inline; }
+  .theatre-poster { width: min(72%, 15rem); }
+  .theatre-setting { margin: .8rem 0; }
+  .theatre-cast-grid, .theatre-backstage-grid, .theatre-stage-grid, .theatre-rehearsal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .theatre-rehearsal-grid > :first-child { grid-column: 1 / -1; }
+  .theatre-rehearsal-grid > :first-child img { max-height: 16rem; }
+}
