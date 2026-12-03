@@ -38,7 +38,7 @@ function mountMusic() {
   player.setAttribute('aria-label', '背景音乐');
   player.innerHTML = `<span class="music-note" aria-hidden="true">♫</span>
     <span class="music-title" data-music-title><span class="music-title-strip"><span class="music-title-text"></span><span class="music-title-repeat" aria-hidden="true"></span></span></span>
-    <button type="button" data-music-toggle aria-label="暂停背景音乐"><span class="music-symbol" aria-hidden="true"></span></button>
+    <button type="button" data-music-toggle aria-label="播放背景音乐"><span class="music-symbol" aria-hidden="true"></span></button>
     <button type="button" data-music-next aria-label="下一首背景音乐" title="下一首背景音乐"><span class="music-skip" aria-hidden="true"></span></button>`;
   const title = player.querySelector('[data-music-title]');
   const titleStrip = title.firstElementChild;
@@ -75,8 +75,7 @@ function mountMusic() {
 
   const audio = document.createElement('audio');
   audio.id = 'site-bgm-audio';
-  audio.autoplay = true;
-  audio.preload = 'auto';
+  audio.preload = 'none';
   audio.muted = false;
   audio.volume = 0.24;
   audio.hidden = true;
@@ -84,7 +83,7 @@ function mountMusic() {
 
   let current = null;
   let queue = [];
-  let wantsMusic = true;
+  let wantsMusic = !matchMedia('(max-width: 740px), (pointer: coarse)').matches && !navigator.connection?.saveData;
   let request = 0;
   let pending = false;
   let blocked = false;
@@ -122,6 +121,8 @@ function mountMusic() {
     const attempt = ++request;
     audio.autoplay = true;
     audio.preload = 'auto';
+    const source = new URL('./assets/' + current.file + '.mp3', import.meta.url).href;
+    if (audio.src !== source) audio.src = source;
     blocked = false;
     pending = true;
     render();
@@ -160,9 +161,6 @@ function mountMusic() {
     title.title = current.title + ' · ' + current.artist;
     measureTitle();
     for (const animation of titleStrip.getAnimations()) animation.currentTime = 0;
-    audio.autoplay = wantsMusic && !hasForeground;
-    audio.preload = audio.autoplay ? 'auto' : 'none';
-    audio.src = new URL('./assets/' + current.file + '.mp3', import.meta.url).href;
     render();
     if (wantsMusic && !hasForeground) play();
   }

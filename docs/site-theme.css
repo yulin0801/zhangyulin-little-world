@@ -45,7 +45,7 @@ html[data-theme="day"] { color-scheme: light; }
   background: radial-gradient(ellipse at 51% 49%, #d1e9f3 0, #e5f1f5 45%, #fff5ef 83%);
 }
 [data-theme="day"] .island-home::before { opacity: 0; }
-[data-theme="day"] .island-viewport:not(.is-ready) { background-image: url("island-overview-day.png"); }
+[data-theme="day"] .island-viewport:not(.is-ready) { background-image: url("island-overview-day.webp"); }
 [data-theme="day"] #island-title { color: #3d2b45; }
 [data-theme="day"] .island-reset { background: #fff9fc; border-color: #be83a2; color: #61294b; }
 [data-theme="day"] .island-home :is(button, a, canvas):focus-visible { outline-color: #862553; }
@@ -58,4 +58,22 @@ html[data-theme="day"] { color-scheme: light; }
   .site-header-actions { gap: .18rem; }
   .theme-switch button { padding-inline: .42rem; }
   .island-theme-switch { right: .75rem; }
+}
+
+.island-3d-toggle {
+  position: absolute;
+  right: .35rem;
+  bottom: .35rem;
+  min-height: 2.75rem;
+  padding: .35rem .8rem;
+  border: 1px solid #a48ba7;
+  border-radius: 999px;
+  background: #22243a;
+  color: #fff1eb;
+  font: 500 .8rem/1.3 system-ui, sans-serif;
+}
+[data-theme="day"] .island-3d-toggle {
+  border-color: #be83a2;
+  background: #fffbfd;
+  color: #61294b;
 }

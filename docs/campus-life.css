@@ -286,3 +286,40 @@ html[data-theme="day"] .campus-page {
   height: 100%;
   object-fit: contain;
 }
+
+.campus-volunteers {
+  margin-block: clamp(2.25rem, 5vw, 4.5rem);
+}
+.campus-volunteer-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.campus-volunteer-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .5rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--night-surface, #fff9fc);
+  color: var(--ink);
+}
+.campus-volunteer-card h3,
+.campus-volunteer-card p { margin: 0; }
+.campus-volunteer-card h3 { font-size: 1.125rem; }
+.campus-volunteer-card p { font-size: .875rem; line-height: 1.7; }
+.campus-volunteer-card .campus-volunteer-period { color: var(--muted); }
+.campus-volunteer-card .campus-volunteer-hours { color: var(--accent); }
+.campus-volunteer-card .campus-open {
+  margin-top: auto;
+  padding: .65rem 0;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+}
+@media (max-width: 720px) {
+  .campus-volunteer-list { grid-template-columns: 1fr; }
+}

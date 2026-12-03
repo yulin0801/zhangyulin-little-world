@@ -1,4 +1,5 @@
 import {campusConferences} from './campus-conferences.js?v=1.2';
+import {practiceEvidenceGroups} from './practice-evidence.js?v=30.0';
 
 const campusRoot = '#/life/campus';
 
@@ -130,7 +131,7 @@ export function campusLifePortal() {
     <div class="life-portal-image">
       <img src="${escapeHtml(photo.thumb)}" srcset="${escapeHtml(photo.thumb)} 960w, ${escapeHtml(photo.src)} ${photo.width}w" sizes="(max-width: 720px) 90vw, 45vw" alt="${escapeHtml(photo.caption)}" width="${photo.width}" height="${photo.height}" decoding="async">
     </div>
-    <div><h2>校园生活</h2><span>校园活动与照片合集 ↗</span></div>
+    <div><h2>校园生活</h2><span>校园相册与志愿活动 ↗</span></div>
   </a>`;
 }
 
@@ -216,11 +217,35 @@ export function mountCampusPreviews(root) {
   }
 }
 
+const volunteerActivities = [
+  {title: '蓝信封志愿服务', description: '通信大使，与乡村儿童一对一书信陪伴。', hours: 36},
+  {title: '旷野音乐节志愿服务', description: '北京音乐产业园。', hours: 24},
+  {title: '校园志愿服务', description: '新闻学院志愿活动、口述历史展馆讲解及文字整理、招生宣讲。'},
+];
+
+function volunteerSection() {
+  return `<section class="campus-volunteers" aria-labelledby="volunteer-heading">
+    <h2 class="campus-meeting-heading" id="volunteer-heading">志愿活动</h2>
+    <div class="campus-volunteer-list">${volunteerActivities.map((activity, index) => {
+      const evidence = practiceEvidenceGroups.volunteer[index];
+      const label = activity.hours ? '查看志愿证书' : '查看完整记录';
+      return `<article class="campus-volunteer-card">
+        <p class="campus-volunteer-period">${escapeHtml(evidence.period)}</p>
+        <h3>${escapeHtml(activity.title)}</h3>
+        <p>${escapeHtml(activity.description)}</p>
+        ${activity.hours ? `<p class="campus-volunteer-hours">${activity.hours} 小时</p>` : ''}
+        <button type="button" class="campus-open" data-certificate-group="volunteer" data-certificate-index="${index}" aria-label="${label}：${escapeHtml(evidence.title)}">${label} <span aria-hidden="true">↗</span></button>
+      </article>`;
+    }).join('')}</div>
+  </section>`;
+}
+
 function indexPage() {
   return `<section class="page campus-page">
     <a class="back-link" href="#/life">← 返回生活足迹</a>
-    <header class="campus-heading"><h1 tabindex="-1">校园生活</h1><p>${campusActivities.length} 个活动</p></header>
+    <header class="campus-heading"><h1 tabindex="-1">校园生活</h1><p>${campusActivities.length} 个相册</p></header>
     <div class="campus-albums">${[swimActivity, conferenceGroup].map(activityLink).join('')}</div>
+    ${volunteerSection()}
   </section>`;
 }
 
