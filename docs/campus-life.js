@@ -43,7 +43,16 @@ const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[char]);
 
+const volunteerGroup = {
+  id: 'volunteer',
+  title: '志愿服务',
+  summary: '累计 260 小时',
+  action: '查看项目',
+  coverImage: 'campus-volunteer-hours.jpg',
+};
+
 function dateAndCount(activity) {
+  if (activity.summary) return `<span class="campus-meta">${escapeHtml(activity.summary)}</span>`;
   if (activity.isGroup) return `<span class="campus-meta">${activity.groupCount} 场会议</span>`;
   const date = activity.date;
   const displayDate = activity.dateLabel ?? date.replaceAll('-', '.');
@@ -114,14 +123,19 @@ function activityTitle(activity, tag) {
 
 function activityLink(activity) {
   const link = activityHref(activity);
-  const action = activity.isGroup ? '查看会议' : '查看相册';
+  const action = activity.action || (activity.isGroup ? '查看会议' : '查看相册');
+  const preview = activity.coverImage
+    ? `<a class="campus-fan-stage campus-cover" href="${link}" aria-label="${action} · ${escapeHtml(activity.title)}">
+        <img src="${escapeHtml(activity.coverImage)}" width="1234" height="780" loading="lazy" decoding="async" alt="志愿档案截图，服务时长 260 小时">
+      </a>`
+    : albumFan(activity);
   return `<article class="campus-album-link">
     <a class="campus-album-copy" href="${link}" aria-label="${action} · ${escapeHtml(activity.title)}">
       ${dateAndCount(activity)}
       ${activityTitle(activity, 'h2')}
       <span class="campus-open">${action} <span aria-hidden="true">↗</span></span>
     </a>
-    ${albumFan(activity)}
+    ${preview}
   </article>`;
 }
 
@@ -223,9 +237,10 @@ const volunteerActivities = [
   {title: '校园志愿服务', description: '新闻学院志愿活动、口述历史展馆讲解及文字整理、招生宣讲。'},
 ];
 
-function volunteerSection() {
-  return `<section class="campus-volunteers" aria-labelledby="volunteer-heading">
-    <h2 class="campus-meeting-heading" id="volunteer-heading">志愿活动</h2>
+function volunteerPage() {
+  return `<section class="page campus-page campus-detail">
+    <a class="back-link" href="${campusRoot}">← 返回校园生活</a>
+    <header class="campus-heading">${activityTitle(volunteerGroup, 'h1')}<p>${escapeHtml(volunteerGroup.summary)}</p></header>
     <div class="campus-volunteer-list">${volunteerActivities.map((activity, index) => {
       const evidence = practiceEvidenceGroups.volunteer[index];
       const label = activity.hours ? '查看志愿证书' : '查看完整记录';
@@ -243,9 +258,8 @@ function volunteerSection() {
 function indexPage() {
   return `<section class="page campus-page">
     <a class="back-link" href="#/life">← 返回生活足迹</a>
-    <header class="campus-heading"><h1 tabindex="-1">校园生活</h1><p>${campusActivities.length} 个相册</p></header>
-    <div class="campus-albums">${[swimActivity, conferenceGroup].map(activityLink).join('')}</div>
-    ${volunteerSection()}
+    <header class="campus-heading"><h1 tabindex="-1">校园生活</h1></header>
+    <div class="campus-albums">${[swimActivity, conferenceGroup, volunteerGroup].map(activityLink).join('')}</div>
   </section>`;
 }
 
@@ -286,6 +300,7 @@ function activityPage(activity) {
 }
 
 export function campusPage(path = '') {
+  if (path === volunteerGroup.id) return volunteerPage();
   if (path === conferenceGroup.id) return conferencesPage();
   const activity = campusActivities.find(entry => (entry.route || entry.id) === path);
   return activity ? activityPage(activity) : indexPage();

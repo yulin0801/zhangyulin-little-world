@@ -43,7 +43,7 @@ html[data-theme="day"] .campus-page {
   color: var(--ink);
   isolation: isolate;
 }
-.campus-album-copy:focus-visible, .campus-leaf:focus-visible, .campus-photo:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+.campus-album-copy:focus-visible, .campus-leaf:focus-visible, .campus-photo:focus-visible, .campus-cover:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
 .campus-album-copy {
   grid-area: 1 / 1;
   display: flex;
@@ -112,6 +112,17 @@ html[data-theme="day"] .campus-page {
   opacity: .7;
   background: repeating-radial-gradient(ellipse at 50% 115%, transparent 0 39px, var(--campus-rule) 40px, transparent 41px 80px);
   pointer-events: none;
+}
+.campus-cover { padding: clamp(1rem, 4vw, 2.5rem); }
+.campus-cover img {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  height: auto;
+  border: .375rem solid var(--campus-sheet);
+  border-radius: 4px;
+  box-shadow: 0 5px 11px var(--campus-shadow);
 }
 .campus-fan {
   display: block;
@@ -287,9 +298,6 @@ html[data-theme="day"] .campus-page {
   object-fit: contain;
 }
 
-.campus-volunteers {
-  margin-block: clamp(2.25rem, 5vw, 4.5rem);
-}
 .campus-volunteer-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

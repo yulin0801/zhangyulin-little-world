@@ -83,7 +83,7 @@ function mountMusic() {
 
   let current = null;
   let queue = [];
-  let wantsMusic = !matchMedia('(max-width: 740px), (pointer: coarse)').matches && !navigator.connection?.saveData;
+  let wantsMusic = true;
   let request = 0;
   let pending = false;
   let blocked = false;
@@ -93,10 +93,10 @@ function mountMusic() {
 
   function render() {
     const state = exhausted ? 'error' : !wantsMusic ? 'paused' : hasForeground ? 'foreground' : blocked ? 'blocked' : pending || audio.paused ? 'loading' : 'playing';
-    const action = {error: '重试背景音乐', paused: '播放背景音乐', blocked: '暂停背景音乐', foreground: '取消自动恢复背景音乐', loading: '暂停背景音乐', playing: '暂停背景音乐'}[state];
+    const action = {error: '重试背景音乐', paused: '播放背景音乐', blocked: '播放背景音乐', foreground: '取消自动恢复背景音乐', loading: '暂停背景音乐', playing: '暂停背景音乐'}[state];
     player.dataset.state = state;
     toggle.setAttribute('aria-label', action);
-    const waiting = '背景音乐已开启，浏览器正在等待页面互动。';
+    const waiting = '轻触页面即可播放背景音乐。';
     if (state === 'blocked') toggle.setAttribute('aria-description', waiting);
     else toggle.removeAttribute('aria-description');
     toggle.title = state === 'blocked' ? action + '（' + waiting + '）' : action;
@@ -176,11 +176,9 @@ function mountMusic() {
       resetFailed();
       wantsMusic = true;
       advance();
-    } else if (!wantsMusic) {
+    } else if (!wantsMusic || blocked) {
       wantsMusic = true;
-      blocked = false;
-      render();
-      play();
+      play(true);
     } else {
       wantsMusic = false;
       blocked = false;
@@ -196,12 +194,7 @@ function mountMusic() {
     if (!event.isTrusted || !wantsMusic || hasForeground || exhausted) return;
     if (!blocked && !(pending && audio.paused)) return;
     if (event.type === 'keydown' && (event.repeat || event.ctrlKey || event.metaKey || event.altKey || ['Shift', 'Control', 'Alt', 'Meta', 'Escape'].includes(event.key))) return;
-    if (event.target.closest?.('[data-music-toggle]')) {
-      // A press intended to cancel waiting must not unlock native autoplay.
-      if (event.type !== 'keydown' || [' ', 'Enter'].includes(event.key)) audio.autoplay = false;
-      return;
-    }
-    if (event.target.closest?.('[data-music-next], audio, video')) return;
+    if (event.target.closest?.('[data-music-toggle], [data-music-next], audio, video')) return;
     if (event.type === 'pointerdown' && event.pointerType !== 'mouse') return;
     play(true);
   }

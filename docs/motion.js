@@ -163,5 +163,5 @@
   });
   reduced.addEventListener('change', () => { if (reduced.matches && active) finish(); });
 
-  if (isHome() && !matchMedia('(max-width: 740px), (pointer: coarse)').matches) start();
+  if (isHome()) start();
 })();

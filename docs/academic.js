@@ -1,4 +1,4 @@
-import {campusLifePortal} from './campus-life.js?v=1.7';
+import {campusLifePortal} from './campus-life.js?v=1.8';
 import {certificateCard} from './certificates.js?v=30.0';
 import {honorsWall} from './honors-motion.js?v=30.0';
 import {projects,videos} from './projects.js?v=24.0';
@@ -46,5 +46,5 @@ export function worksPage(params,card){
 }
 export function lifeOverview(){return `<section class="page life-overview"><a class="back-link" href="#/home">← 首页</a><div class="life-intro"><span class="page-label">生活足迹 / LIFE</span><h1 tabindex="-1">生活，还有很多面。</h1></div><div class="life-portals"><a href="#/life/travel" class="life-portal"><div class="life-portal-image life-travel-cover"><img src="assets/travel/aosen-20261103/aosen-k0a3723-large.webp" alt="我在奥林匹克森林公园南园的秋叶旁"></div><div><h2>旅行相册</h2><span>城市与沿途的风景 ↗</span></div></a>${campusLifePortal()}</div></section>`;}
 // Older entry modules still import these two names.
-export {campusPage as performancesPage} from './campus-life.js?v=1.7';
+export {campusPage as performancesPage} from './campus-life.js?v=1.8';
 export const livePhotos = [];
