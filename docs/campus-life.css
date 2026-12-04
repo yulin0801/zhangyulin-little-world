@@ -592,28 +592,18 @@ html[data-theme="day"] .theatre-page {
   font-size: .86rem;
   line-height: 1.8;
 }
-.theatre-disclosure {
+.theatre-analysis {
   margin-top: clamp(1.3rem, 3.3vw, 2.6rem);
-  padding-inline: clamp(.65rem, 2.5vw, 1.1rem);
+  padding: .9rem clamp(.65rem, 2.5vw, 1.1rem) 0;
   border: 1px solid var(--theatre-line);
   background: var(--theatre-paper);
 }
-.theatre-disclosure summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .5rem;
-  min-height: 48px;
-  padding-block: .45rem;
+.theatre-analysis h3 {
+  margin: 0;
   color: var(--theatre-ink);
-  font-size: .88rem;
+  font-size: 1rem;
   font-weight: 550;
-  cursor: pointer;
-  list-style: none;
 }
-.theatre-disclosure summary::-webkit-details-marker { display: none; }
-.theatre-disclosure summary span::before { content: "＋"; color: var(--theatre-accent); }
-.theatre-disclosure[open] summary span::before { content: "−"; }
 .theatre-analysis dl {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -654,8 +644,7 @@ html[data-theme="day"] .theatre-page {
   color: #fae6d5;
   font: .91rem/1 system-ui, sans-serif;
 }
-.theatre-photo:focus-visible, .theatre-watch:focus-visible, .theatre-guide button:focus-visible,
-.theatre-disclosure summary:focus-visible {
+.theatre-photo:focus-visible, .theatre-watch:focus-visible, .theatre-guide button:focus-visible {
   outline: 2px solid var(--theatre-accent);
   outline-offset: 3px;
 }

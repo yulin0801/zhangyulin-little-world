@@ -229,10 +229,10 @@ export function theatrePage() {
         <span class="theatre-year">${scene.year}</span>
         <div><h3>${scene.title}</h3><p>${scene.text}</p></div>
       </li>`).join('')}</ol>
-      <details class="theatre-disclosure theatre-analysis">
-        <summary>叙事结构分析 <span aria-hidden="true"></span></summary>
+      <section class="theatre-analysis" aria-labelledby="theatre-analysis-title">
+        <h3 id="theatre-analysis-title">叙事结构分析</h3>
         <dl>${analysis.map(([name,text])=>`<div><dt>${name}</dt><dd>${text}</dd></div>`).join('')}</dl>
-      </details>
+      </section>
     </section>
 
     <section class="theatre-exhibit theatre-cast" id="theatre-cast" aria-labelledby="theatre-cast-title">

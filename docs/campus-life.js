@@ -1,4 +1,4 @@
-import {theatreActivity, theatrePage, getTheatreGallery, mountTheatreGuide} from './theatre.js?v=2.1';
+import {theatreActivity, theatrePage, getTheatreGallery, mountTheatreGuide} from './theatre.js?v=2.2';
 import {campusConferences} from './campus-conferences.js?v=1.2';
 import {practiceEvidenceGroups} from './practice-evidence.js?v=30.0';
 
