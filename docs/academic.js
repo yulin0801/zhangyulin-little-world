@@ -2,10 +2,22 @@ import {campusLifePortal} from './campus-life.js?v=2.2';
 import {certificateCard} from './certificates.js?v=30.0';
 import {honorsWall} from './honors-motion.js?v=30.0';
 import {projects,videos} from './projects.js?v=24.2';
-import {topics} from './catalogue.js?v=22.2';
+import {projectFormat,topics} from './catalogue.js?v=22.3';
 import {audioWorks} from './audio-works.js?v=30.0';
 import {paperLibraryMarkup} from './works-library.js?v=37.0';
 const e=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const assignedProjects=Object.values(projects);
+const formats=new Map([
+ ['text',{title:'文字类作品',entries:assignedProjects.filter(project=>projectFormat(project.id)==='text')}],
+ ['video',{title:'视频类作品',entries:videos}],
+ ['audio',{title:'音频作品',entries:audioWorks}],
+ ['creative',{title:'影像与创意',entries:assignedProjects.filter(project=>projectFormat(project.id)==='creative')}],
+]);
+export function worksFormat(params){
+ const format=params.get('format');
+ if((!format||format==='text')&&params.get('topic')==='expression')return 'creative';
+ return formats.has(format)?format:'text';
+}
 export function worksRoute(format='text',topic='all',query=''){
  const p=new URLSearchParams({format});if(format==='text'&&topic!=='all')p.set('topic',topic);
  if(format==='text'&&query)p.set('q',query);
@@ -16,7 +28,7 @@ export function academicIntro(){return `<section class="page academic-hub">
  <div class="academic-topline"><a class="back-link" href="#/home">← 首页</a><span>ACADEMIC PORTFOLIO</span></div>
  <header class="academic-hub-heading"><div><p class="page-label">大学以来的精选记录</p><h1 tabindex="-1">学业探索<span aria-hidden="true">.</span></h1></div><p>这里收录了我大学以来的研究、课程作业、影像与音频创作，<br class="academic-desktop-break">也记录了比赛中的尝试和收获。</p></header>
  <div class="academic-portals">
-  <a class="academic-portal portal-works" href="#/academic/works?format=text"><div class="academic-portal-art portfolio-papers" aria-hidden="true"><span class="portal-art-label">SELECTED WORKS</span><img class="portfolio-paper paper-back" src="assets/challenge-cover.webp" alt=""><img class="portfolio-paper paper-front" src="assets/aejmc-poster.webp" alt=""><span class="paper-note">文字 · 影像 · 音频</span></div><div class="academic-portal-caption"><div><h2>作品</h2><p>论文、调查报告、课堂汇报、影像与音频创作</p></div><span class="academic-portal-arrow" aria-hidden="true">↗</span></div><div class="academic-portal-index"><span>文字类作品 <b>${Object.keys(projects).length}</b></span><span>视频类作品 <b>${videos.length}</b></span><span>音频作品 <b>${audioWorks.length}</b></span></div></a>
+  <a class="academic-portal portal-works" href="#/academic/works?format=text"><div class="academic-portal-art portfolio-papers" aria-hidden="true"><span class="portal-art-label">SELECTED WORKS</span><img class="portfolio-paper paper-back" src="assets/challenge-cover.webp" alt=""><img class="portfolio-paper paper-front" src="assets/aejmc-poster.webp" alt=""><span class="paper-note">文字 · 视频 · 音频 · 创意</span></div><div class="academic-portal-caption"><div><h2>作品</h2><p>文字作品、视频、音频与创意项目</p></div><span class="academic-portal-arrow" aria-hidden="true">↗</span></div><div class="academic-portal-index">${[...formats.values()].map(({title,entries})=>`<span>${title} <b>${entries.length}</b></span>`).join('')}</div></a>
   <a class="academic-portal portal-awards" href="#/academic/awards"><div class="academic-portal-art honors-composition" aria-hidden="true"><span class="portal-art-label">COMPETITIONS & HONORS</span><div class="honor-orbit"><svg viewBox="0 0 200 200" fill="none"><circle cx="100" cy="86" r="49"/><circle cx="100" cy="86" r="39"/><path d="m100 61 7 16 18 2-14 12 4 18-15-9-15 9 4-18-14-12 18-2 7-16Z"/><path d="m69 126-11 49 28-13 14 21 8-49m15-6 19 47-27-13"/><path d="M45 118c-19-21-23-51-10-78M155 118c19-21 23-51 10-78M39 103l-17-5m11-12-15-9m13-9-12-13m16-4-7-16M161 103l17-5m-11-12 15-9m-13-9 12-13m-16-4 7-16"/></svg></div><div class="honor-art-caption">竞赛成果<br>在校荣誉</div></div><div class="academic-portal-caption"><div><h2>荣誉</h2><p>竞赛经历、项目成果与在校荣誉</p></div><span class="academic-portal-arrow" aria-hidden="true">↗</span></div><div class="academic-portal-index"><span>竞赛与项目</span><span>在校荣誉</span></div></a>
  </div></section>`;}
 
@@ -37,11 +49,12 @@ export function awardsPage(){return `<section class="page academic-awards"><a cl
  </section>
  <section class="campus-honors" aria-labelledby="campus-heading"><div class="award-section-heading"><h2 id="campus-heading">在校荣誉</h2><span>CAMPUS HONORS</span></div><div class="certificate-grid campus-certificate-grid">${[1,2,3,4,5,6].map(index=>certificateCard('awards',index)).join('')}</div></section></section>`;}
 export function worksPage(params,card){
- const format=['video','audio'].includes(params.get('format'))?params.get('format'):'text';
- const topic=format==='text'&&topics.some(t=>t[0]===params.get('topic'))?params.get('topic'):'all';
- const entries=format==='audio'?audioWorks:videos;
- return `<section class="page works-library"><a class="back-link" href="#/academic">← 返回学业探索</a>${academicTabs('works')}<div class="works-heading"><div><span class="page-label">精选作品</span><h1 tabindex="-1">${format==='text'?'文字类作品':format==='video'?'视频类作品':'音频作品'}</h1></div><div class="format-tabs" aria-label="作品形式"><a href="#/academic/works?format=text" ${format==='text'?'aria-current="page"':''}>文字类作品 <small>${Object.keys(projects).length}</small></a><a href="#/academic/works?format=video" ${format==='video'?'aria-current="page"':''}>视频类作品 <small>${videos.length}</small></a><a href="#/academic/works?format=audio" ${format==='audio'?'aria-current="page"':''}>音频作品 <small>${audioWorks.length}</small></a></div></div>
- ${format==='text'?paperLibraryMarkup(topics,topic,(params.get('q')||'').slice(0,120)):`<div class="catalogue-status"><span>${format==='video'?'视频作品':'音频作品'} · ${entries.length} 件</span></div><div class="catalogue-grid">${entries.map(card).join('')}</div>`}
+ const format=worksFormat(params);
+ const topic=format==='text'&&topics.some(([key])=>key===params.get('topic'))?params.get('topic'):'all';
+ const {title,entries}=formats.get(format);
+ const tabs=[...formats].map(([key,info])=>`<a href="#/${worksRoute(key)}" ${format===key?'aria-current="page"':''}>${info.title} <small>${info.entries.length}</small></a>`).join('');
+ return `<section class="page works-library"><a class="back-link" href="#/academic">← 返回学业探索</a>${academicTabs('works')}<div class="works-heading"><div><span class="page-label">精选作品</span><h1 tabindex="-1">${title}</h1></div><nav class="format-tabs" aria-label="作品形式">${tabs}</nav></div>
+ ${format==='text'?paperLibraryMarkup(topics,topic,(params.get('q')||'').slice(0,120)):`<div class="catalogue-status"><span>${title} · ${entries.length} 件</span></div><div class="catalogue-grid">${entries.map(card).join('')}</div>`}
  ${format==='video'?'<div class="video-collection"><div><span class="page-label">VIDEO COLLECTION</span><p>全部视频收录于同一个合集。</p></div><a class="collection-button" href="https://pan.quark.cn/s/b5a089cf54de" target="_blank" rel="noopener noreferrer">打开视频作品合集 ↗</a></div>':''}</section>`;
 }
 export function lifeOverview(){return `<section class="page life-overview"><a class="back-link" href="#/home">← 首页</a><div class="life-intro"><span class="page-label">生活足迹 / LIFE</span><h1 tabindex="-1">生活，还有很多面。</h1></div><div class="life-portals"><a href="#/life/travel" class="life-portal"><div class="life-portal-image life-travel-cover"><img src="assets/travel/aosen-20261103/aosen-k0a3723-large.webp" alt="我在奥林匹克森林公园南园的秋叶旁"></div><div><h2>旅行相册</h2><span>城市与沿途的风景 ↗</span></div></a>${campusLifePortal()}</div></section>`;}

@@ -2,10 +2,10 @@ import {audioWorks,audioWorkCard,audioWorkPage} from './audio-works.js?v=30.0';
 import {certificateGroups} from './certificates.js?v=30.0';
 import {projects,videos} from './projects.js?v=24.2';
 import {readers} from './readers.js?v=22.3';
-import {metadata,topics,kinds,order} from './catalogue.js?v=22.2';
+import {metadata,topics,kinds,order,projectFormat} from './catalogue.js?v=22.3';
 import './navigation.js?v=16.0';
 import {setIslandHomeActive} from './island-home.js?v=38.2';
-import {academicIntro,awardsPage,worksPage,worksRoute,lifeOverview} from './academic.js?v=38.6';
+import {academicIntro,awardsPage,worksPage,worksFormat,worksRoute,lifeOverview} from './academic.js?v=38.7';
 import {campusPage,getCampusActivity,mountCampusPreviews} from './campus-life.js?v=2.2';
 import {mountPaperLibrary,paperEntry} from './works-library.js?v=37.0';
 import {internshipPage,internshipWorkPage,mountInternship,destroyInternship} from './internship.js?v=30.1';
@@ -43,7 +43,7 @@ function projectCard(p){
  return `<article class="work-card ${film?'video-card':''}">${picture}<div class="card-caption"><span class="card-kind">${e(p.type||'论文')}</span><a href="#/project/${e(p.id)}">${title}<span class="work-open" aria-hidden="true">↗</span></a></div></article>`;
 }
 function researchPage(params){
- const format=['video','audio'].includes(params.get('format'))?params.get('format'):'text';
+ const format=worksFormat(params);
  const topic=topics.some(t=>t[0]===params.get('topic'))?params.get('topic'):'all';
  catalogueRoute=worksRoute(format,topic,(params.get('q')||'').slice(0,120));
  try{sessionStorage.setItem('yulin-catalogue-route',catalogueRoute);}catch{}
@@ -72,7 +72,9 @@ function projectContent(p,isDialog=false){
 function projectPage(p,params){
  createProjectReader(p,params);
  const fromAwards=params.get('from')==='awards';
- return `<article class="page project-page">${back(fromAwards?'academic/awards':catalogueRoute,fromAwards?'返回荣誉':'返回作品列表')}${projectContent(p)}</article>`;
+ const creative=projectFormat(p.id)==='creative';
+ const returnRoute=creative?worksRoute('creative'):catalogueRoute;
+ return `<article class="page project-page">${back(fromAwards?'academic/awards':returnRoute,fromAwards?'返回荣誉':creative?'返回影像与创意':'返回作品列表')}${projectContent(p)}</article>`;
 }
 function openPaperDialog(p,opener){
  paperOpener=opener;
@@ -211,7 +213,7 @@ async function render(){
  if(path==='academic/awards')mountHonors();
  if(view.querySelector('.paper-library')){
   const initialTopic=topics.some(([id])=>id===params.get('topic'))?params.get('topic'):'all';
-  const entries=order.filter(id=>projects[id]).map(id=>paperEntry(projects[id],metadata[id],topics.find(([topic])=>topic===metadata[id]?.topic)?.[1]||'',readDocs(id)));
+  const entries=order.filter(id=>projects[id]&&projectFormat(id)==='text').map(id=>paperEntry(projects[id],metadata[id],topics.find(([topic])=>topic===metadata[id]?.topic)?.[1]||'',readDocs(id)));
   unmountLibrary=mountPaperLibrary(view.querySelector('.paper-library'),entries,initialTopic,(topic,query)=>{
    catalogueRoute=worksRoute('text',topic,query);
    if(location.hash!=='#/'+catalogueRoute)history.replaceState(null,'','#/'+catalogueRoute);
