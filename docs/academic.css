@@ -59,3 +59,6 @@
 .card-kind{font-size:11px}
 
 .works-library .card-caption h2,.project-page .detail-heading h1{white-space:pre-line;overflow-wrap:break-word}
+
+@media(max-width:720px){.works-library .format-tabs{column-gap:clamp(8px,3vw,18px);row-gap:4px}}
+@media(max-width:360px){.works-library .format-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
