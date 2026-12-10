@@ -1,11 +1,11 @@
 import {audioWorks,audioWorkCard,audioWorkPage} from './audio-works.js?v=30.0';
 import {certificateGroups} from './certificates.js?v=30.0';
-import {projects,videos} from './projects.js?v=24.1';
-import {readers} from './readers.js?v=22.2';
-import {metadata,topics,kinds,order} from './catalogue.js?v=22.1';
+import {projects,videos} from './projects.js?v=24.2';
+import {readers} from './readers.js?v=22.3';
+import {metadata,topics,kinds,order} from './catalogue.js?v=22.2';
 import './navigation.js?v=16.0';
 import {setIslandHomeActive} from './island-home.js?v=38.2';
-import {academicIntro,awardsPage,worksPage,worksRoute,lifeOverview} from './academic.js?v=38.5';
+import {academicIntro,awardsPage,worksPage,worksRoute,lifeOverview} from './academic.js?v=38.6';
 import {campusPage,getCampusActivity,mountCampusPreviews} from './campus-life.js?v=2.2';
 import {mountPaperLibrary,paperEntry} from './works-library.js?v=37.0';
 import {internshipPage,internshipWorkPage,mountInternship,destroyInternship} from './internship.js?v=30.1';
@@ -62,6 +62,7 @@ function projectContent(p,isDialog=false){
  return `<header class="detail-heading">
    <span class="card-kind">${e(p.type||'论文')}</span>
    <${titleTag} tabindex="-1"${isDialog?' id="paper-dialog-title"':''}${p.language?` lang="${e(p.language)}"`:''}>${e(p.title)}</${titleTag}>
+   ${p.showSummary&&p.summary?`<p class="context-summary">${e(p.summary)}</p>`:''}
    ${p.presentation?`<a class="text-link" href="${e(p.presentation)}" download>下载年会汇报 PPT（.pptx）</a>`:''}
  </header><div class="reader-layout"><section class="document-reader" aria-label="作品全文阅读">
    <div class="document-tabs" aria-label="选择文稿">${(reader?.docs||[]).map((doc,index)=>`<button type="button" data-document="${index}" aria-pressed="${index===reader.documentIndex}">${e(doc.title)}<span>${doc.pages.length} 页</span></button>`).join('')}</div>

@@ -1,8 +1,8 @@
 import {campusLifePortal} from './campus-life.js?v=2.2';
 import {certificateCard} from './certificates.js?v=30.0';
 import {honorsWall} from './honors-motion.js?v=30.0';
-import {projects,videos} from './projects.js?v=24.0';
-import {topics} from './catalogue.js?v=22.1';
+import {projects,videos} from './projects.js?v=24.2';
+import {topics} from './catalogue.js?v=22.2';
 import {audioWorks} from './audio-works.js?v=30.0';
 import {paperLibraryMarkup} from './works-library.js?v=37.0';
 const e=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

@@ -1,4 +1,124 @@
 export const projects={
+  "anonymous-question-box": {
+    "id": "anonymous-question-box",
+    "type": "合作研究报告",
+    "tag": "匿名社交",
+    "title": "网络社交中匿名提问箱使用的心理动机研究——基于使用与满足理论",
+    "summary": "研究通过访谈与问卷区分了两种行为。发布提问箱主要涉及形象塑造、自我确认与情绪宣泄，而在他人的提问箱里留言则更多关联认知好奇、人际互动与匿名效应。",
+    "group": "course",
+    "previewImage": "assets/readers/course-anonymous-question-box-cover.webp",
+    "showSummary": true
+  },
+  "international-communication": {
+    "id": "international-communication",
+    "type": "课程论文",
+    "tag": "国际传播",
+    "title": "传播何以世界：传播政治经济学视角下的中国国际传播再思考",
+    "summary": "从传播政治经济学出发，追溯全球传播权力格局的形成，讨论中国国际传播的现实处境，并借助南方理论与南南传播思考自主知识体系如何建立。",
+    "group": "course",
+    "previewImage": "assets/readers/course-international-communication-cover.webp",
+    "showSummary": true
+  },
+  "sentencing-and-media-framing": {
+    "id": "sentencing-and-media-framing",
+    "type": "小组课程汇报",
+    "tag": "司法与舆论",
+    "title": "海棠女作者量刑争议——性别视角下的司法与传播偏差",
+    "summary": "汇报梳理事件经过、相关法律材料与当时的网络舆情，关注关于量刑和创作自由的讨论如何转向性别对立，以及不同媒体叙事如何影响公众理解。",
+    "group": "course",
+    "previewImage": "assets/readers/course-sentencing-and-media-framing-cover.webp",
+    "showSummary": true
+  },
+  "two-sessions-data-visualization": {
+    "id": "two-sessions-data-visualization",
+    "type": "数据可视化作品",
+    "tag": "数据可视化",
+    "title": "基于 2025 年全国两会的可视化作品解读以及学期总结",
+    "summary": "用 D3.js 将政府工作报告、历年两会提案数量和媒体报道关键词转化为词云、时序图、树状图与条形图，并记录图表选型和实现过程。",
+    "group": "course",
+    "previewImage": "assets/readers/course-two-sessions-data-visualization-cover.webp",
+    "showSummary": true
+  },
+  "weeklong-cp-report": {
+    "id": "weeklong-cp-report",
+    "type": "合作报道",
+    "tag": "校园交友",
+    "title": "一周 CP 流行的背后，“爱情集市”真的存在吗？",
+    "summary": "从一位参与者的报名经历切入，跟踪校园联谊的匹配过程和互动任务，讨论短期配对带来的交友机会，以及公开个人信息、维系关系和建立信任所面对的难题。",
+    "group": "course",
+    "previewImage": "assets/readers/course-weeklong-cp-report-cover.webp",
+    "showSummary": true
+  },
+  "mediated-dating": {
+    "id": "mediated-dating",
+    "type": "课程论文",
+    "tag": "数字亲密关系",
+    "title": "云端爱情：数字中介下的亲密关系——互联网婚恋平台的优势与缺陷",
+    "summary": "分析互联网婚恋平台如何借助匹配和交流功能拓宽交往范围，也讨论线上自我呈现、隐私保护以及从线上交往走向稳定关系的困难。",
+    "group": "course",
+    "previewImage": "assets/readers/course-mediated-dating-cover.webp",
+    "showSummary": true
+  },
+  "manufacturing-fan-desire": {
+    "id": "manufacturing-fan-desire",
+    "type": "课程论文",
+    "tag": "粉丝消费",
+    "title": "制造欲望：资本规训下粉丝周边消费的异化研究",
+    "summary": "从官方周边的符号价值和圈层认同出发，分析预售、线下快闪与直播怎样组织消费的时间、空间和情绪，并讨论这些营销方式如何影响粉丝的选择。",
+    "group": "course",
+    "previewImage": "assets/readers/course-manufacturing-fan-desire-cover.webp",
+    "showSummary": true
+  },
+  "happy-again-media-management": {
+    "id": "happy-again-media-management",
+    "type": "课程论文",
+    "tag": "媒介经营管理",
+    "title": "《快乐再出发》：综艺节目的成功之道与媒介经营管理分析",
+    "summary": "以《快乐再出发》为例，从节目定位、群像叙事和真实感谈观众共鸣，再用产业结构、媒介行为与市场绩效框架分析播出策略和广告合作。",
+    "group": "course",
+    "previewImage": "assets/readers/course-happy-again-media-management-cover.webp",
+    "showSummary": true
+  },
+  "tietie-private-sharing": {
+    "id": "tietie-private-sharing",
+    "type": "课程论文",
+    "tag": "私密图片社交",
+    "title": "探究贴贴这一媒介平台对社会结构以及人的思维的影响",
+    "summary": "以贴贴的桌面小组件、低门槛图片分享和好友数量限制为切入点，讨论媒介形态如何影响日常表达方式，以及私密分享怎样维系密友关系。",
+    "group": "course",
+    "previewImage": "assets/readers/course-tietie-private-sharing-cover.webp",
+    "showSummary": true
+  },
+  "nanook-shot-analysis": {
+    "id": "nanook-shot-analysis",
+    "type": "影片拉片",
+    "tag": "纪录片拉片",
+    "title": "《北方的纳努克》逐镜分析",
+    "summary": "按镜头顺序整理《北方的纳努克》的截图、景别、运镜、画面内容和时长，呈现片中交易、狩猎、建造雪屋等段落的镜头组织方式。",
+    "group": "course",
+    "previewImage": "assets/readers/course-nanook-shot-analysis-cover.webp",
+    "showSummary": true
+  },
+  "twenty-first-century-immersive-art": {
+    "id": "twenty-first-century-immersive-art",
+    "type": "合作装置方案",
+    "tag": "沉浸式装置",
+    "title": "《21 世纪人类实录》：新媒体艺术与沉浸式体验",
+    "summary": "这份沉浸式装置方案从入口、展品到出口安排观众的观看动线，借助假人与 LED 画面呈现超负荷、过度消费和智能化带来的压力。",
+    "group": "course",
+    "previewImage": "assets/readers/course-twenty-first-century-immersive-art-cover.webp",
+    "showSummary": true
+  },
+  "vr-wildlife-camera": {
+    "id": "vr-wildlife-camera",
+    "type": "合作概念设计",
+    "tag": "概念相机",
+    "title": "VR 野生动物摄像机",
+    "summary": "这款概念相机把保护区的红外镜头和动物项圈摄像机连接到手机与 VR 眼镜，设想让观看者在固定环境与动物视角之间切换。",
+    "group": "course",
+    "previewImage": "assets/readers/course-vr-wildlife-camera-cover.webp",
+    "showSummary": true
+  },
   "aejmc": {
     "id": "aejmc",
     "group": "featured",
