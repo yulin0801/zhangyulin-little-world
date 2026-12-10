@@ -196,7 +196,7 @@ async function render(){
  if(travelRoute){
   if(travelModule) travelModule.mountTravel({openViewer});
   else {
-   try { travelModule=await import('./travel.js?v=29.8'); }
+   try { travelModule=await import('./travel.js?v=29.9'); }
    catch {
     if(version===renderVersion) view.querySelector('[role="status"]').textContent='旅行相册加载失败，请刷新页面后重试。';
     return;
