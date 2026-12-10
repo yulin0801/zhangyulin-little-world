@@ -5,7 +5,10 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const cities=travelData.cities||[];
 const route=(city,album,area)=>`#/life/travel${city?'/'+encodeURIComponent(city.id):''}${album?'?album='+encodeURIComponent(album.id):area?'?area='+encodeURIComponent(area):''}`;
 const allPhotos=city=>(city.albums||[]).flatMap(album=>(album.photos||[]).map(photo=>({...photo,album,city})));
-const locationOf=p=>p.location||[p.city.name,p.album.name===p.city.name?'':p.album.name].filter(Boolean).join(' · ');
+function locationOf(photo){
+  const path=photo.location?.trim()||photo.album.name?.trim()||photo.city.name;
+  return path.split(/[/／]/).map(part=>part.trim()).filter(Boolean).pop()||photo.city.name;
+}
 let active=null;
 
 // Album IDs remain stable for existing links. The optional area query groups
