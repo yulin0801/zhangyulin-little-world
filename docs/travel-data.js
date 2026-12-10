@@ -14,7 +14,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-seafront-01-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / 海滨步道1"
+            "location": "海滨步道"
           },
           {
             "id": "vladivostok-seafront-02",
@@ -22,7 +22,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-seafront-02-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / 海滨步道2"
+            "location": "海滨步道"
           },
           {
             "id": "vladivostok-seafront-03",
@@ -30,7 +30,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-seafront-03-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / 海滨步道3"
+            "location": "海滨步道"
           },
           {
             "id": "vladivostok-seafront-04",
@@ -38,7 +38,55 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-seafront-04-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / 海滨步道4"
+            "location": "海滨步道"
+          },
+          {
+            "id": "vladivostok-victory-square-02",
+            "thumbnail": "assets/travel/vladivostok-victory-square-02-thumb.webp",
+            "large": "assets/travel/vladivostok-victory-square-02-large.webp",
+            "width": 1800,
+            "height": 1200,
+            "location": "海滨步道"
+          },
+          {
+            "id": "vladivostok-victory-square-03",
+            "thumbnail": "assets/travel/vladivostok-victory-square-03-thumb.webp",
+            "large": "assets/travel/vladivostok-victory-square-03-large.webp",
+            "width": 1800,
+            "height": 1200,
+            "location": "海滨步道"
+          },
+          {
+            "id": "vladivostok-victory-square-04",
+            "thumbnail": "assets/travel/vladivostok-victory-square-04-thumb.webp",
+            "large": "assets/travel/vladivostok-victory-square-04-large.webp",
+            "width": 1800,
+            "height": 1200,
+            "location": "海滨步道"
+          },
+          {
+            "id": "vladivostok-victory-square-05",
+            "thumbnail": "assets/travel/vladivostok-victory-square-05-thumb.webp",
+            "large": "assets/travel/vladivostok-victory-square-05-large.webp",
+            "width": 1800,
+            "height": 1200,
+            "location": "海滨步道"
+          },
+          {
+            "id": "vladivostok-victory-square-06",
+            "thumbnail": "assets/travel/vladivostok-victory-square-06-thumb.webp",
+            "large": "assets/travel/vladivostok-victory-square-06-large.webp",
+            "width": 1800,
+            "height": 1200,
+            "location": "海滨步道"
+          },
+          {
+            "id": "vladivostok-victory-square-07",
+            "thumbnail": "assets/travel/vladivostok-victory-square-07-thumb.webp",
+            "large": "assets/travel/vladivostok-victory-square-07-large.webp",
+            "width": 1800,
+            "height": 1200,
+            "location": "海滨步道"
           }
         ]
       },
@@ -52,55 +100,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-victory-square-01-large.webp",
             "width": 1200,
             "height": 1800,
-            "location": "海参崴 / 胜利广场1"
-          },
-          {
-            "id": "vladivostok-victory-square-02",
-            "thumbnail": "assets/travel/vladivostok-victory-square-02-thumb.webp",
-            "large": "assets/travel/vladivostok-victory-square-02-large.webp",
-            "width": 1800,
-            "height": 1200,
-            "location": "海参崴 / 胜利广场2"
-          },
-          {
-            "id": "vladivostok-victory-square-03",
-            "thumbnail": "assets/travel/vladivostok-victory-square-03-thumb.webp",
-            "large": "assets/travel/vladivostok-victory-square-03-large.webp",
-            "width": 1800,
-            "height": 1200,
-            "location": "海参崴 / 胜利广场3"
-          },
-          {
-            "id": "vladivostok-victory-square-04",
-            "thumbnail": "assets/travel/vladivostok-victory-square-04-thumb.webp",
-            "large": "assets/travel/vladivostok-victory-square-04-large.webp",
-            "width": 1800,
-            "height": 1200,
-            "location": "海参崴 / 胜利广场4"
-          },
-          {
-            "id": "vladivostok-victory-square-05",
-            "thumbnail": "assets/travel/vladivostok-victory-square-05-thumb.webp",
-            "large": "assets/travel/vladivostok-victory-square-05-large.webp",
-            "width": 1800,
-            "height": 1200,
-            "location": "海参崴 / 胜利广场5"
-          },
-          {
-            "id": "vladivostok-victory-square-06",
-            "thumbnail": "assets/travel/vladivostok-victory-square-06-thumb.webp",
-            "large": "assets/travel/vladivostok-victory-square-06-large.webp",
-            "width": 1800,
-            "height": 1200,
-            "location": "海参崴 / 胜利广场6"
-          },
-          {
-            "id": "vladivostok-victory-square-07",
-            "thumbnail": "assets/travel/vladivostok-victory-square-07-thumb.webp",
-            "large": "assets/travel/vladivostok-victory-square-07-large.webp",
-            "width": 1800,
-            "height": 1200,
-            "location": "海参崴 / 胜利广场7"
+            "location": "胜利广场"
           },
           {
             "id": "vladivostok-victory-square-08",
@@ -108,7 +108,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-victory-square-08-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / 胜利广场8"
+            "location": "胜利广场"
           },
           {
             "id": "vladivostok-victory-square-09",
@@ -116,7 +116,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-victory-square-09-large.webp",
             "width": 1200,
             "height": 1800,
-            "location": "海参崴 / 胜利广场9"
+            "location": "胜利广场"
           },
           {
             "id": "vladivostok-victory-square-10",
@@ -124,7 +124,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-victory-square-10-large.webp",
             "width": 1200,
             "height": 1800,
-            "location": "海参崴 / 胜利广场10"
+            "location": "胜利广场"
           },
           {
             "id": "vladivostok-victory-square-11",
@@ -132,7 +132,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-victory-square-11-large.webp",
             "width": 1200,
             "height": 1800,
-            "location": "海参崴 / 胜利广场11"
+            "location": "胜利广场"
           },
           {
             "id": "vladivostok-victory-square-12",
@@ -140,15 +140,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-victory-square-12-large.webp",
             "width": 1200,
             "height": 1800,
-            "location": "海参崴 / 胜利广场12"
-          },
-          {
-            "id": "vladivostok-victory-square-13",
-            "thumbnail": "assets/travel/vladivostok-victory-square-13-thumb.webp",
-            "large": "assets/travel/vladivostok-victory-square-13-large.webp",
-            "width": 1800,
-            "height": 1200,
-            "location": "海参崴 / 胜利广场13"
+            "location": "胜利广场"
           }
         ]
       },
@@ -162,7 +154,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-cape-01-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / 海角1"
+            "location": "海角"
           },
           {
             "id": "vladivostok-cape-02",
@@ -170,7 +162,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-cape-02-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / 海角2"
+            "location": "海角"
           }
         ]
       },
@@ -184,7 +176,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-lighthouse-01-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / 灯塔1"
+            "location": "灯塔"
           },
           {
             "id": "vladivostok-lighthouse-02",
@@ -192,7 +184,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-lighthouse-02-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / 灯塔2"
+            "location": "灯塔"
           },
           {
             "id": "vladivostok-lighthouse-03",
@@ -200,7 +192,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-lighthouse-03-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / 灯塔3"
+            "location": "灯塔"
           },
           {
             "id": "vladivostok-lighthouse-04",
@@ -208,7 +200,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-lighthouse-04-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / 灯塔4"
+            "location": "灯塔"
           },
           {
             "id": "vladivostok-lighthouse-05",
@@ -216,7 +208,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-lighthouse-05-large.webp",
             "width": 1200,
             "height": 1800,
-            "location": "海参崴 / 灯塔5"
+            "location": "灯塔"
           },
           {
             "id": "vladivostok-lighthouse-06",
@@ -224,7 +216,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-lighthouse-06-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / 灯塔6"
+            "location": "灯塔"
           },
           {
             "id": "vladivostok-lighthouse-07",
@@ -232,7 +224,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-lighthouse-07-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / 灯塔7"
+            "location": "灯塔"
           },
           {
             "id": "vladivostok-lighthouse-08",
@@ -240,7 +232,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-lighthouse-08-large.webp",
             "width": 1200,
             "height": 1800,
-            "location": "海参崴 / 灯塔8"
+            "location": "灯塔"
           },
           {
             "id": "vladivostok-lighthouse-09",
@@ -248,7 +240,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-lighthouse-09-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / 灯塔9"
+            "location": "灯塔"
           },
           {
             "id": "vladivostok-lighthouse-10",
@@ -256,7 +248,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-lighthouse-10-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / 灯塔10"
+            "location": "灯塔"
           },
           {
             "id": "vladivostok-lighthouse-11",
@@ -264,7 +256,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-lighthouse-11-large.webp",
             "width": 1200,
             "height": 1800,
-            "location": "海参崴 / 灯塔11"
+            "location": "灯塔"
           }
         ]
       },
@@ -278,7 +270,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-eagles-nest-01-large.webp",
             "width": 1200,
             "height": 1800,
-            "location": "海参崴 / 鹰巢山1"
+            "location": "鹰巢山"
           },
           {
             "id": "vladivostok-eagles-nest-02",
@@ -286,7 +278,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-eagles-nest-02-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / 鹰巢山2"
+            "location": "鹰巢山"
           }
         ]
       },
@@ -300,7 +292,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-food-1205-01-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / 美食1"
+            "location": "美食"
           },
           {
             "id": "vladivostok-food-1205-02",
@@ -308,7 +300,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-food-1205-02-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / 美食2"
+            "location": "美食"
           },
           {
             "id": "vladivostok-food-1205-03",
@@ -316,7 +308,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-food-1205-03-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / 美食3"
+            "location": "美食"
           },
           {
             "id": "vladivostok-food-1208-01",
@@ -324,7 +316,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-food-1208-01-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / 美食1"
+            "location": "美食"
           },
           {
             "id": "vladivostok-food-1208-02",
@@ -332,7 +324,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-food-1208-02-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / 美食2"
+            "location": "美食"
           },
           {
             "id": "vladivostok-food-pasted",
@@ -340,7 +332,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-food-pasted-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / 餐桌留影"
+            "location": "美食"
           }
         ]
       },
@@ -354,7 +346,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-dscf0250-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / DSCF0250"
+            "location": "沿途"
           },
           {
             "id": "vladivostok-dscf0255",
@@ -362,7 +354,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-dscf0255-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / DSCF0255"
+            "location": "沿途"
           },
           {
             "id": "vladivostok-dscf0256",
@@ -370,7 +362,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-dscf0256-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / DSCF0256"
+            "location": "沿途"
           },
           {
             "id": "vladivostok-dscf0263",
@@ -378,7 +370,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-dscf0263-large.webp",
             "width": 1200,
             "height": 1800,
-            "location": "海参崴 / DSCF0263"
+            "location": "沿途"
           },
           {
             "id": "vladivostok-dscf0265",
@@ -386,7 +378,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-dscf0265-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / DSCF0265"
+            "location": "沿途"
           },
           {
             "id": "vladivostok-dscf0279",
@@ -394,7 +386,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-dscf0279-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / DSCF0279"
+            "location": "沿途"
           },
           {
             "id": "vladivostok-dscf0280",
@@ -402,7 +394,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-dscf0280-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / DSCF0280"
+            "location": "沿途"
           },
           {
             "id": "vladivostok-dscf0281",
@@ -410,7 +402,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-dscf0281-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / DSCF0281"
+            "location": "沿途"
           },
           {
             "id": "vladivostok-dscf0304",
@@ -418,7 +410,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-dscf0304-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / DSCF0304"
+            "location": "沿途"
           },
           {
             "id": "vladivostok-dscf0312",
@@ -426,15 +418,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-dscf0312-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / DSCF0312"
-          },
-          {
-            "id": "vladivostok-dscf0313",
-            "thumbnail": "assets/travel/vladivostok-dscf0313-thumb.webp",
-            "large": "assets/travel/vladivostok-dscf0313-large.webp",
-            "width": 1800,
-            "height": 1200,
-            "location": "海参崴 / DSCF0313"
+            "location": "沿途"
           },
           {
             "id": "vladivostok-dscf0345",
@@ -442,7 +426,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-dscf0345-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / DSCF0345"
+            "location": "沿途"
           },
           {
             "id": "vladivostok-dscf0355",
@@ -450,7 +434,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-dscf0355-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / DSCF0355"
+            "location": "沿途"
           },
           {
             "id": "vladivostok-dscf0379",
@@ -458,7 +442,7 @@ export const travelCities = [
             "large": "assets/travel/vladivostok-dscf0379-large.webp",
             "width": 1800,
             "height": 1200,
-            "location": "海参崴 / DSCF0379"
+            "location": "沿途"
           }
         ]
       }
