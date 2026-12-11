@@ -1,5 +1,5 @@
 import { profile } from './profile-data.js?v=35.0';
-import {educationJourney} from './education-journey.js?v=30.0';
+import {educationJourney} from './education-journey.js?v=30.1';
 import {mountContactLanyard} from './contact-lanyard.js?v=35.0';
 import {skillMachinePage,mountSkillMachine} from './skill-machine.js?v=2.3';
 

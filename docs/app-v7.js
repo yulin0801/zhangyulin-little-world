@@ -11,8 +11,8 @@ import {mountCreativeGallery} from './creative-gallery.js?v=4.0';
 import {campusPage,getCampusActivity,mountCampusPreviews} from './campus-life.js?v=2.2';
 import {mountPaperLibrary,paperEntry} from './works-library.js?v=37.0';
 import {internshipPage,internshipWorkPage,mountInternship,destroyInternship} from './internship.js?v=30.1';
-import {educationPage,skillsPage,contactPage,mountProfile,destroyProfile} from './profile.js?v=35.5';
-import {mountEducationJourney,destroyEducationJourney} from './education-journey.js?v=30.0';
+import {educationPage,skillsPage,contactPage,mountProfile,destroyProfile} from './profile.js?v=35.6';
+import {mountEducationJourney,destroyEducationJourney} from './education-journey.js?v=30.1';
 import {mountHonors,destroyHonors} from './honors-motion.js?v=30.0';
 
 const home=document.getElementById('home'),view=document.getElementById('page-view'),viewer=document.getElementById('image-viewer');
@@ -203,7 +203,7 @@ async function render(){
  if(travelRoute){
   if(travelModule) travelModule.mountTravel({openViewer});
   else {
-   try { travelModule=await import('./travel.js?v=29.12'); }
+   try { travelModule=await import('./travel.js?v=29.13'); }
    catch {
     if(version===renderVersion) view.querySelector('[role="status"]').textContent='旅行相册加载失败，请刷新页面后重试。';
     return;
@@ -213,7 +213,7 @@ async function render(){
  }
  if(nav==='internships')mountInternship({openViewer});
  if(['education','skills','contact'].includes(nav))mountProfile(view,{openViewer});
- if(path==='education')mountEducationJourney();
+ if(path==='education')mountEducationJourney(view,{openViewer});
  if(path==='academic/awards')mountHonors();
  if(path==='academic/works'&&worksFormat(params)==='video')unmountFilm=mountFilmWorks(view);
  if(path==='academic/works'&&worksFormat(params)==='creative')unmountGallery=mountCreativeGallery(view,openViewer);

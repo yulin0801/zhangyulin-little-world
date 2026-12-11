@@ -47,6 +47,12 @@
 .journey-page .journey-school-card:hover{transform:translateY(-7px);box-shadow:0 9px 0 #f2773e20,0 15px 30px #be456a14}
 .journey-ready .journey-school-card{animation:journey-arrive 1s both;animation-delay:calc(var(--step)*.18s)}
 .journey-marker:focus-visible,.journey-replay:focus-visible{outline:2px solid #c34c26;outline-offset:7px}
+
+.school-photo-window{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:10px;width:100%;margin-top:12px;padding:5px 9px 5px 5px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:8px;background:transparent;color:var(--ink);text-align:left;cursor:pointer}
+.school-photo-window img{display:block;width:64px;height:44px;object-fit:cover;border-radius:4px}
+.school-photo-window>span{font-size:11px;line-height:1.5}
+.school-photo-window:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+.school-photo-window:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @keyframes journey-arrive{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
 @keyframes journey-stream{to{stroke-dashoffset:-200}}
 @keyframes journey-pulse{50%{r:22;opacity:.05}}
