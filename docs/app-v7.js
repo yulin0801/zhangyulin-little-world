@@ -5,8 +5,8 @@ import {readers} from './readers.js?v=22.3';
 import {metadata,topics,kinds,order,projectFormat} from './catalogue.js?v=22.3';
 import './navigation.js?v=16.0';
 import {setIslandHomeActive} from './island-home.js?v=38.2';
-import {academicIntro,awardsPage,worksPage,worksFormat,worksRoute,lifeOverview} from './academic.js?v=38.8';
-import {mountFilmWorks,sportsShareLink} from './film-works.js?v=1.0';
+import {academicIntro,awardsPage,worksPage,worksFormat,worksRoute,lifeOverview} from './academic.js?v=38.9';
+import {mountFilmWorks,filmCollectionLink} from './film-works.js?v=2.0';
 import {campusPage,getCampusActivity,mountCampusPreviews} from './campus-life.js?v=2.2';
 import {mountPaperLibrary,paperEntry} from './works-library.js?v=37.0';
 import {internshipPage,internshipWorkPage,mountInternship,destroyInternship} from './internship.js?v=30.1';
@@ -23,7 +23,7 @@ const e=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 let catalogueRoute='academic/works?format=text',reader=null,viewerGallery=[],viewerIndex=0,viewerHeading='',savedFocus=null,readingObserver=null,viewerLocationOnly=false,viewerLoop=false;
 let unmountLibrary=null,paperOpener=null,travelModule;
 let renderVersion=0;
-let unmountCampus;
+let unmountCampus,unmountFilm;
 try{const saved=sessionStorage.getItem('yulin-catalogue-route');if(saved&&/^academic\/works(?:\?[^#]*)?$/.test(saved))catalogueRoute=saved;}catch{}
 const link=(route,label,cls='text-link')=>`<a class="${cls}" href="#/${e(route)}">${label}</a>`;
 const back=(route,label)=>link(route,`← ${e(label)}`,'back-link');
@@ -173,11 +173,12 @@ function selectPage(index){
   (target&&!target.disabled?target:root.querySelector('#reader-page-select'))?.focus({preventScroll:true});
  }
 }
-function videoPage(v,fromLife=false){return `<article class="page video-detail">${back(fromLife?'life':catalogueRoute,fromLife?'返回生活足迹':'返回作品列表')}<header class="detail-heading"><span class="card-kind">${e(v.type)}</span><h1 tabindex="-1">${e(v.title)}</h1></header><div class="video-detail-media"><div class="video-detail-still ${v.titleStill?'title-still':''}"><img src="${e(v.image)}" style="--still-top:${e(v.top||'0')}" alt="${e(v.title)}画面"></div>${sportsShareLink(v)}${v.id==='fifth-spring'?stagePhotos():''}</div></article>`;}
+function videoPage(v,fromLife=false){return `<article class="page video-detail">${back(fromLife?'life':catalogueRoute,fromLife?'返回生活足迹':'返回作品列表')}<header class="detail-heading"><span class="card-kind">${e(v.type)}</span><h1 tabindex="-1">${e(v.title)}</h1></header><div class="video-detail-media"><div class="video-detail-still ${v.titleStill?'title-still':''}"><img src="${e(v.image)}" style="--still-top:${e(v.top||'0')}" alt="${e(v.title)}画面"></div>${filmCollectionLink()}${v.id==='fifth-spring'?stagePhotos():''}</div></article>`;}
 async function render(){
  const version=++renderVersion;
  closeViewer();closePaperDialog();unmountLibrary?.();unmountLibrary=null;
  unmountCampus?.();unmountCampus=undefined;
+ unmountFilm?.();unmountFilm=undefined;
  travelModule?.destroyTravel();destroyInternship();destroyProfile();destroyEducationJourney();destroyHonors();readingObserver?.disconnect();reader=null;
  const [route,query='']=location.hash.replace(/^#\/?/,'').split('?');let path=route||'home';const params=new URLSearchParams(query);
  const aliases={downloads:'academic/works',aejmc:'project/aejmc',challenge:'project/challenge',works:'academic/works',research:'academic','research/courses':'academic/works'};
@@ -212,7 +213,7 @@ async function render(){
  if(['education','skills','contact'].includes(nav))mountProfile(view,{openViewer});
  if(path==='education')mountEducationJourney();
  if(path==='academic/awards')mountHonors();
- if(path==='academic/works'&&worksFormat(params)==='video')mountFilmWorks(view,videos);
+ if(path==='academic/works'&&worksFormat(params)==='video')unmountFilm=mountFilmWorks(view);
  if(view.querySelector('.paper-library')){
   const initialTopic=topics.some(([id])=>id===params.get('topic'))?params.get('topic'):'all';
   const entries=order.filter(id=>projects[id]&&projectFormat(id)==='text').map(id=>paperEntry(projects[id],metadata[id],topics.find(([topic])=>topic===metadata[id]?.topic)?.[1]||'',readDocs(id)));

@@ -1,77 +1,95 @@
-const sportsShare = 'https://pan.quark.cn/s/c278b1e15515';
-const sportsVideos = new Set(['sports-news', 'suchao']);
+const collectionUrl = 'https://pan.quark.cn/s/5ba0b293fddf';
+const frameAtlas = 'film-works-stills.jpg?v=1.0';
+const stillSlots = new Map([
+  ['painter', 0], ['cat-cafe', 1], ['sports-news', 2], ['suchao', 3], ['fifth-spring', 4],
+]);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 }[character]));
 
-const isSports = video => sportsVideos.has(video.id);
-const orderedReel = videos => [...videos.filter(isSports), ...videos.filter(video => !isSports(video))];
-
-export function sportsShareLink(video) {
-  if (!isSports(video)) return '';
-  return `<a class="film-play-link" href="${sportsShare}" target="_blank" rel="noopener noreferrer"><i aria-hidden="true"></i>在夸克打开《体育传播》 <span aria-hidden="true">↗</span></a>`;
+export function filmCollectionLink() {
+  return `<a class="film-play-link" href="${collectionUrl}" target="_blank" rel="noopener noreferrer">在夸克打开完整视频合集 <span aria-hidden="true">↗</span></a>`;
 }
 
-function selectedFrame(video) {
-  return `<div class="film-exposure">
-    <div class="film-frame${video.titleStill ? ' film-frame-title' : ''}">
-      <img src="${escape(video.image)}" alt="${escape(video.title)}画面" style="--film-crop:${escape(video.top || '0')}" decoding="async">
-    </div>
+function frame(video) {
+  const slot = stillSlots.get(video.id);
+  const image = slot === undefined
+    ? `<img src="${escape(video.image)}" alt="" decoding="async" style="--film-crop:${escape(video.top || '0')}">`
+    : `<img src="${frameAtlas}" alt="" width="576" height="1620" decoding="async" style="--film-slot:${slot}">`;
+  return `<article class="film-frame">
+    <div class="film-still">${image}</div>
     <div class="film-caption">
-      <p class="film-genre">${escape(video.type)}</p><h2>${escape(video.title)}</h2>
-      <p class="film-summary">${escape(video.summary)}</p>
-      ${sportsShareLink(video) || '<span class="film-still-label">画面预览</span>'}
+      <p>${escape(video.type)}</p>
+      <h2>${escape(video.title)}</h2>
     </div>
-  </div>`;
+  </article>`;
 }
 
 export function filmWorksMarkup(videos) {
-  const reel = orderedReel(videos);
-  return `<section class="film-reel" data-film-reel aria-label="视频胶卷">
-    <div class="film-screen" role="region" aria-label="当前作品" aria-live="polite" aria-atomic="true" data-film-screen>${selectedFrame(reel[0])}</div>
-    <div class="film-transport">
-      <button type="button" class="film-step" data-film-step="-1" aria-label="上一格作品">‹</button>
-      <div class="film-track" role="group" aria-label="选一格作品">${reel.map((video, index) => `<button type="button" class="film-cell" data-film-index="${index}" aria-pressed="${index === 0}">
-        <span class="film-cell-genre">${escape(isSports(video) ? '体育传播' : video.type.split(' · ')[0])}</span>
-        <strong>${escape(video.title)}</strong>
-      </button>`).join('')}</div>
-      <button type="button" class="film-step" data-film-step="1" aria-label="下一格作品">›</button>
+  const frames = videos.map(frame).join('');
+  return `<section class="film-reel" data-film-reel aria-label="视频作品胶片">
+    <div class="film-topbar"><p>作品画面预览</p>${filmCollectionLink()}</div>
+    <div class="film-window">
+      <div class="film-tape" data-film-tape>
+        <div class="film-lane">${frames}</div>
+        <div class="film-lane" aria-hidden="true">${frames}</div>
+      </div>
+    </div>
+    <div class="film-controls" role="group" aria-label="胶片播放控制">
+      <button type="button" data-film-step="-1" aria-label="上一格">←</button>
+      <button type="button" data-film-toggle>继续滚动</button>
+      <button type="button" data-film-step="1" aria-label="下一格">→</button>
     </div>
   </section>`;
 }
 
-export function mountFilmWorks(root, videos) {
+export function mountFilmWorks(root) {
   const reel = root.querySelector('[data-film-reel]');
   if (!reel) return;
-  const items = orderedReel(videos);
-  const cells = Array.from(reel.querySelectorAll('[data-film-index]'));
-  const screen = reel.querySelector('[data-film-screen]');
-  const track = reel.querySelector('.film-track');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let active = 0;
 
-  function select(index) {
-    if (index === active) return;
-    const direction = index < active ? 'backward' : 'forward';
-    cells[active].setAttribute('aria-pressed', 'false');
-    active = index;
-    const cell = cells[active];
-    cell.setAttribute('aria-pressed', 'true');
-    screen.dataset.direction = direction;
-    screen.innerHTML = selectedFrame(items[active]);
-    const trackRect = track.getBoundingClientRect();
-    const cellRect = cell.getBoundingClientRect();
-    const offset = cellRect.left < trackRect.left
-      ? cellRect.left - trackRect.left
-      : Math.max(0, cellRect.right - trackRect.right);
-    if (offset) track.scrollBy({left:offset, behavior:motion.matches ? 'instant' : 'smooth'});
+  const tape = reel.querySelector('[data-film-tape]');
+  const lane = tape.firstElementChild;
+  const count = lane.children.length;
+  const toggle = reel.querySelector('[data-film-toggle]');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const duration = Math.max(1, lane.getBoundingClientRect().width / 52) * 1000;
+  const frameTime = duration / count;
+  const animation = tape.animate(
+    [{transform:'translateX(0)'}, {transform:'translateX(-50%)'}],
+    {duration, iterations:Infinity}
+  );
+
+  function setPlaying(playing) {
+    if (playing) animation.play();
+    else animation.pause();
+    toggle.textContent = playing ? '暂停滚动' : '继续滚动';
   }
 
-  reel.addEventListener('click', event => {
+  function onClick(event) {
     const button = event.target.closest('button');
-    if (button?.hasAttribute('data-film-index')) select(Number(button.dataset.filmIndex));
-    if (button?.hasAttribute('data-film-step')) {
-      select((active + Number(button.dataset.filmStep) + items.length) % items.length);
+    if (button === toggle) {
+      setPlaying(animation.playState !== 'running');
+      return;
     }
-  });
+    if (!button?.hasAttribute('data-film-step')) return;
+    const step = Number(button.dataset.filmStep);
+    const progress = (animation.currentTime ?? 0) / frameTime;
+    const target = step > 0 ? Math.floor(progress + .001) + 1 : Math.ceil(progress - .001) - 1;
+    setPlaying(false);
+    animation.currentTime = ((target % count + count) % count) * frameTime;
+  }
+
+  function onMotionChange(event) {
+    if (event.matches) setPlaying(false);
+  }
+
+  if (motion.matches) animation.currentTime = 0;
+  setPlaying(!motion.matches);
+  reel.addEventListener('click', onClick);
+  motion.addEventListener('change', onMotionChange);
+  return () => {
+    animation.cancel();
+    reel.removeEventListener('click', onClick);
+    motion.removeEventListener('change', onMotionChange);
+  };
 }
