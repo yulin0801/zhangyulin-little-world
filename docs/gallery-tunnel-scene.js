@@ -1,14 +1,9 @@
 import * as THREE from './vendor/three.module.min.js';
 
-const photographs = [[952,1269],[1267,844],[952,1440],[665,1440],[1267,844],[1267,844]];
-const positions = [
-  [-3.12,2.1,-5.4,-.16], [3.45,2.18,-7.6,.17],
-  [-3.16,2.04,-13.8,-.16], [3.1,2.16,-18.1,.17],
-  [-3.28,2.19,-24.8,-.14], [0,2.55,-40.9,0],
-];
-
-const roomLength = 53;
 const brass = '#e9bd85';
+const stationSpacing = 7.5;
+const stationZ = index => -7 - index*stationSpacing;
+const hues = ['#dfb383','#b1c4ba','#dfbd88','#c3b2cd','#a9c4c5'].map(color=>new THREE.Color(color));
 
 function passageContour(width,height,bottom = -.08) {
   return [
@@ -38,7 +33,11 @@ function makeGlow() {
   return texture;
 }
 
-export function createGalleryTunnel(canvas) {
+export function createGalleryTunnel(canvas, photographs, onTexture) {
+  const stations = photographs.length/2;
+  const corridorEnd = stationZ(stations-1)-8;
+  const roomLength = 12-corridorEnd;
+  const center = (12+ corridorEnd)/2;
   const renderer = new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1,1.45));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -46,7 +45,7 @@ export function createGalleryTunnel(canvas) {
   const world = new THREE.Scene();
   world.background = new THREE.Color('#101817');
   world.fog = new THREE.FogExp2('#101817',.043);
-  const camera = new THREE.PerspectiveCamera(54,1,.08,80);
+  const camera = new THREE.PerspectiveCamera(54,1,.08,48);
   const flat = new THREE.MeshStandardMaterial({color:'#292a27',roughness:.79,metalness:.15});
   const wall = new THREE.MeshStandardMaterial({color:'#262d2c',roughness:.85,metalness:.14});
   const floor = new THREE.MeshStandardMaterial({color:'#292721',roughness:.52,metalness:.33});
@@ -68,11 +67,11 @@ export function createGalleryTunnel(canvas) {
     return mesh;
   }
 
-  box(world,0,-.09,-19,10.6,.18,roomLength,floor);
-  box(world,0,5.38,-19,10.6,.11,roomLength,ceiling);
-  box(world,-5.27,2.7,-19,.18,5.4,roomLength,wall);
-  box(world,5.27,2.7,-19,.18,5.4,roomLength,wall);
-  box(world,0,2.7,-43,10.6,5.4,.15,wall);
+  box(world,0,-.09,center,10.6,.18,roomLength,floor);
+  box(world,0,5.38,center,10.6,.11,roomLength,ceiling);
+  box(world,-5.27,2.7,center,.18,5.4,roomLength,wall);
+  box(world,5.27,2.7,center,.18,5.4,roomLength,wall);
+  box(world,0,2.7,corridorEnd,10.6,5.4,.15,wall);
   world.add(new THREE.HemisphereLight('#c0d3d1','#4a3927',1.45));
   const frontLight = new THREE.PointLight('#d0ddd2',20,16);
   frontLight.position.set(0,4.5,2);
@@ -83,50 +82,51 @@ export function createGalleryTunnel(canvas) {
   const border = passageContour(4.76,4.92).slice(1).concat([[-4.76,-.08]]);
   const edge = new THREE.BufferGeometry().setFromPoints(border.map(([x,y])=>new THREE.Vector3(x,y,.2)));
   const edgeMaterial = new THREE.LineBasicMaterial({color:'#cf9d67',transparent:true,opacity:.7});
+  const ribs = [];
   for (let index=0;index<10;index++) {
-    const z = 1 - index*4.65;
+    const bay = new THREE.Group();
+    world.add(bay);
+    ribs.push(bay);
     const ring = new THREE.Mesh(arch,flat);
-    ring.position.z = z;
-    world.add(ring);
+    bay.add(ring);
     const line = new THREE.Line(edge,edgeMaterial);
-    line.position.z = z;
-    world.add(line);
-    box(world,0,0.009,z,9.48,.01,.015,wire);
-    box(world,0,4.92,z-.035,1.46,.02,.14,trim);
+    bay.add(line);
+    box(bay,0,0.009,0,9.48,.01,.015,wire);
+    box(bay,0,4.92,-.035,1.46,.02,.14,trim);
     for (const side of [-1,1]) {
-      box(world,side*4.57,.045,z-2.32,.023,.013,4.55,trim);
-      box(world,side*5.16,3.5,z-2.32,.014,1.52,4.53,flat);
-      box(world,side*5.15,2.7,z-2.32,.019,.018,4.55,inset);
+      box(bay,side*4.57,.045,-2.32,.023,.013,4.55,trim);
+      box(bay,side*5.16,3.5,-2.32,.014,1.52,4.53,flat);
+      box(bay,side*5.15,2.7,-2.32,.019,.018,4.55,inset);
     }
     const pool = new THREE.Mesh(surface,reflection);
-    pool.position.set(0,.012,z-.38);
+    pool.position.set(0,.012,-.38);
     pool.rotation.x = -Math.PI/2;
     pool.scale.set(6.4,5.6,1);
-    world.add(pool);
+    bay.add(pool);
     const halo = new THREE.Sprite(lamp);
-    halo.position.set(0,4.85,z-.02);
+    halo.position.set(0,4.85,-.02);
     halo.scale.set(2.4,.86,1);
-    world.add(halo);
+    bay.add(halo);
     if (index%2===0) {
       const light = new THREE.PointLight('#e9bc85',25,12);
-      light.position.set(0,4.38,z-.55);
-      world.add(light);
+      light.position.set(0,4.38,-.55);
+      bay.add(light);
     }
   }
   for (let index=1;index<=3;index++) {
-    for (const side of [-1,1]) box(world,side*index*1.09,.008,-19,.012,.012,roomLength,wire);
+    for (const side of [-1,1]) box(world,side*index*1.09,.008,center,.012,.012,roomLength,wire);
   }
 
   const loader = new THREE.TextureLoader();
   const imageMaterials = [];
-  for (const [index,[x,y,z,yaw]] of positions.entries()) {
-    const [sourceWidth,sourceHeight] = photographs[index];
+  for (const [index,{size:[sourceWidth,sourceHeight]}] of photographs.entries()) {
+    const side = index%2===0 ? -1 : 1;
     const aspect = sourceWidth/sourceHeight;
-    const height = index===positions.length-1 ? 3.25 : 2.15;
-    const width = height*aspect;
+    const width = Math.min(3.7,3.1*aspect);
+    const height = width/aspect;
     const print = new THREE.Group();
-    print.position.set(x,y,z);
-    print.rotation.y = yaw;
+    print.position.set(side*2.47,2.53,stationZ(Math.floor(index/2)));
+    print.rotation.y = -side*.08;
     world.add(print);
     box(print,0,0,0,width+.17,height+.17,.09,frameEdge);
     box(print,0,0,.047,width+.102,height+.102,.012,flat);
@@ -145,35 +145,44 @@ export function createGalleryTunnel(canvas) {
     return seed/2147483647;
   }
   const dustPositions = [];
-  for (let i=0;i<230;i++) dustPositions.push((random()-.5)*9, .2+random()*4.7, 1-random()*43);
+  for (let i=0;i<570;i++) dustPositions.push((random()-.5)*9, .2+random()*4.7, 8-random()*roomLength);
   const dust = new THREE.BufferGeometry();
   dust.setAttribute('position',new THREE.Float32BufferAttribute(dustPositions,3));
   world.add(new THREE.Points(dust,new THREE.PointsMaterial({color:'#d4b584',size:.018,opacity:.56,transparent:true,depthWrite:false})));
 
   let disposed = false;
-  const ready = loader.loadAsync('gallery-tunnel-prints.jpg?v=1.0').then(atlas => {
-    if (disposed) {
+  let activeStart = -1;
+  const loadingRooms = new Map();
+  function loadRoom(room) {
+    if (room < 0 || room >= hues.length) return;
+    if (loadingRooms.has(room)) return loadingRooms.get(room);
+    const promise = loader.loadAsync(`gallery-tunnel-room-${room+1}.jpg?v=1.0`).then(atlas => {
+      if (!disposed) {
+        atlas.colorSpace = THREE.SRGBColorSpace;
+        atlas.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(),4);
+        for (let slot=0;slot<6;slot++) {
+          const index = room*6+slot;
+          const [width,height] = photographs[index].size;
+          const texture = atlas.clone();
+          const u = Math.min(1,width/height);
+          const v = Math.min(1,height/width);
+          texture.repeat.set(u/3,v/2);
+          texture.offset.set((slot%3+(1-u)/2)/3, (1-Math.floor(slot/3)+(1-v)/2)/2);
+          texture.needsUpdate = true;
+          imageMaterials[index].map = texture;
+          imageMaterials[index].color.set('#ffffff');
+          imageMaterials[index].needsUpdate = true;
+        }
+        onTexture();
+      }
       atlas.dispose();
-      return;
-    }
-    atlas.colorSpace = THREE.SRGBColorSpace;
-    atlas.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(),4);
-    for (const [index,[width,height]] of photographs.entries()) {
-      const texture = atlas.clone();
-      const u = Math.min(1,width/height);
-      const v = Math.min(1,height/width);
-      texture.repeat.set(u/3,v/2);
-      texture.offset.set((index%3+(1-u)/2)/3, (1-Math.floor(index/3)+(1-v)/2)/2);
-      texture.needsUpdate = true;
-      imageMaterials[index].map = texture;
-      imageMaterials[index].color.set('#ffffff');
-      imageMaterials[index].needsUpdate = true;
-    }
-    atlas.dispose();
-  });
+    });
+    loadingRooms.set(room,promise);
+    return promise;
+  }
 
   return {
-    ready,
+    ready:loadRoom(0),
     resize() {
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
@@ -183,11 +192,30 @@ export function createGalleryTunnel(canvas) {
       camera.fov = camera.aspect < .9 ? 66 : 51;
       camera.updateProjectionMatrix();
     },
-    render(progress,pointer) {
+    render(cursor,pointer) {
       if (disposed) return;
-      const z = (camera.aspect < .9 ? 5.1 : 2.9)-progress*(camera.aspect < .9 ? 39.5 : 37.3);
-      camera.position.set(pointer.x*.38,1.88+pointer.y*.1,z);
-      camera.lookAt(pointer.x*.29,2.15-pointer.y*.42,z-10);
+      const mobile = camera.aspect < .9;
+      const aimDistance = mobile ? 7.65 : 6.15;
+      const positionAt = stop => stop===0 ? 8 : stop>stations ? stationZ(stations-1)+3.8 : stationZ(stop-1)+aimDistance;
+      const index = Math.floor(cursor);
+      const blend = cursor-index;
+      const slowNearFrame = blend*blend*(3-2*blend);
+      const z = THREE.MathUtils.lerp(positionAt(index),positionAt(index+1),slowNearFrame);
+      const start = Math.max(0,Math.floor((7-z)/4.65)-1);
+      if (start!==activeStart) {
+        for (const [i,rib] of ribs.entries()) {
+          rib.position.z = 7-(start+i)*4.65;
+          rib.visible = rib.position.z > corridorEnd;
+        }
+        activeStart = start;
+      }
+      const room = Math.min(hues.length-1,Math.max(0,Math.floor((cursor-.55)/3)));
+      trim.color.copy(hues[room]);
+      edgeMaterial.color.copy(hues[room]).multiplyScalar(.71);
+      loadRoom(room)?.catch(()=>{});
+      loadRoom(room+1)?.catch(()=>{});
+      camera.position.set(pointer.x*.27,2.35+pointer.y*.12,z);
+      camera.lookAt(pointer.x*.25,2.45-pointer.y*.23,z-10);
       renderer.render(world,camera);
     },
     dispose() {
