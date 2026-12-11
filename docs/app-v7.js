@@ -5,11 +5,12 @@ import {readers} from './readers.js?v=22.3';
 import {metadata,topics,kinds,order,projectFormat} from './catalogue.js?v=22.3';
 import './navigation.js?v=16.0';
 import {setIslandHomeActive} from './island-home.js?v=38.2';
-import {academicIntro,awardsPage,worksPage,worksFormat,worksRoute,lifeOverview} from './academic.js?v=38.7';
+import {academicIntro,awardsPage,worksPage,worksFormat,worksRoute,lifeOverview} from './academic.js?v=38.8';
+import {mountFilmWorks,sportsShareLink} from './film-works.js?v=1.0';
 import {campusPage,getCampusActivity,mountCampusPreviews} from './campus-life.js?v=2.2';
 import {mountPaperLibrary,paperEntry} from './works-library.js?v=37.0';
 import {internshipPage,internshipWorkPage,mountInternship,destroyInternship} from './internship.js?v=30.1';
-import {educationPage,skillsPage,contactPage,mountProfile,destroyProfile} from './profile.js?v=35.3';
+import {educationPage,skillsPage,contactPage,mountProfile,destroyProfile} from './profile.js?v=35.4';
 import {mountEducationJourney,destroyEducationJourney} from './education-journey.js?v=30.0';
 import {mountHonors,destroyHonors} from './honors-motion.js?v=30.0';
 
@@ -172,7 +173,7 @@ function selectPage(index){
   (target&&!target.disabled?target:root.querySelector('#reader-page-select'))?.focus({preventScroll:true});
  }
 }
-function videoPage(v,fromLife=false){return `<article class="page video-detail">${back(fromLife?'life':catalogueRoute,fromLife?'返回生活足迹':'返回作品列表')}<header class="detail-heading"><span class="card-kind">${e(v.type)}</span><h1 tabindex="-1">${e(v.title)}</h1></header><div class="video-detail-media"><div class="video-detail-still ${v.titleStill?'title-still':''}"><img src="${e(v.image)}" style="--still-top:${e(v.top||'0')}" alt="${e(v.title)}画面"></div>${v.id==='fifth-spring'?stagePhotos():''}</div></article>`;}
+function videoPage(v,fromLife=false){return `<article class="page video-detail">${back(fromLife?'life':catalogueRoute,fromLife?'返回生活足迹':'返回作品列表')}<header class="detail-heading"><span class="card-kind">${e(v.type)}</span><h1 tabindex="-1">${e(v.title)}</h1></header><div class="video-detail-media"><div class="video-detail-still ${v.titleStill?'title-still':''}"><img src="${e(v.image)}" style="--still-top:${e(v.top||'0')}" alt="${e(v.title)}画面"></div>${sportsShareLink(v)}${v.id==='fifth-spring'?stagePhotos():''}</div></article>`;}
 async function render(){
  const version=++renderVersion;
  closeViewer();closePaperDialog();unmountLibrary?.();unmountLibrary=null;
@@ -211,6 +212,7 @@ async function render(){
  if(['education','skills','contact'].includes(nav))mountProfile(view,{openViewer});
  if(path==='education')mountEducationJourney();
  if(path==='academic/awards')mountHonors();
+ if(path==='academic/works'&&worksFormat(params)==='video')mountFilmWorks(view,videos);
  if(view.querySelector('.paper-library')){
   const initialTopic=topics.some(([id])=>id===params.get('topic'))?params.get('topic'):'all';
   const entries=order.filter(id=>projects[id]&&projectFormat(id)==='text').map(id=>paperEntry(projects[id],metadata[id],topics.find(([topic])=>topic===metadata[id]?.topic)?.[1]||'',readDocs(id)));

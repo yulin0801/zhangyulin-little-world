@@ -5,6 +5,7 @@ import {projects,videos} from './projects.js?v=24.2';
 import {projectFormat,topics} from './catalogue.js?v=22.3';
 import {audioWorks} from './audio-works.js?v=30.0';
 import {paperLibraryMarkup} from './works-library.js?v=37.0';
+import {filmWorksMarkup} from './film-works.js?v=1.0';
 const e=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const assignedProjects=Object.values(projects);
 const formats=new Map([
@@ -53,9 +54,10 @@ export function worksPage(params,card){
  const topic=format==='text'&&topics.some(([key])=>key===params.get('topic'))?params.get('topic'):'all';
  const {title,entries}=formats.get(format);
  const tabs=[...formats].map(([key,info])=>`<a href="#/${worksRoute(key)}" ${format===key?'aria-current="page"':''}>${info.title} <small>${info.entries.length}</small></a>`).join('');
- return `<section class="page works-library"><a class="back-link" href="#/academic">← 返回学业探索</a>${academicTabs('works')}<div class="works-heading"><div><span class="page-label">精选作品</span><h1 tabindex="-1">${title}</h1></div><nav class="format-tabs" aria-label="作品形式">${tabs}</nav></div>
- ${format==='text'?paperLibraryMarkup(topics,topic,(params.get('q')||'').slice(0,120)):`<div class="catalogue-status"><span>${title} · ${entries.length} 件</span></div><div class="catalogue-grid">${entries.map(card).join('')}</div>`}
- ${format==='video'?'<div class="video-collection"><div><span class="page-label">VIDEO COLLECTION</span><p>全部视频收录于同一个合集。</p></div><a class="collection-button" href="https://pan.quark.cn/s/b5a089cf54de" target="_blank" rel="noopener noreferrer">打开视频作品合集 ↗</a></div>':''}</section>`;
+ const contents = format==='text' ? paperLibraryMarkup(topics,topic,(params.get('q')||'').slice(0,120))
+  : format==='video' ? filmWorksMarkup(entries)
+  : `<div class="catalogue-status"><span>${title} · ${entries.length} 件</span></div><div class="catalogue-grid">${entries.map(card).join('')}</div>`;
+ return `<section class="page works-library${format==='video'?' film-works':''}"><a class="back-link" href="#/academic">← 返回学业探索</a>${academicTabs('works')}<div class="works-heading"><div><span class="page-label">精选作品</span><h1 tabindex="-1">${title}</h1></div><nav class="format-tabs" aria-label="作品形式">${tabs}</nav></div>${contents}</section>`;
 }
 export function lifeOverview(){return `<section class="page life-overview"><a class="back-link" href="#/home">← 首页</a><div class="life-intro"><span class="page-label">生活足迹 / LIFE</span><h1 tabindex="-1">生活，还有很多面。</h1></div><div class="life-portals"><a href="#/life/travel" class="life-portal"><div class="life-portal-image life-travel-cover"><img src="assets/travel/aosen-20261103/aosen-k0a3723-large.webp" alt="我在奥林匹克森林公园南园的秋叶旁"></div><div><h2>旅行相册</h2><span>城市与沿途的风景 ↗</span></div></a>${campusLifePortal()}</div></section>`;}
 // Older entry modules still import these two names.
