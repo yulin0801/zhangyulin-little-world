@@ -9,7 +9,7 @@ import {academicIntro,awardsPage,worksPage,worksFormat,worksRoute,lifeOverview} 
 import {campusPage,getCampusActivity,mountCampusPreviews} from './campus-life.js?v=2.2';
 import {mountPaperLibrary,paperEntry} from './works-library.js?v=37.0';
 import {internshipPage,internshipWorkPage,mountInternship,destroyInternship} from './internship.js?v=30.1';
-import {educationPage,skillsPage,contactPage,mountProfile,destroyProfile} from './profile.js?v=35.0';
+import {educationPage,skillsPage,contactPage,mountProfile,destroyProfile} from './profile.js?v=35.1';
 import {mountEducationJourney,destroyEducationJourney} from './education-journey.js?v=30.0';
 import {mountHonors,destroyHonors} from './honors-motion.js?v=30.0';
 
@@ -208,7 +208,7 @@ async function render(){
   }
  }
  if(nav==='internships')mountInternship({openViewer});
- if(['education','skills','contact'].includes(nav))mountProfile();
+ if(['education','skills','contact'].includes(nav))mountProfile(view,{openViewer});
  if(path==='education')mountEducationJourney();
  if(path==='academic/awards')mountHonors();
  if(view.querySelector('.paper-library')){

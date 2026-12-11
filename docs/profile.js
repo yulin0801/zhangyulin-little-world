@@ -1,33 +1,17 @@
-import {certificateCard} from './certificates.js?v=30.0';
 import { profile } from './profile-data.js?v=35.0';
 import {educationJourney} from './education-journey.js?v=30.0';
 import {mountContactLanyard} from './contact-lanyard.js?v=35.0';
+import {skillMachinePage,mountSkillMachine} from './skill-machine.js?v=1.0';
 
 const e = value => String(value ?? '').replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 }[c]));
-const homeLink = '<a class="back-link" href="#/home">← 首页</a>';
-const routeLink = (route, label, cls = 'profile-text-link') =>
-  `<a class="${cls}" href="#/${e(route)}">${e(label)} <span aria-hidden="true">↗</span></a>`;
-const header = (eyebrow, title, description = '') => `<header class="profile-heading">
-  <p class="profile-eyebrow">${e(eyebrow)}</p><h1 tabindex="-1">${e(title)}</h1>
-  ${description ? `<p class="profile-lead">${e(description)}</p>` : ''}
-</header>`;
-
 export function educationPage(data = profile) {
   return educationJourney(data);
 }
 
 export function skillsPage(data = profile) {
-  return `<section class="page profile-page skills-page">${homeLink}
-    ${header('SKILLS / 技能工具', '技能工具')}
-    <div class="skills-main-grid">
-      <section class="skill-panel research-skill" aria-labelledby="research-skill-title"><div class="skill-panel-top"><span class="profile-mini-label">01 / 研究方法</span><span aria-hidden="true">↗</span></div><h2 id="research-skill-title">质性与量化结合</h2><p class="skill-summary">在研究与课程作品中，通过实验、问卷、访谈和公开文本观察，梳理问题与材料之间的关系。</p><ul class="method-tags">${data.methods.map(method => `<li>${e(method)}</li>`).join('')}</ul><div class="skill-evidence">${data.researchEvidence.map(item => `<a href="#/${e(item.route)}"><span><b>${e(item.title)}</b><small>${e(item.work)}</small></span><span aria-hidden="true">↗</span></a>`).join('')}</div></section>
-      <section class="skill-panel tools-skill" aria-labelledby="tools-skill-title"><div class="skill-panel-top"><span class="profile-mini-label">02 / 分析工具</span><span aria-hidden="true">＋</span></div><h2 id="tools-skill-title">我的研究工具箱</h2><ul class="tool-list">${data.tools.map(tool => `<li>${e(tool)}</li>`).join('')}</ul><div class="tool-rule" aria-hidden="true"></div>${routeLink('academic/works?format=text', '查看研究与课程作品')}</section>
-    </div>
-    <section class="practice-skills" aria-labelledby="practice-skills-title"><div class="profile-section-top"><div><span class="profile-mini-label">03 / 内容实践</span><h2 id="practice-skills-title">采访、采编与内容策划</h2></div>${routeLink('internships', '实习经历')}</div><div class="practice-evidence-grid">${data.practice.map(item => `<article><span class="practice-period">${e(item.period)}</span><h3>${e(item.organization)}</h3><p class="practice-role">${e(item.role)}</p><p>${e(item.work)}</p></article>`).join('')}</div><div class="practice-work-links">${routeLink('project/painter', '人物采访作品')}${routeLink('internships', '实习稿件与工作记录')}</div></section>
-    <section class="language-skills" aria-labelledby="language-skills-title"><div><span class="profile-mini-label">04 / 语言</span><h2 id="language-skills-title">英语成绩</h2></div><dl>${data.languages.map(language => `<div><dt>${e(language.exam)}</dt><dd>${e(language.score)}</dd></div>`).join('')}</dl><div class="certificate-grid language-certificate-grid">${[0,1,2].map(index=>certificateCard('english',index)).join('')}</div></section>
-  </section>`;
+  return skillMachinePage(data);
 }
 
 export function contactPage(data = profile) {
@@ -81,10 +65,12 @@ export function contactPage(data = profile) {
 }
 
 let mounted = null;
+let unmountSkills;
 
 /** Call after page-view.innerHTML changes. Safe on pages without a copy button. */
-export function mountProfile(root = document.getElementById('page-view')) {
+export function mountProfile(root = document.getElementById('page-view'), {openViewer} = {}) {
   destroyProfile();
+  unmountSkills = mountSkillMachine(root, profile, openViewer);
   const button = root?.querySelector('[data-copy-email]');
   if (!button) return;
   const stage = root.querySelector('[data-contact-lanyard]');
@@ -131,6 +117,8 @@ export function mountProfile(root = document.getElementById('page-view')) {
 
 /** Call before replacing a route's DOM. Pending clipboard promises cannot edit the next route. */
 export function destroyProfile() {
+  unmountSkills?.();
+  unmountSkills = undefined;
   if (!mounted) return;
   mounted.aborted = true;
   clearTimeout(mounted.timer);
