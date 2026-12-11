@@ -52,7 +52,7 @@ export function mountFilmWorks(root) {
   const count = lane.children.length;
   const toggle = reel.querySelector('[data-film-toggle]');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const duration = Math.max(1, lane.getBoundingClientRect().width / 52) * 1000;
+  const duration = Math.max(1, lane.getBoundingClientRect().width / 30) * 1000;
   const frameTime = duration / count;
   const animation = tape.animate(
     [{transform:'translateX(0)'}, {transform:'translateX(-50%)'}],

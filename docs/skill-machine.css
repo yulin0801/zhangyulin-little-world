@@ -137,10 +137,6 @@
 .skill-ball:nth-child(6) { --x:35%;--y:30%;--rotation:30deg; }
 .skill-ball:nth-child(7) { --x:61%;--y:34%;--rotation:-14deg; }
 [data-skill-machine="research"] .skill-ball:nth-child(5) { --x:52%;--y:34%; }
-.skill-ball-label {
-  position:absolute; top:31%; left:50%; transform:translate(-50%,-50%); white-space:nowrap;
-  color:#311f33; font:750 clamp(.53rem,1.6vw,.67rem)/1 system-ui,sans-serif;
-}
 .skill-cabinet-body {
   position:relative; z-index:3; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:16px;
   min-height:106px; padding:14px 20px;
@@ -158,11 +154,6 @@
   opacity:0; pointer-events:none; transform:translate(-50%,-50%);
   box-shadow:0 4px 8px #1e13296f,inset 0 -3px 7px #42234776;
 }
-.skill-travel-ball .skill-ball-label {
-  top:50%; visibility:hidden; transform:translate(-50%,-50%) rotate(-215deg);
-  padding:3px; border-radius:4px; background:#fff3f7;
-}
-.is-landed .skill-travel-ball .skill-ball-label { visibility:visible; }
 .skill-draw {
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
   border:0; font:700 .8rem/1.3 system-ui,sans-serif; color:#fff8fa;

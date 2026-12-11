@@ -4,13 +4,14 @@ import {projects,videos} from './projects.js?v=24.2';
 import {readers} from './readers.js?v=22.3';
 import {metadata,topics,kinds,order,projectFormat} from './catalogue.js?v=22.3';
 import './navigation.js?v=16.0';
-import {setIslandHomeActive} from './island-home.js?v=38.2';
-import {academicIntro,awardsPage,worksPage,worksFormat,worksRoute,lifeOverview} from './academic.js?v=38.9';
-import {mountFilmWorks,filmCollectionLink} from './film-works.js?v=2.0';
+import {setIslandHomeActive} from './island-home.js?v=38.3';
+import {academicIntro,awardsPage,worksPage,worksFormat,worksRoute,lifeOverview} from './academic.js?v=39.0';
+import {mountFilmWorks,filmCollectionLink} from './film-works.js?v=2.1';
+import {mountCreativeGallery} from './creative-gallery.js?v=1.0';
 import {campusPage,getCampusActivity,mountCampusPreviews} from './campus-life.js?v=2.2';
 import {mountPaperLibrary,paperEntry} from './works-library.js?v=37.0';
 import {internshipPage,internshipWorkPage,mountInternship,destroyInternship} from './internship.js?v=30.1';
-import {educationPage,skillsPage,contactPage,mountProfile,destroyProfile} from './profile.js?v=35.4';
+import {educationPage,skillsPage,contactPage,mountProfile,destroyProfile} from './profile.js?v=35.5';
 import {mountEducationJourney,destroyEducationJourney} from './education-journey.js?v=30.0';
 import {mountHonors,destroyHonors} from './honors-motion.js?v=30.0';
 
@@ -23,7 +24,7 @@ const e=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 let catalogueRoute='academic/works?format=text',reader=null,viewerGallery=[],viewerIndex=0,viewerHeading='',savedFocus=null,readingObserver=null,viewerLocationOnly=false,viewerLoop=false;
 let unmountLibrary=null,paperOpener=null,travelModule;
 let renderVersion=0;
-let unmountCampus,unmountFilm;
+let unmountCampus,unmountFilm,unmountGallery;
 try{const saved=sessionStorage.getItem('yulin-catalogue-route');if(saved&&/^academic\/works(?:\?[^#]*)?$/.test(saved))catalogueRoute=saved;}catch{}
 const link=(route,label,cls='text-link')=>`<a class="${cls}" href="#/${e(route)}">${label}</a>`;
 const back=(route,label)=>link(route,`← ${e(label)}`,'back-link');
@@ -179,6 +180,7 @@ async function render(){
  closeViewer();closePaperDialog();unmountLibrary?.();unmountLibrary=null;
  unmountCampus?.();unmountCampus=undefined;
  unmountFilm?.();unmountFilm=undefined;
+ unmountGallery?.();unmountGallery=undefined;
  travelModule?.destroyTravel();destroyInternship();destroyProfile();destroyEducationJourney();destroyHonors();readingObserver?.disconnect();reader=null;
  const [route,query='']=location.hash.replace(/^#\/?/,'').split('?');let path=route||'home';const params=new URLSearchParams(query);
  const aliases={downloads:'academic/works',aejmc:'project/aejmc',challenge:'project/challenge',works:'academic/works',research:'academic','research/courses':'academic/works'};
@@ -214,6 +216,7 @@ async function render(){
  if(path==='education')mountEducationJourney();
  if(path==='academic/awards')mountHonors();
  if(path==='academic/works'&&worksFormat(params)==='video')unmountFilm=mountFilmWorks(view);
+ if(path==='academic/works'&&worksFormat(params)==='creative')unmountGallery=mountCreativeGallery(view,openViewer);
  if(view.querySelector('.paper-library')){
   const initialTopic=topics.some(([id])=>id===params.get('topic'))?params.get('topic'):'all';
   const entries=order.filter(id=>projects[id]&&projectFormat(id)==='text').map(id=>paperEntry(projects[id],metadata[id],topics.find(([topic])=>topic===metadata[id]?.topic)?.[1]||'',readDocs(id)));

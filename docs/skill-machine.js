@@ -27,11 +27,11 @@ const groups = [
       { id: 'crawler', title: '爬虫', summary: '掌握公开网页资料采集与整理。',
         abilities: ['按研究范围采集公开页面的标题、正文或评论等字段。', '对采集结果筛选去重，整理成便于分析的表格。'],
         links: [['project/pet-adoption', '平台评论分析案例']] },
-      { id: 'research-interview', title: '半结构访谈', ballLabel: '访谈', summary: '掌握从研究问题出发设计、开展和整理访谈。',
+      { id: 'research-interview', title: '半结构访谈', summary: '掌握从研究问题出发设计、开展和整理访谈。',
         abilities: ['围绕研究问题拟定开放式问题与追问，按受访者的回答灵活调整。', '记录受访者的原话与情境，整理访谈笔记和分析材料。'],
         practice: '在粉丝周边消费研究中参与半结构访谈，围绕购买动机、收藏习惯与情感意义收集受访者经验。',
         links: [['project/fan-consumption', '粉丝周边消费研究']] },
-      { id: 'nvivo', title: 'NVivo 编码分析', ballLabel: 'NVivo', summary: '掌握访谈文本编码与主题归纳。',
+      { id: 'nvivo', title: 'NVivo 编码分析', summary: '掌握访谈文本编码与主题归纳。',
         abilities: ['导入和管理访谈资料，为相关段落建立编码。', '比较受访者的表述，把相近的编码整理为主题。'],
         practice: '在粉丝周边消费研究中使用 NVivo 14 辅助分析半结构访谈文本。',
         links: [['project/fan-consumption', '粉丝周边消费研究']] },
@@ -51,7 +51,7 @@ const groups = [
         links: [['academic/works?format=text', '查看文字与汇报作品'], ['academic/works?format=creative', '查看影像与创意']] },
     ],
     cards: [
-      { id: 'interview', title: '采访提纲', ballLabel: '提纲', summary: '能根据采访对象和选题拟定提纲、设计追问。',
+      { id: 'interview', title: '采访提纲', summary: '能根据采访对象和选题拟定提纲、设计追问。',
         abilities: ['开展案头调查，梳理采访对象的背景和故事线索。', '按采访目标编排问题，根据现场回答调整顺序和追问。'],
         practice: '为《走遍重庆》的低空飞行专题和猫咖纪录片写过采访提纲，也为画家访谈准备过创作经历与作品问题。',
         links: [['project/cat-cafe', '猫咖纪录片'], ['project/painter', '画家访谈']],
@@ -59,7 +59,7 @@ const groups = [
           ['outdoor-interview', '《走遍重庆》低空飞行专题采访提纲'],
           ['cat-interview', '猫咖纪录片采访提纲'],
         ] }] },
-      { id: 'continuity', title: '现场场记', ballLabel: '场记', summary: '掌握场记表填写及画面、录音素材核对。',
+      { id: 'continuity', title: '现场场记', summary: '掌握场记表填写及画面、录音素材核对。',
         abilities: ['记录场次、镜号、景别和镜头内容。', '核对不同机位的素材编号与录音，为后期检索提供记录。'],
         practice: '担任中国日报微电影《小关没有超人》的场记，填写现场场记表，方便后期按场次核对画面和声音。',
         samples: [{ title: '现场场记表', images: [['field-log', '《小关没有超人》现场场记表']] }] },
@@ -70,7 +70,7 @@ const groups = [
           ['photo-1', '路灯照亮雪中的人和伞'], ['photo-2', '秋林里的阳光'], ['photo-3', '夕阳下的塔吊'],
           ['photo-4', '窗边的读书人'], ['photo-5', '夜色中亮起的古建筑'], ['photo-6', '雪幕中的街边小屋'],
         ] }] },
-      { id: 'shot-analysis', title: '纪录片拉片', ballLabel: '拉片', summary: '掌握逐镜拆解、镜头记录与叙事分析。',
+      { id: 'shot-analysis', title: '纪录片拉片', summary: '掌握逐镜拆解、镜头记录与叙事分析。',
         abilities: ['按时间顺序记录每个镜头的画面内容、景别、运镜与时长。', '归纳镜头之间的衔接方式，分析它们如何组织段落。'],
         practice: '完成《北方的纳努克》35 页、245 条逐镜记录。',
         links: [['project/nanook-shot-analysis', '查阅完整拉片']],
@@ -80,7 +80,7 @@ const groups = [
       { id: 'office', title: 'WPS', summary: '熟练掌握 WPS 文字、表格和演示。',
         abilities: ['WPS 文字｜编排报告、采访提纲和工作文档，统一标题、段落与页面格式。', 'WPS 表格｜对资料进行排序、筛选与分类汇总，制作工作表。', 'WPS 演示｜梳理汇报结构，制作图文并茂的提案和演示稿。'],
         links: [['academic/works?format=text', '查看文字与汇报作品']] },
-      { id: 'design', title: '可画 Canva', ballLabel: '可画', summary: '熟练使用可画制作海报、图文和提案页面。',
+      { id: 'design', title: '可画 Canva', summary: '熟练使用可画制作海报、图文和提案页面。',
         abilities: ['根据主题设计版面，编排图片与文字。', '统一字体、配色与留白，导出分享或展示所需的成品。'],
         links: [['project/sentencing-and-media-framing', '查看小组汇报演示稿']] },
     ],
@@ -91,7 +91,6 @@ const groups = [
 ];
 
 const ballColors = ['rose', 'lilac', 'mint', 'sand', 'lilac', 'rose', 'mint'];
-const ballLabel = card => card.ballLabel || card.title;
 const drawn = new Map();
 let pendingReveal = '';
 
@@ -133,9 +132,9 @@ function machine(group) {
             <button class="skill-draw" type="button" data-skill-draw><span aria-hidden="true" class="skill-dial"></span><span>抽取技能球</span></button>
             <div class="skill-cabinet-slot" aria-hidden="true"></div>
           </div>
-          <span class="skill-travel-ball" aria-hidden="true"><span class="skill-ball-label" data-skill-ball-result></span></span>
+          <span class="skill-travel-ball" aria-hidden="true"></span>
         </div>
-        <p class="skill-feedback" role="status" data-skill-status>转动旋钮，打开一项具体技能的介绍。</p>
+        <p class="skill-feedback" role="status" data-skill-status>转动旋钮，盲抽一项技能。</p>
       </section>
     </div>
   </section>`;
@@ -192,7 +191,6 @@ function mountDraw(machineRoot) {
   const group = groups.find(item => item.id === machineRoot.dataset.skillMachine);
   const button = machineRoot.querySelector('[data-skill-draw]');
   const status = machineRoot.querySelector('[data-skill-status]');
-  const resultLabel = machineRoot.querySelector('[data-skill-ball-result]');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let timer = 0;
   let revealTimer = 0;
@@ -215,12 +213,10 @@ function mountDraw(machineRoot) {
     if (motion.matches) return reveal();
 
     button.setAttribute('aria-disabled', 'true');
-    resultLabel.textContent = ballLabel(selected);
     machineRoot.classList.add('is-drawing');
     status.textContent = '正在摇匀技能球…';
     timer = setTimeout(() => {
-      machineRoot.classList.add('is-landed');
-      status.textContent = `抽到了 ${selected.title}，正在打开技能卡…`;
+      status.textContent = '技能球已落下，正在打开技能卡…';
       revealTimer = setTimeout(reveal, 600);
     }, 1060);
   }
