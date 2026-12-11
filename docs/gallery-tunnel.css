@@ -1,0 +1,117 @@
+.creative-works > .back-link { margin-bottom:12px; }
+.creative-works .academic-section-tabs { margin-bottom:12px; padding-bottom:10px; }
+.creative-works .works-heading { margin-bottom:17px; }
+.creative-works .works-heading h1 { font-size:clamp(1.7rem,3.1vw,2.6rem); }
+.gallery-tunnel {
+  --tunnel-inset:88px;
+  --tunnel-height:clamp(430px,72svh,740px);
+  position:relative;
+  color:#fff3dc;
+  background:#101817;
+}
+.gallery-tunnel.has-tunnel-scene { height:calc(var(--tunnel-height) + 140svh); }
+.gallery-tunnel-stage {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  height:var(--tunnel-height);
+  background:#101817;
+}
+.has-tunnel-scene .gallery-tunnel-stage { position:sticky; top:var(--tunnel-inset); }
+.gallery-tunnel-stage :is(canvas,.gallery-tunnel-poster,.gallery-tunnel-matte) { position:absolute; width:100%; height:100%; inset:0; }
+.gallery-tunnel-stage canvas { display:block; visibility:hidden; }
+.has-tunnel-scene canvas { visibility:visible; }
+.gallery-tunnel-poster { background:#101817 url('gallery-tunnel-poster.jpg?v=1.0') center/cover; }
+.gallery-tunnel-matte {
+  pointer-events:none;
+  background:
+    linear-gradient(0deg,#101512ed,transparent 24%),
+    radial-gradient(ellipse at center,#0f15141a 20%,#1017134f 95%),
+    linear-gradient(90deg,#0b100ce0 0,#11151070 26%,transparent 63%);
+}
+.gallery-tunnel-title {
+  position:absolute;
+  left:clamp(22px,7vw,101px);
+  top:50%;
+  opacity:var(--walk-entry,1);
+  transform:translateY(calc(-50% - (1 - var(--walk-entry,1)) * 21px));
+  pointer-events:none;
+}
+.creative-gallery .gallery-tunnel-title p {
+  margin:0 0 14px 2px;
+  color:#eac490;
+  font-weight:650;
+  font-size:.72rem;
+  letter-spacing:.13em;
+}
+.creative-gallery .gallery-tunnel-title h2 {
+  color:#fff3df;
+  font-size:clamp(2.9rem,7.3vw,7.5rem);
+  line-height:.99;
+  font-weight:500;
+  text-shadow:0 3px 24px #0a0e0b;
+}
+.gallery-tunnel-title h2 span,.gallery-tunnel-interlude span { display:block; }
+.gallery-tunnel-interlude,.gallery-tunnel-arrival {
+  position:absolute;
+  left:12%;
+  right:12%;
+  top:50%;
+  transform:translateY(-50%);
+  color:#ffedcf;
+  text-align:center;
+  pointer-events:none;
+  opacity:var(--walk-interlude,0);
+  font:500 clamp(1.35rem,4vw,3.5rem)/1.34 "Songti SC","STSong","SimSun",serif;
+  text-shadow:0 3px 19px #111712;
+}
+.gallery-tunnel-interlude span + span { margin-top:10px; }
+.gallery-tunnel-arrival { top:79%; opacity:var(--walk-arrival,0); font-size:clamp(1.05rem,2vw,1.65rem); }
+.gallery-tunnel-bar {
+  position:absolute;
+  bottom:calc(clamp(15px,4vw,39px) + var(--walk-entry,1) * 70px);
+  left:clamp(18px,5vw,64px);
+  right:clamp(18px,5vw,64px);
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+}
+.gallery-tunnel-controls { display:flex; align-items:center; gap:clamp(9px,2.2vw,25px); flex-wrap:wrap; }
+.gallery-tunnel button { min-height:43px; cursor:pointer; font:650 .81rem/1.25 system-ui,sans-serif; }
+.gallery-tunnel-forward {
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+  padding:8px 14px;
+  color:#29271e;
+  border:1px solid #e8c392;
+  border-radius:3px;
+  background:#efce9d;
+}
+.gallery-tunnel-forward:hover { background:#ffe0aa; }
+.gallery-tunnel-skip { border:0; background:transparent; color:#f2d7b6; text-underline-offset:4px; }
+.gallery-tunnel-skip:hover { text-decoration:underline; }
+.gallery-tunnel-guide { display:none; gap:8px; color:#ead3ae; width:min(21%,200px); font-size:.69rem; text-align:right; }
+.has-tunnel-scene .gallery-tunnel-guide { display:grid; }
+.gallery-tunnel-guide i { position:relative; display:block; height:2px; background:#ebcb9363; }
+.gallery-tunnel-guide i::after {
+  position:absolute;
+  content:"";
+  inset:0;
+  transform:scaleX(var(--walk-progress,0));
+  transform-origin:left;
+  background:#f5d299;
+}
+#gallery-exhibit { scroll-margin-top:93px; }
+@media(max-width:700px) {
+  .creative-works .works-heading { margin-bottom:16px; }
+  .gallery-tunnel { --tunnel-inset:74px; --tunnel-height:clamp(375px,65svh,610px); }
+  .gallery-tunnel.has-tunnel-scene { height:calc(var(--tunnel-height) + 120svh); }
+  .gallery-tunnel-title { top:49%; }
+  .gallery-tunnel-matte { background:linear-gradient(0deg,#101512e6,transparent 34%),linear-gradient(90deg,#0b100cbf,transparent 80%); }
+  .gallery-tunnel-bar { bottom:calc(15px + var(--walk-entry,1) * 69px); }
+  .gallery-tunnel-guide { display:none; }
+  .has-tunnel-scene .gallery-tunnel-guide { display:none; }
+  #gallery-exhibit { scroll-margin-top:80px; }
+}

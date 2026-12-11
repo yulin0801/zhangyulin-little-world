@@ -4,7 +4,7 @@ import {createIslandWorld} from './island-world.js?v=37.0';
 import {makeAcademicModels} from './island-models-academic.js?v=31.0';
 import {makeLifeModels} from './island-models-life.js?v=31.0';
 
-export function setupIslandScene(home, openWindow) {
+export function setupIslandScene(home) {
   const stage=home.querySelector('[data-island-stage]');
   const canvas=stage.querySelector('canvas');
   const resetButton=home.querySelector('[data-reset-islands]');
@@ -58,7 +58,7 @@ export function setupIslandScene(home, openWindow) {
     onPoint:pick,
     onHover(id){hovered=id;setHighlight();},
     onSelect(id){
-      if(islandById.has(id)) openWindow(id);
+      if(islandById.has(id)) location.hash='/'+id;
     },
   });
 

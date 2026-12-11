@@ -1,0 +1,206 @@
+import * as THREE from './vendor/three.module.min.js';
+
+const photographs = [[952,1269],[1267,844],[952,1440],[665,1440],[1267,844],[1267,844]];
+const positions = [
+  [-3.12,2.1,-5.4,-.16], [3.45,2.18,-7.6,.17],
+  [-3.16,2.04,-13.8,-.16], [3.1,2.16,-18.1,.17],
+  [-3.28,2.19,-24.8,-.14], [0,2.55,-40.9,0],
+];
+
+const roomLength = 53;
+const brass = '#e9bd85';
+
+function passageContour(width,height,bottom = -.08) {
+  return [
+    [-width,bottom], [width,bottom], [width,height*.64],
+    [width*.69,height], [-width*.69,height], [-width,height*.64],
+  ];
+}
+
+function makeRing() {
+  const ring = new THREE.Shape(passageContour(5.26,5.34,-.24).map(([x,y])=>new THREE.Vector2(x,y)));
+  ring.holes.push(new THREE.Path(passageContour(4.75,4.91).reverse().map(([x,y])=>new THREE.Vector2(x,y))));
+  return new THREE.ExtrudeGeometry(ring,{depth:.19,bevelEnabled:false});
+}
+
+function makeGlow() {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 64;
+  const context = canvas.getContext('2d');
+  const gradient = context.createRadialGradient(32,32,0,32,32,32);
+  gradient.addColorStop(0,'rgba(255,203,146,.78)');
+  gradient.addColorStop(.3,'rgba(255,184,119,.28)');
+  gradient.addColorStop(1,'rgba(255,171,103,0)');
+  context.fillStyle = gradient;
+  context.fillRect(0,0,64,64);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+export function createGalleryTunnel(canvas) {
+  const renderer = new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1,1.45));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.13;
+  const world = new THREE.Scene();
+  world.background = new THREE.Color('#101817');
+  world.fog = new THREE.FogExp2('#101817',.043);
+  const camera = new THREE.PerspectiveCamera(54,1,.08,80);
+  const flat = new THREE.MeshStandardMaterial({color:'#292a27',roughness:.79,metalness:.15});
+  const wall = new THREE.MeshStandardMaterial({color:'#262d2c',roughness:.85,metalness:.14});
+  const floor = new THREE.MeshStandardMaterial({color:'#292721',roughness:.52,metalness:.33});
+  const ceiling = new THREE.MeshStandardMaterial({color:'#18211f',roughness:.82});
+  const trim = new THREE.MeshBasicMaterial({color:brass,toneMapped:false});
+  const inset = new THREE.MeshBasicMaterial({color:'#71634a'});
+  const wire = new THREE.MeshBasicMaterial({color:'#343c36'});
+  const frameEdge = new THREE.MeshBasicMaterial({color:'#7c6449'});
+  const glow = makeGlow();
+  const reflection = new THREE.MeshBasicMaterial({map:glow,transparent:true,depthWrite:false,opacity:.25,blending:THREE.AdditiveBlending});
+  const lamp = new THREE.SpriteMaterial({map:glow,transparent:true,depthWrite:false,opacity:.65,blending:THREE.AdditiveBlending});
+  const singleBox = new THREE.BoxGeometry(1,1,1);
+
+  function box(parent,x,y,z,w,h,d,material) {
+    const mesh = new THREE.Mesh(singleBox,material);
+    mesh.position.set(x,y,z);
+    mesh.scale.set(w,h,d);
+    parent.add(mesh);
+    return mesh;
+  }
+
+  box(world,0,-.09,-19,10.6,.18,roomLength,floor);
+  box(world,0,5.38,-19,10.6,.11,roomLength,ceiling);
+  box(world,-5.27,2.7,-19,.18,5.4,roomLength,wall);
+  box(world,5.27,2.7,-19,.18,5.4,roomLength,wall);
+  box(world,0,2.7,-43,10.6,5.4,.15,wall);
+  world.add(new THREE.HemisphereLight('#c0d3d1','#4a3927',1.45));
+  const frontLight = new THREE.PointLight('#d0ddd2',20,16);
+  frontLight.position.set(0,4.5,2);
+  world.add(frontLight);
+
+  const arch = makeRing();
+  const surface = new THREE.PlaneGeometry(1,1);
+  const border = passageContour(4.76,4.92).slice(1).concat([[-4.76,-.08]]);
+  const edge = new THREE.BufferGeometry().setFromPoints(border.map(([x,y])=>new THREE.Vector3(x,y,.2)));
+  const edgeMaterial = new THREE.LineBasicMaterial({color:'#cf9d67',transparent:true,opacity:.7});
+  for (let index=0;index<10;index++) {
+    const z = 1 - index*4.65;
+    const ring = new THREE.Mesh(arch,flat);
+    ring.position.z = z;
+    world.add(ring);
+    const line = new THREE.Line(edge,edgeMaterial);
+    line.position.z = z;
+    world.add(line);
+    box(world,0,0.009,z,9.48,.01,.015,wire);
+    box(world,0,4.92,z-.035,1.46,.02,.14,trim);
+    for (const side of [-1,1]) {
+      box(world,side*4.57,.045,z-2.32,.023,.013,4.55,trim);
+      box(world,side*5.16,3.5,z-2.32,.014,1.52,4.53,flat);
+      box(world,side*5.15,2.7,z-2.32,.019,.018,4.55,inset);
+    }
+    const pool = new THREE.Mesh(surface,reflection);
+    pool.position.set(0,.012,z-.38);
+    pool.rotation.x = -Math.PI/2;
+    pool.scale.set(6.4,5.6,1);
+    world.add(pool);
+    const halo = new THREE.Sprite(lamp);
+    halo.position.set(0,4.85,z-.02);
+    halo.scale.set(2.4,.86,1);
+    world.add(halo);
+    if (index%2===0) {
+      const light = new THREE.PointLight('#e9bc85',25,12);
+      light.position.set(0,4.38,z-.55);
+      world.add(light);
+    }
+  }
+  for (let index=1;index<=3;index++) {
+    for (const side of [-1,1]) box(world,side*index*1.09,.008,-19,.012,.012,roomLength,wire);
+  }
+
+  const loader = new THREE.TextureLoader();
+  const imageMaterials = [];
+  for (const [index,[x,y,z,yaw]] of positions.entries()) {
+    const [sourceWidth,sourceHeight] = photographs[index];
+    const aspect = sourceWidth/sourceHeight;
+    const height = index===positions.length-1 ? 3.25 : 2.15;
+    const width = height*aspect;
+    const print = new THREE.Group();
+    print.position.set(x,y,z);
+    print.rotation.y = yaw;
+    world.add(print);
+    box(print,0,0,0,width+.17,height+.17,.09,frameEdge);
+    box(print,0,0,.047,width+.102,height+.102,.012,flat);
+    const imageMaterial = new THREE.MeshBasicMaterial({color:'#29302b',toneMapped:false});
+    const image = new THREE.Mesh(surface,imageMaterial);
+    image.scale.set(width,height,1);
+    image.position.z = .055;
+    print.add(image);
+    imageMaterials.push(imageMaterial);
+    box(print,0,height/2+.2,.08,Math.min(width*.65,.91),.019,.018,trim);
+  }
+
+  let seed = 163;
+  function random() {
+    seed = (seed*16807)%2147483647;
+    return seed/2147483647;
+  }
+  const dustPositions = [];
+  for (let i=0;i<230;i++) dustPositions.push((random()-.5)*9, .2+random()*4.7, 1-random()*43);
+  const dust = new THREE.BufferGeometry();
+  dust.setAttribute('position',new THREE.Float32BufferAttribute(dustPositions,3));
+  world.add(new THREE.Points(dust,new THREE.PointsMaterial({color:'#d4b584',size:.018,opacity:.56,transparent:true,depthWrite:false})));
+
+  let disposed = false;
+  const ready = loader.loadAsync('gallery-tunnel-prints.jpg?v=1.0').then(atlas => {
+    if (disposed) {
+      atlas.dispose();
+      return;
+    }
+    atlas.colorSpace = THREE.SRGBColorSpace;
+    atlas.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(),4);
+    for (const [index,[width,height]] of photographs.entries()) {
+      const texture = atlas.clone();
+      const u = Math.min(1,width/height);
+      const v = Math.min(1,height/width);
+      texture.repeat.set(u/3,v/2);
+      texture.offset.set((index%3+(1-u)/2)/3, (1-Math.floor(index/3)+(1-v)/2)/2);
+      texture.needsUpdate = true;
+      imageMaterials[index].map = texture;
+      imageMaterials[index].color.set('#ffffff');
+      imageMaterials[index].needsUpdate = true;
+    }
+    atlas.dispose();
+  });
+
+  return {
+    ready,
+    resize() {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (!width || !height || disposed) return;
+      renderer.setSize(width,height,false);
+      camera.aspect = width/height;
+      camera.fov = camera.aspect < .9 ? 66 : 51;
+      camera.updateProjectionMatrix();
+    },
+    render(progress,pointer) {
+      if (disposed) return;
+      const z = (camera.aspect < .9 ? 5.1 : 2.9)-progress*(camera.aspect < .9 ? 39.5 : 37.3);
+      camera.position.set(pointer.x*.38,1.88+pointer.y*.1,z);
+      camera.lookAt(pointer.x*.29,2.15-pointer.y*.42,z-10);
+      renderer.render(world,camera);
+    },
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      const resources = new Set([glow]);
+      world.traverse(object => {
+        if (object.geometry) resources.add(object.geometry);
+        if (object.material) resources.add(object.material);
+        if (object.material?.map) resources.add(object.material.map);
+      });
+      for (const resource of resources) resource.dispose();
+      renderer.dispose();
+    },
+  };
+}

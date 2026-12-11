@@ -6,7 +6,7 @@
   --gallery-ink:#322e25;
   --gallery-muted:#5f5949;
   --gallery-line:#b6ac91;
-  overflow:hidden;
+  overflow:clip;
   border-radius:6px;
   background:var(--gallery-paper);
   color:var(--gallery-ink);

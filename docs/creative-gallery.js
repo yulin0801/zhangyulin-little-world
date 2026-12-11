@@ -1,3 +1,5 @@
+import {galleryTunnelMarkup,mountGalleryTunnel} from './gallery-tunnel.js?v=1.0';
+
 const title = '地球上最后的照片';
 const captions = [
   '末日墙绘，永不褪色的极致浪漫',
@@ -79,13 +81,13 @@ function objectRoom(room, projects) {
 
 export function creativeGalleryMarkup(projects) {
   return `<div class="creative-gallery" data-creative-gallery>
-    <section class="gallery-hero" aria-labelledby="gallery-feature-title">
+    ${galleryTunnelMarkup()}
+    <section class="gallery-hero" id="gallery-exhibit" aria-labelledby="gallery-feature-title">
       ${print(3,true)}
       <div class="gallery-hero-copy">
-        <p class="gallery-medium">摄影展</p>
-        <h2 id="gallery-feature-title" aria-label="${title}"><span>地球上</span><span>最后的照片</span></h2>
+        <h2 id="gallery-feature-title" tabindex="-1">在最后一天之前</h2>
         <p class="gallery-credit">张渝琳、朱莹 · 24 幅摄影作品</p>
-        <p class="gallery-intro">如果明天就是最后一天，今天还想再看一眼什么？我们用二十四张照片，留下身边仍在发生的美好瞬间。</p>
+        <p class="gallery-intro">我们用二十四张照片，留下身边仍在发生的美好瞬间。沿着冬夜的灯火走下去，可以看见一起撑伞的人、雪地里的木屋和回家的路。</p>
         <button type="button" class="gallery-enter" data-gallery-room="keepsakes">开始观展 <span aria-hidden="true">↓</span></button>
       </div>
     </section>
@@ -107,6 +109,14 @@ export function mountCreativeGallery(view, openViewer) {
   const gallery = view.querySelector('[data-creative-gallery]');
   if (!gallery) return;
 
+  function showRoom(id) {
+    const room = document.getElementById('gallery-' + id);
+    room.querySelector('h2,h3').focus({preventScroll:true});
+    const smooth = id !== 'exhibit' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    room.scrollIntoView({behavior:smooth ? 'smooth' : 'instant'});
+  }
+  const unmountTunnel = mountGalleryTunnel(gallery,()=>showRoom('exhibit'));
+
   function onClick(event) {
     const photo = event.target.closest('[data-gallery-photo]');
     if (photo) {
@@ -116,11 +126,12 @@ export function mountCreativeGallery(view, openViewer) {
     }
     const control = event.target.closest('[data-gallery-room]');
     if (!control) return;
-    const room = document.getElementById('gallery-' + control.dataset.galleryRoom);
-    room.querySelector('h2,h3').focus({preventScroll:true});
-    room.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    showRoom(control.dataset.galleryRoom);
   }
 
   gallery.addEventListener('click',onClick);
-  return () => gallery.removeEventListener('click',onClick);
+  return () => {
+    unmountTunnel();
+    gallery.removeEventListener('click',onClick);
+  };
 }
