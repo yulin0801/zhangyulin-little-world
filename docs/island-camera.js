@@ -23,6 +23,7 @@ export function createIslandCamera({THREE, camera, canvas, onPoint, onHover, onS
   let pinchDistance = 0;
   let mouseLocation = null;
   let hovered = null;
+  let pendingSelection = null;
 
   function setHover(id) {
     const value = id ?? null;
@@ -145,7 +146,10 @@ export function createIslandCamera({THREE, camera, canvas, onPoint, onHover, onS
   const listen = (name, handler, options = {}) => canvas.addEventListener(name, handler, {...options, signal: events.signal});
   listen('pointerdown', event => {
     if (event.button !== 0 || pointers.size >= 2) return;
-    if (!pointers.size) dragged = false;
+    if (!pointers.size) {
+      dragged = false;
+      pendingSelection = null;
+    }
     const {clientX: x, clientY: y} = event;
     pointers.set(event.pointerId, {x, y, startX: x, startY: y});
     canvas.setPointerCapture(event.pointerId);
@@ -202,13 +206,18 @@ export function createIslandCamera({THREE, camera, canvas, onPoint, onHover, onS
     const inside = x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
     mouseLocation = inside && event.pointerType === 'mouse' ? {x, y} : null;
     if (!dragged && inside && Math.hypot(x - pointer.startX, y - pointer.startY) < DRAG_THRESHOLD) {
-      const id = onPoint?.(x, y);
-      if (id) onSelect?.(id);
+      pendingSelection = onPoint?.(x, y);
     }
     detectHover();
   }
 
   listen('pointerup', event => finishPointer(event, false));
+  listen('click', () => {
+    // The click synthesized after a touch must land on the canvas before a window opens.
+    const id = pendingSelection;
+    pendingSelection = null;
+    if (id) onSelect?.(id);
+  });
   listen('pointercancel', event => finishPointer(event, true));
   listen('lostpointercapture', event => finishPointer(event, true));
   listen('pointerleave', () => {

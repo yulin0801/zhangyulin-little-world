@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.min.js';
-import {createIslandCamera} from './island-camera.js?v=32.0';
+import {createIslandCamera} from './island-camera.js?v=32.1';
 import {createIslandWorld} from './island-world.js?v=37.0';
 import {makeAcademicModels} from './island-models-academic.js?v=31.0';
 import {makeLifeModels} from './island-models-life.js?v=31.0';

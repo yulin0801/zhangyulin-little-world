@@ -21,7 +21,7 @@ let scenePromise;
 function updateScene() {
   const visible = homeActive && !site.inert;
   if (!scenePromise && visible && !navigator.connection?.saveData) {
-    scenePromise = import('./island-scene.js?v=37.1')
+    scenePromise = import('./island-scene.js?v=37.2')
       .then(({setupIslandScene}) => setupIslandScene(home, openWindow))
       .catch(error => console.warn('3D islands unavailable:', error.message));
   }
