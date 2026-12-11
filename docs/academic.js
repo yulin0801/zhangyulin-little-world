@@ -6,7 +6,7 @@ import {projectFormat,topics} from './catalogue.js?v=22.3';
 import {audioWorks} from './audio-works.js?v=30.0';
 import {paperLibraryMarkup} from './works-library.js?v=37.0';
 import {filmWorksMarkup} from './film-works.js?v=2.1';
-import {creativeGalleryMarkup,featuredPhotography} from './creative-gallery.js?v=3.0';
+import {creativeGalleryMarkup,featuredPhotography} from './creative-gallery.js?v=4.0';
 const e=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const assignedProjects=Object.values(projects);
 const formats=new Map([

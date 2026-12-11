@@ -1,4 +1,4 @@
-import {galleryTunnelMarkup,mountGalleryTunnel} from './gallery-tunnel.js?v=2.0';
+import {galleryTunnelMarkup,mountGalleryTunnel} from './gallery-tunnel.js?v=3.0';
 
 const title = '地球上最后的照片';
 const captions = [
@@ -38,6 +38,11 @@ const otherRooms = [
   {mode:'archive', title:'拆解所见', line:'从一格镜头到一张图表，看影像和数据怎样组织信息。', ids:['nanook-shot-analysis','two-sessions-data-visualization']},
   {mode:'projection', title:'把观众放进画面', line:'从展览动线到动物视角，想象观看者还能站在哪里。', ids:['twenty-first-century-immersive-art','vr-wildlife-camera']},
 ];
+const dataCharts = [
+  {src:'gallery-chart-proposals.webp',caption:'2021—2025 年提案数量对比',width:1560,height:1185},
+  {src:'gallery-chart-themes.webp',caption:'政府工作报告主题树状图',width:1481,height:1428},
+  {src:'gallery-chart-keywords.webp',caption:'政府工作报告高频词词云',width:1268,height:780},
+];
 const sizes = [
   [1440,1080],[1267,844],[952,1440],[952,1269],[1267,844],[1255,836],
   [844,1267],[665,1440],[960,1440],[962,1440],[1267,844],[1267,844],
@@ -74,24 +79,36 @@ function photographRoom(room, index) {
   </section>`;
 }
 
+function displayedWork(project) {
+  if (project.id==='two-sessions-data-visualization') {
+    return `<div class="gallery-chart-display" aria-label="数据可视化作品截图">
+      ${dataCharts.map(({src,caption,width,height},index)=>`<figure>
+        <button type="button" data-gallery-chart="${index}" aria-label="放大：${escape(caption)}"><img src="${src}" alt="" width="${width}" height="${height}" loading="lazy" decoding="async"></button>
+        <figcaption>${escape(caption)}</figcaption>
+      </figure>`).join('')}
+    </div>`;
+  }
+  const src=project.id==='nanook-shot-analysis' ? 'assets/evidence/skill-shot-study.webp' : project.previewImage;
+  return `<a href="#/project/${project.id}" class="gallery-object-art" aria-label="查看${escape(project.title)}"><img src="${escape(src)}" alt="" loading="lazy" decoding="async"></a>`;
+}
+
 function objectRoom(room, projects) {
   const objects = room.ids.map(id => projects.find(project => project.id === id)).filter(Boolean);
   const projection = room.mode==='projection';
   return `<section class="gallery-room gallery-object-room gallery-object-room-${room.mode}"><header><h3>${room.title}</h3><p>${room.line}</p></header>
     ${projection ? `<div class="gallery-projection-selector" role="group" aria-label="选择展品">${objects.map((project,index)=>`<button data-gallery-screen="${project.id}" type="button" aria-pressed="${index===0}">${escape(project.tag)}</button>`).join('')}</div>` : ''}
     <div class="gallery-objects">${objects.map((project,index)=>`<article class="gallery-object"${projection ? ` data-gallery-projection="${project.id}"${index ? ' hidden' : ''}` : ''}>
-      <a href="#/project/${project.id}" class="gallery-object-art" aria-label="查看${escape(project.title)}"><img src="${escape(project.id==='nanook-shot-analysis' ? 'assets/evidence/skill-shot-study.webp' : project.previewImage)}" alt="" loading="lazy" decoding="async"></a>
-      <div><p class="gallery-medium">${escape(project.type)}</p><h4>${escape(project.title)}</h4><p>${escape(project.summary)}</p><a href="#/project/${project.id}">查看原作 <span aria-hidden="true">↗</span></a></div>
+      ${displayedWork(project)}
+      <div class="gallery-object-copy"><p class="gallery-medium">${escape(project.type)}</p><h4>${escape(project.title)}</h4><p>${escape(project.summary)}</p><a href="#/project/${project.id}">查看原作 <span aria-hidden="true">↗</span></a></div>
     </article>`).join('')}</div></section>`;
 }
 
 export function creativeGalleryMarkup(projects) {
   return `<div class="creative-gallery" data-creative-gallery>
-    ${galleryTunnelMarkup(rooms)}
+    ${galleryTunnelMarkup()}
     <section class="gallery-catalogue" id="gallery-catalogue" aria-labelledby="gallery-catalogue-title">
       <div class="gallery-catalogue-heading"><h2 id="gallery-catalogue-title" tabindex="-1">摄影图录</h2>
         <button class="gallery-back-tunnel" type="button" data-gallery-back-tunnel>返回长廊 ↑</button></div>
-      <nav class="gallery-route" aria-label="摄影图录导航">${rooms.map(room=>`<button type="button" data-gallery-room="${room.id}">${room.title}</button>`).join('')}</nav>
       <div class="gallery-photo-wing">${rooms.map(photographRoom).join('')}</div>
     </section>
     <section class="gallery-wing" id="gallery-objects" aria-labelledby="gallery-title-objects">
@@ -112,9 +129,14 @@ export function mountCreativeGallery(view, openViewer) {
     const smooth = id !== 'catalogue' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     room.scrollIntoView({behavior:smooth ? 'smooth' : 'instant'});
   }
-  const unmountTunnel = mountGalleryTunnel(gallery,rooms,corridor,()=>showRoom('catalogue'),()=>showRoom('objects'));
+  const unmountTunnel = mountGalleryTunnel(gallery,rooms,corridor,()=>showRoom('catalogue'));
 
   function onClick(event) {
+    const chart=event.target.closest('[data-gallery-chart]');
+    if (chart) {
+      openViewer(dataCharts,Number(chart.dataset.galleryChart),'两会数据可视化',{loop:true});
+      return;
+    }
     const photo = event.target.closest('[data-gallery-photo]');
     if (photo) {
       const isFieldwork = photo.hasAttribute('data-gallery-fieldwork');
@@ -130,7 +152,7 @@ export function mountCreativeGallery(view, openViewer) {
       return;
     }
     if (event.target.closest('[data-gallery-back-tunnel]')) {
-      const back = gallery.querySelector('[data-tunnel-forward]');
+      const back = gallery.querySelector('[data-tunnel-open]');
       gallery.querySelector('.gallery-catalogue').classList.remove('is-open');
       back.focus({preventScroll:true});
       back.closest('[data-gallery-tunnel]').scrollIntoView({behavior:'instant'});
