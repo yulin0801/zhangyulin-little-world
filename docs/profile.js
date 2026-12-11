@@ -1,7 +1,7 @@
 import { profile } from './profile-data.js?v=35.0';
 import {educationJourney} from './education-journey.js?v=30.0';
 import {mountContactLanyard} from './contact-lanyard.js?v=35.0';
-import {skillMachinePage,mountSkillMachine} from './skill-machine.js?v=1.0';
+import {skillMachinePage,mountSkillMachine} from './skill-machine.js?v=2.0';
 
 const e = value => String(value ?? '').replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -10,8 +10,8 @@ export function educationPage(data = profile) {
   return educationJourney(data);
 }
 
-export function skillsPage(data = profile) {
-  return skillMachinePage(data);
+export function skillsPage(path = 'skills', data = profile) {
+  return skillMachinePage(data, path);
 }
 
 export function contactPage(data = profile) {
@@ -70,7 +70,7 @@ let unmountSkills;
 /** Call after page-view.innerHTML changes. Safe on pages without a copy button. */
 export function mountProfile(root = document.getElementById('page-view'), {openViewer} = {}) {
   destroyProfile();
-  unmountSkills = mountSkillMachine(root, profile, openViewer);
+  unmountSkills = mountSkillMachine(root, openViewer);
   const button = root?.querySelector('[data-copy-email]');
   if (!button) return;
   const stage = root.querySelector('[data-contact-lanyard]');
