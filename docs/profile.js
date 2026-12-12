@@ -1,7 +1,7 @@
 import { profile } from './profile-data.js?v=35.0';
 import {educationJourney} from './education-journey.js?v=30.2';
 import {mountContactLanyard} from './contact-lanyard.js?v=35.0';
-import {skillMachinePage,mountSkillMachine} from './skill-machine.js?v=2.3';
+import {skillMachinePage,mountSkillMachine} from './skill-machine.js?v=2.4';
 
 const e = value => String(value ?? '').replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',

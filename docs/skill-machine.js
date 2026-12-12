@@ -10,50 +10,49 @@ const link = ([route, label]) => `<a href="#/${escape(route)}">${escape(label)} 
 
 const groups = [
   {
-    id: 'research', label: '研究技能', summary: '理解经验与观点，检验变量之间的关系。',
+    id: 'research', label: '研究技能',
     overviewLabel: '研究方法总览',
     overview: [
-      { title: '质化研究', question: '人们怎样理解自己的经历？',
-        summary: '从受访者的叙述和现场观察出发，比对不同人的经验，归纳其中反复出现的主题。粉丝周边消费研究从购买与使用的经历切入，讨论周边如何承载身份认同和情感寄托。',
-        links: [['project/fan-consumption', '粉丝周边消费研究'], ['project/anonymous-question-box', '匿名提问箱研究']] },
-      { title: '量化研究', question: '差异有多大，它与哪些因素有关？',
-        summary: '把研究问题转化为可测量的变量，通过问卷或实验收集数据，再检验组间差异与变量关系。数字人主播实验比较了不同身份披露条件下的信任与购买意愿。',
-        links: [['project/aejmc', '数字人主播实验'], ['project/challenge', '中国鲎公益传播研究']] },
+      { title: '文献检索与论文写作',
+        summary: '能围绕研究问题检索、筛选中英文文献，梳理已有研究的观点与分歧。能撰写文献综述，说明研究方法、呈现和讨论结果，完成研究论文。' },
+      { title: '质化研究',
+        summary: '掌握半结构访谈、参与式观察与文本分析。能设计访谈提纲，整理访谈与观察记录，使用 NVivo 编码并归纳主题。' },
+      { title: '量化研究',
+        summary: '掌握问卷设计与基础实验设计，能把研究问题转化为可测量的变量。能使用 SPSS 清理数据、进行描述性统计和组间差异检验，并解释结果。' },
     ],
     cards: [
       { id: 'spss', title: 'SPSS', summary: '掌握问卷与实验数据整理、基础统计分析。',
-        abilities: ['设置变量与取值标签，检查和处理缺失数据。', '进行描述性统计与组间比较，整理统计输出。'],
+        abilities: ['设置变量和取值标签，检查缺失值与异常值。', '根据研究问题选择描述性统计或组间比较，核对结果并整理为报告表格。'],
         links: [['project/aejmc', '数字人主播实验']] },
-      { id: 'crawler', title: '爬虫', summary: '掌握公开网页资料采集与整理。',
-        abilities: ['按研究范围采集公开页面的标题、正文或评论等字段。', '对采集结果筛选去重，整理成便于分析的表格。'],
+      { id: 'crawler', title: '爬虫', summary: '能采集并整理公开网页资料。',
+        abilities: ['按研究范围设定所需字段，采集公开页面的标题、正文或评论。', '筛选、去重并导出结构化数据，供后续文本分析使用。'],
         links: [['project/pet-adoption', '平台评论分析案例']] },
       { id: 'research-interview', title: '半结构访谈', summary: '掌握从研究问题出发设计、开展和整理访谈。',
-        abilities: ['围绕研究问题拟定开放式问题与追问，按受访者的回答灵活调整。', '记录受访者的原话与情境，整理访谈笔记和分析材料。'],
-        practice: '在粉丝周边消费研究中参与半结构访谈，围绕购买动机、收藏习惯与情感意义收集受访者经验。',
+        abilities: ['拟定开放式问题，引导受访者描述真实经历，并根据回答追问细节。', '整理访谈文本，保留原话和语境，便于比较不同受访者的回答。'],
         links: [['project/fan-consumption', '粉丝周边消费研究']] },
       { id: 'nvivo', title: 'NVivo 编码分析', summary: '掌握访谈文本编码与主题归纳。',
-        abilities: ['导入和管理访谈资料，为相关段落建立编码。', '比较受访者的表述，把相近的编码整理为主题。'],
-        practice: '在粉丝周边消费研究中使用 NVivo 14 辅助分析半结构访谈文本。',
+        abilities: ['导入访谈资料，按研究问题对相关段落编码。', '比较不同受访者的表述，归并相近编码，并用原文核对主题。'],
         links: [['project/fan-consumption', '粉丝周边消费研究']] },
       { id: 'python', title: 'Python', summary: '使用 Python 整理表格与文本数据。',
-        abilities: ['读取表格与文本数据，统一字段和格式。', '筛选、去重并导出后续分析所需的数据。'] },
+        abilities: ['读取表格与文本数据，统一字段和格式。', '按分析需要筛选记录、处理缺失项、去重并导出。'] },
+      { id: 'literature-search', title: '文献检索', summary: '能围绕研究问题查找、筛选和归纳中英文文献。',
+        abilities: ['将研究问题拆成核心概念，组合关键词，并沿关键文献的参考文献继续查找。', '按相关性筛选文献，记录其问题、方法与结论，梳理文献综述的写作思路。'] },
     ],
   },
   {
-    id: 'work', label: '工作技能', summary: '从题材构想到作品，从工作材料到清晰的表达。',
+    id: 'work', label: '工作技能',
     overviewLabel: '工作能力总览',
     overview: [
-      { title: '影视制作', question: '把一个选题推进到成片',
-        summary: '前期梳理故事线和人物关系，现场围绕叙事重点收集可用素材，后期核对画面与声音并组织段落。实践涉及新闻专题、纪录片访谈和微电影现场。',
-        links: [['internships', '查看实习作品与经历'], ['academic/works?format=video', '查看视频作品']] },
-      { title: '办公与设计', question: '把分散信息变成可沟通的成果',
-        summary: '先梳理资料和沟通对象的需求，再确定报告、汇报或图文的层次。根据使用场景，把过程资料整理为团队能查阅、观众能读懂的成果。',
-        links: [['academic/works?format=text', '查看文字与汇报作品'], ['academic/works?format=creative', '查看影像与创意']] },
+      { title: '用户调研与需求分析',
+        summary: '能按调研目标设计访谈和问卷，结合用户反馈梳理使用场景、操作流程与痛点。能把零散意见整理成可讨论的需求，写明优先需要解决的问题与改进建议。' },
+      { title: '影视策划与制作',
+        summary: '能梳理选题与叙事线索，编写采访提纲，完成现场场记与视听素材核对。熟练使用剪映进行素材剪辑、字幕制作和成片导出。' },
+      { title: '办公与视觉表达',
+        summary: '熟练使用 WPS 完成长文档排版、表格整理与汇报演示。能用可画制作图文、海报和提案页面。' },
     ],
     cards: [
       { id: 'interview', title: '采访提纲', summary: '能根据采访对象和选题拟定提纲、设计追问。',
         abilities: ['开展案头调查，梳理采访对象的背景和故事线索。', '按采访目标编排问题，根据现场回答调整顺序和追问。'],
-        practice: '为《走遍重庆》的低空飞行专题和猫咖纪录片写过采访提纲，也为画家访谈准备过创作经历与作品问题。',
         links: [['project/cat-cafe', '猫咖纪录片'], ['project/painter', '画家访谈']],
         samples: [{ title: '采访提纲原稿', images: [
           ['outdoor-interview', '《走遍重庆》低空飞行专题采访提纲'],
@@ -61,10 +60,8 @@ const groups = [
         ] }] },
       { id: 'continuity', title: '现场场记', summary: '掌握场记表填写及画面、录音素材核对。',
         abilities: ['记录场次、镜号、景别和镜头内容。', '核对不同机位的素材编号与录音，为后期检索提供记录。'],
-        practice: '担任中国日报微电影《小关没有超人》的场记，填写现场场记表，方便后期按场次核对画面和声音。',
         samples: [{ title: '现场场记表', images: [['field-log', '《小关没有超人》现场场记表']] }] },
       { id: 'camera', title: '摄影', summary: '掌握人物与日常场景的构图、用光和景别选择。',
-        practice: '《地球上最后的照片》记录了夜景、人物和日常场景。',
         abilities: ['根据拍摄主题选择景别和视角，安排画面主体。', '利用自然光和现场光线处理人物、街景与夜景。'],
         samples: [{ title: '《地球上最后的照片》摄影选集', photos: true, images: [
           ['photo-1', '路灯照亮雪中的人和伞'], ['photo-2', '秋林里的阳光'], ['photo-3', '夕阳下的塔吊'],
@@ -72,31 +69,32 @@ const groups = [
         ] }] },
       { id: 'shot-analysis', title: '纪录片拉片', summary: '掌握逐镜拆解、镜头记录与叙事分析。',
         abilities: ['按时间顺序记录每个镜头的画面内容、景别、运镜与时长。', '归纳镜头之间的衔接方式，分析它们如何组织段落。'],
-        practice: '完成《北方的纳努克》35 页、245 条逐镜记录。',
         links: [['project/nanook-shot-analysis', '查阅完整拉片']],
         samples: [{ title: '纪录片拉片节选', images: [['shot-study', '《北方的纳努克》拉片记录节选']] }] },
       { id: 'editing', title: '剪映', summary: '熟练使用剪映完成素材粗剪、字幕制作与成片导出。',
         abilities: ['筛选和分割素材，按叙事顺序搭建时间线。', '调整镜头时长和段落节奏，添加并校对字幕。', '根据发布需要设置导出规格。'] },
       { id: 'office', title: 'WPS', summary: '熟练掌握 WPS 文字、表格和演示。',
-        abilities: ['WPS 文字｜编排报告、采访提纲和工作文档，统一标题、段落与页面格式。', 'WPS 表格｜对资料进行排序、筛选与分类汇总，制作工作表。', 'WPS 演示｜梳理汇报结构，制作图文并茂的提案和演示稿。'],
+        abilities: ['WPS 文字｜使用标题样式与目录规范长文档，统一页面格式。', 'WPS 表格｜排序、筛选与分类汇总，整理调研或项目数据。', 'WPS 演示｜组织汇报结构，用图表呈现关键发现与建议。'],
         links: [['academic/works?format=text', '查看文字与汇报作品']] },
       { id: 'design', title: '可画 Canva', summary: '熟练使用可画制作海报、图文和提案页面。',
-        abilities: ['根据主题设计版面，编排图片与文字。', '统一字体、配色与留白，导出分享或展示所需的成品。'],
+        abilities: ['按用途安排图文层级、版式与配色。', '根据汇报、社交媒体发布等用途调整尺寸和导出格式。'],
         links: [['project/sentencing-and-media-framing', '查看小组汇报演示稿']] },
+      { id: 'user-needs', title: '用户需求整理', summary: '能从访谈、问卷和公开反馈中提炼用户需求。',
+        abilities: ['按使用场景归纳反馈，记录遇到问题的环节、发生频率和影响。', '整理用户原话与调研发现，写清问题、建议和下一步待验证的事项。'] },
     ],
   },
   {
-    id: 'language', label: '语言技能', summary: '雅思、大学英语六级与四级',
+    id: 'language', label: '语言技能',
   },
 ];
 
-const ballColors = ['rose', 'lilac', 'mint', 'sand', 'lilac', 'rose', 'mint'];
+const ballColors = ['rose', 'lilac', 'mint', 'sand', 'lilac', 'rose', 'mint', 'sand'];
 const drawn = new Map();
 let pendingReveal = '';
 
-function header(back, title, summary) {
+function header(back, title) {
   return `<a class="back-link" href="${back[0]}">← ${back[1]}</a>
-    <header class="skill-intro"><h1 tabindex="-1">${title}</h1>${summary ? `<p>${summary}</p>` : ''}</header>`;
+    <header class="skill-intro"><h1 tabindex="-1">${title}</h1></header>`;
 }
 
 function entrance() {
@@ -104,21 +102,20 @@ function entrance() {
     ${header(['#/home', '首页'], '技能工具')}
     <nav class="skill-portals" aria-label="三类技能">${groups.map(group => `<a href="${groupRoute(group)}" class="skill-portal" data-skill-group="${group.id}">
       <div class="skill-portal-art" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="skill-portal-copy"><h2>${group.label}</h2><p>${group.summary}</p><span class="skill-portal-action">${group.cards ? '进入抽球' : '查看成绩与证书'} <span aria-hidden="true">↗</span></span></div>
+      <div class="skill-portal-copy"><h2>${group.label}</h2><span class="skill-portal-arrow" aria-hidden="true">↗</span></div>
     </a>`).join('')}</nav>
   </section>`;
 }
 
 function overview(group) {
   return `<section class="skill-overview" aria-label="${group.overviewLabel}">${group.overview.map(topic => `<article class="skill-detail-section">
-    <h2>${topic.title}</h2><p class="skill-overview-question">${topic.question}</p><p>${topic.summary}</p>
-    <div class="skill-detail-links">${topic.links.map(link).join('')}</div>
+    <h2>${topic.title}</h2><p>${topic.summary}</p>
   </article>`).join('')}</section>`;
 }
 
 function machine(group) {
   return `<section class="page profile-page skill-machine-page" data-skill-machine="${group.id}" data-skill-group="${group.id}">
-    ${header(['#/skills', '技能工具'], group.label, group.summary)}
+    ${header(['#/skills', '技能工具'], group.label)}
     <div class="skill-stage">
       ${overview(group)}
       <section class="skill-game" aria-labelledby="skill-game-title">
@@ -158,20 +155,17 @@ function languagePage(group, profile) {
 
 function detail(group, card, revealed) {
   return `<article class="page profile-page skill-machine-page skill-detail${revealed ? ' is-revealed' : ''}" data-skill-group="${group.id}" data-skill-detail="${card.id}">
-    <a class="back-link" href="${groupRoute(group)}">← 返回${group.label}抽球</a>
+    <a class="back-link" href="${groupRoute(group)}">← 返回${group.label}</a>
     <header class="skill-detail-hero">
-      <div class="skill-detail-heading"><p>${revealed ? '抽到的技能 · ' : ''}${group.label}</p><h1 tabindex="-1">${card.title}</h1><p>${card.summary}</p></div>
+      <div class="skill-detail-heading"><h1 tabindex="-1">${card.title}</h1><p>${card.summary}</p></div>
       <div class="skill-open-ball" aria-hidden="true"><i></i><i></i><i></i></div>
     </header>
-    <div class="skill-detail-grid">
-      <section class="skill-detail-section"><h2>会什么</h2><ul>${card.abilities.map(ability => `<li>${ability}</li>`).join('')}</ul></section>
-      ${card.practice ? `<section class="skill-detail-section"><h2>做过什么</h2><p>${card.practice}</p></section>` : ''}
-    </div>
-    ${card.links || card.samples ? `<section class="skill-detail-section skill-detail-works"><h2>看作品</h2>
+    <section class="skill-detail-section"><h2>技能内容</h2><ul>${card.abilities.map(ability => `<li>${ability}</li>`).join('')}</ul></section>
+    ${card.links || card.samples ? `<details class="skill-detail-section skill-detail-works"><summary>相关作品</summary>
       ${card.links ? `<div class="skill-detail-links">${card.links.map(link).join('')}</div>` : ''}
       ${card.samples?.map(sampleGroup).join('') || ''}
-    </section>` : ''}
-    <footer class="skill-detail-footer"><a href="${groupRoute(group)}" class="skill-return">返回${group.label}继续抽 <span aria-hidden="true">↗</span></a><a href="#/skills">查看其他类别</a></footer>
+    </details>` : ''}
+    <footer class="skill-detail-footer"><a href="${groupRoute(group)}" class="skill-return">继续抽取 <span aria-hidden="true">↗</span></a><a href="#/skills">查看其他类别</a></footer>
   </article>`;
 }
 

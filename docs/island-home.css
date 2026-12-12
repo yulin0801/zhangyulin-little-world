@@ -40,6 +40,8 @@ body[data-view="home"]{background:#14162e;color:#fff3ed}
   width:min(100%,max(38rem,calc((100svh - 10.25rem) * 1.28533)),76rem);
   aspect-ratio:964/750;
   overflow:hidden;
+  -webkit-user-select:none;
+  user-select:none;
   background:url('island-overview-night.webp') center/100% 100% no-repeat;
 }
 .island-viewport.is-ready{background-image:none}
@@ -70,6 +72,7 @@ body[data-view="home"]{background:#14162e;color:#fff3ed}
   overflow:hidden;
   color:transparent;
 }
+.island-labels a::selection{background:transparent;color:transparent}
 .island-labels [data-island="education"]{--hit-x:7%;--hit-y:14%;--hit-w:24%;--hit-h:33%}
 .island-labels [data-island="academic"]{--hit-x:36%;--hit-y:7%;--hit-w:26%;--hit-h:33%}
 .island-labels [data-island="internships"]{--hit-x:66%;--hit-y:15%;--hit-w:27%;--hit-h:33%}
@@ -88,10 +91,31 @@ body[data-view="home"]{background:#14162e;color:#fff3ed}
 }
 .island-home :is(button,a):focus-visible{outline:2px solid #ffc2d4;outline-offset:4px}
 .island-home .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.island-reset{
+.island-controls{
   position:absolute;
-  right:.5rem;
-  bottom:.35rem;
+  right:.55rem;
+  bottom:.45rem;
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  pointer-events:none;
+}
+.island-drag-hint{
+  display:none;
+  align-items:center;
+  gap:.4rem;
+  padding:.42rem .72rem;
+  border:1px solid #f9d6e353;
+  border-radius:999px;
+  background:#2420397a;
+  color:#fff3ede0;
+  font:600 .85rem/1.25 system-ui,sans-serif;
+  white-space:nowrap;
+}
+.island-drag-hint span{font-size:1rem;line-height:1}
+.island-viewport.is-ready .island-drag-hint{display:inline-flex}
+[data-theme="day"] .island-drag-hint{background:#fff9fca8;border-color:#98658066;color:#572b48}
+.island-reset{
   display:grid;
   place-items:center;
   width:2.75rem;
@@ -102,10 +126,11 @@ body[data-view="home"]{background:#14162e;color:#fff3ed}
   color:#fff1eb;
   background:#222038ed;
   font-size:1.4rem;
+  pointer-events:auto;
 }
 .island-reset[hidden]{display:none}
 @media(max-width:740px){
   .island-layout{padding:2.5rem .25rem 4.75rem;gap:1.125rem}
   .island-viewport{width:100%}
-  .island-reset{right:.25rem}
+  .island-controls{right:.4rem;bottom:.3rem}
 }
