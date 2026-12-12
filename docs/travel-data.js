@@ -1884,6 +1884,14 @@ export const travelCities = [
             "width": 1600,
             "height": 1060,
             "location": "菜市场"
+          },
+          {
+            "id": "yunnan-96aea7b6cebf2f3c",
+            "thumbnail": "assets/travel/yunnan-96aea7b6cebf2f3c-thumb.webp",
+            "large": "assets/travel/yunnan-96aea7b6cebf2f3c-large.webp",
+            "width": 1020,
+            "height": 1541,
+            "location": "菜市场"
           }
         ]
       },
@@ -2996,14 +3004,6 @@ export const travelCities = [
             "width": 1020,
             "height": 1541,
             "location": "街景"
-          },
-          {
-            "id": "yunnan-96aea7b6cebf2f3c",
-            "thumbnail": "assets/travel/yunnan-96aea7b6cebf2f3c-thumb.webp",
-            "large": "assets/travel/yunnan-96aea7b6cebf2f3c-large.webp",
-            "width": 1020,
-            "height": 1541,
-            "location": "街景"
           }
         ]
       },
@@ -3578,30 +3578,6 @@ export const travelCities = [
         "name": "台湾",
         "photos": [
           {
-            "id": "photo-0055",
-            "thumbnail": "assets/travel/destination-03/destination-03-album-01/photo-0055-thumb.webp",
-            "large": "assets/travel/destination-03/destination-03-album-01/photo-0055-large.webp",
-            "width": 1800,
-            "height": 1192,
-            "location": "台湾"
-          },
-          {
-            "id": "qq-q14-083",
-            "large": "assets/travel/qq-20261030/destination-03/qq-q14-083-large.webp",
-            "thumbnail": "assets/travel/qq-20261030/destination-03/qq-q14-083-thumb.webp",
-            "width": 1200,
-            "height": 1600,
-            "location": "台湾"
-          },
-          {
-            "id": "qq-q14-216",
-            "large": "assets/travel/qq-20261030/destination-03/qq-q14-216-large.webp",
-            "thumbnail": "assets/travel/qq-20261030/destination-03/qq-q14-216-thumb.webp",
-            "width": 1600,
-            "height": 1067,
-            "location": "台湾"
-          },
-          {
             "id": "qq-q14-048",
             "large": "assets/travel/qq-20261030/destination-03/qq-q14-048-large.webp",
             "thumbnail": "assets/travel/qq-20261030/destination-03/qq-q14-048-thumb.webp",
@@ -3609,7 +3585,8 @@ export const travelCities = [
             "height": 1060,
             "location": "台湾"
           }
-        ]
+        ],
+        "showInFilters": false
       },
       {
         "id": "destination-03-album-02",
@@ -5274,6 +5251,14 @@ export const travelCities = [
             "width": 1192,
             "height": 1800,
             "location": "士林"
+          },
+          {
+            "id": "qq-q14-083",
+            "large": "assets/travel/qq-20261030/destination-03/qq-q14-083-large.webp",
+            "thumbnail": "assets/travel/qq-20261030/destination-03/qq-q14-083-thumb.webp",
+            "width": 1200,
+            "height": 1600,
+            "location": "士林"
           }
         ]
       },
@@ -5477,6 +5462,14 @@ export const travelCities = [
             "id": "taiwan-mitsukoshi-afa6c97bb9",
             "thumbnail": "assets/travel/taiwan-mitsukoshi-afa6c97bb9-thumb.webp",
             "large": "assets/travel/taiwan-mitsukoshi-afa6c97bb9-large.webp",
+            "width": 1600,
+            "height": 1067,
+            "location": "星光三越"
+          },
+          {
+            "id": "qq-q14-216",
+            "large": "assets/travel/qq-20261030/destination-03/qq-q14-216-large.webp",
+            "thumbnail": "assets/travel/qq-20261030/destination-03/qq-q14-216-thumb.webp",
             "width": 1600,
             "height": 1067,
             "location": "星光三越"
