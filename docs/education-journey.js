@@ -36,6 +36,8 @@ const mcuPhotos = [
   'assets/travel/taiwan-group-photos-d63672f9de-large.webp',
   'assets/travel/taiwan-group-photos-8486b761ef-large.webp',
   'assets/travel/taiwan-group-photos-4fa14ebfb5-large.webp',
+  'assets/travel/destination-03/destination-03-album-01/photo-0051-large.webp',
+  'assets/travel/destination-03/destination-03-album-01/photo-0052-large.webp',
 ].map(src=>({src,thumbnail:src.replace('-large.webp','-thumb.webp'),caption:'',alt:'铭传大学交流照片'}));
 
 function mcuGalleryMarkup() {

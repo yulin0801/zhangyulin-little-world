@@ -3388,7 +3388,7 @@ export const travelCities = [
       },
       {
         "id": "destination-02-album-05",
-        "name": "雪天",
+        "name": "中传",
         "photos": [
           {
             "id": "qq-q19-003",
@@ -3396,7 +3396,7 @@ export const travelCities = [
             "thumbnail": "assets/travel/qq-20261030/destination-02/qq-q19-003-thumb.webp",
             "width": 1600,
             "height": 1200,
-            "location": "北京 / 雪天"
+            "location": "北京 / 中传"
           },
           {
             "id": "qq-q19-005",
@@ -3404,7 +3404,7 @@ export const travelCities = [
             "thumbnail": "assets/travel/qq-20261030/destination-02/qq-q19-005-thumb.webp",
             "width": 1066,
             "height": 1600,
-            "location": "北京 / 雪天"
+            "location": "北京 / 中传"
           },
           {
             "id": "qq-q19-019",
@@ -3412,7 +3412,7 @@ export const travelCities = [
             "thumbnail": "assets/travel/qq-20261030/destination-02/qq-q19-019-thumb.webp",
             "width": 1600,
             "height": 1066,
-            "location": "北京 / 雪天"
+            "location": "北京 / 中传"
           },
           {
             "id": "qq-q19-021",
@@ -3420,7 +3420,7 @@ export const travelCities = [
             "thumbnail": "assets/travel/qq-20261030/destination-02/qq-q19-021-thumb.webp",
             "width": 1600,
             "height": 1066,
-            "location": "北京 / 雪天"
+            "location": "北京 / 中传"
           }
         ]
       },
@@ -3577,54 +3577,6 @@ export const travelCities = [
         "id": "destination-03-album-01",
         "name": "台湾",
         "photos": [
-          {
-            "id": "photo-0049",
-            "thumbnail": "assets/travel/destination-03/destination-03-album-01/photo-0049-thumb.webp",
-            "large": "assets/travel/destination-03/destination-03-album-01/photo-0049-large.webp",
-            "width": 1800,
-            "height": 1192,
-            "location": "台湾"
-          },
-          {
-            "id": "photo-0050",
-            "thumbnail": "assets/travel/destination-03/destination-03-album-01/photo-0050-thumb.webp",
-            "large": "assets/travel/destination-03/destination-03-album-01/photo-0050-large.webp",
-            "width": 1192,
-            "height": 1800,
-            "location": "台湾"
-          },
-          {
-            "id": "photo-0051",
-            "thumbnail": "assets/travel/destination-03/destination-03-album-01/photo-0051-thumb.webp",
-            "large": "assets/travel/destination-03/destination-03-album-01/photo-0051-large.webp",
-            "width": 1192,
-            "height": 1800,
-            "location": "台湾"
-          },
-          {
-            "id": "photo-0052",
-            "thumbnail": "assets/travel/destination-03/destination-03-album-01/photo-0052-thumb.webp",
-            "large": "assets/travel/destination-03/destination-03-album-01/photo-0052-large.webp",
-            "width": 1800,
-            "height": 1192,
-            "location": "台湾"
-          },
-          {
-            "id": "photo-0053",
-            "thumbnail": "assets/travel/destination-03/destination-03-album-01/photo-0053-thumb.webp",
-            "large": "assets/travel/destination-03/destination-03-album-01/photo-0053-large.webp",
-            "width": 1800,
-            "height": 1192,
-            "location": "台湾"
-          },
-          {
-            "id": "photo-0054",
-            "thumbnail": "assets/travel/destination-03/destination-03-album-01/photo-0054-thumb.webp",
-            "large": "assets/travel/destination-03/destination-03-album-01/photo-0054-large.webp",
-            "width": 1800,
-            "height": 1192,
-            "location": "台湾"
-          },
           {
             "id": "photo-0055",
             "thumbnail": "assets/travel/destination-03/destination-03-album-01/photo-0055-thumb.webp",
@@ -5168,20 +5120,6 @@ export const travelCities = [
         ]
       },
       {
-        "id": "destination-03-album-12",
-        "name": "自由广场",
-        "photos": [
-          {
-            "id": "qq-q14-004",
-            "large": "assets/travel/qq-20261030/destination-03/qq-q14-004-large.webp",
-            "thumbnail": "assets/travel/qq-20261030/destination-03/qq-q14-004-thumb.webp",
-            "width": 1600,
-            "height": 1200,
-            "location": "台湾 / 自由广场"
-          }
-        ]
-      },
-      {
         "id": "destination-03-album-13",
         "name": "士林",
         "photos": [
@@ -5320,6 +5258,22 @@ export const travelCities = [
             "width": 900,
             "height": 1600,
             "location": "士林"
+          },
+          {
+            "id": "photo-0049",
+            "thumbnail": "assets/travel/destination-03/destination-03-album-01/photo-0049-thumb.webp",
+            "large": "assets/travel/destination-03/destination-03-album-01/photo-0049-large.webp",
+            "width": 1800,
+            "height": 1192,
+            "location": "士林"
+          },
+          {
+            "id": "photo-0050",
+            "thumbnail": "assets/travel/destination-03/destination-03-album-01/photo-0050-thumb.webp",
+            "large": "assets/travel/destination-03/destination-03-album-01/photo-0050-large.webp",
+            "width": 1192,
+            "height": 1800,
+            "location": "士林"
           }
         ]
       },
@@ -5417,6 +5371,14 @@ export const travelCities = [
             "id": "taiwan-memorial-hall-84a2fa5bd4",
             "thumbnail": "assets/travel/taiwan-memorial-hall-84a2fa5bd4-thumb.webp",
             "large": "assets/travel/taiwan-memorial-hall-84a2fa5bd4-large.webp",
+            "width": 1600,
+            "height": 1200,
+            "location": "中正纪念堂"
+          },
+          {
+            "id": "qq-q14-004",
+            "large": "assets/travel/qq-20261030/destination-03/qq-q14-004-large.webp",
+            "thumbnail": "assets/travel/qq-20261030/destination-03/qq-q14-004-thumb.webp",
             "width": 1600,
             "height": 1200,
             "location": "中正纪念堂"
@@ -5539,6 +5501,22 @@ export const travelCities = [
             "large": "assets/travel/taiwan-hinoki-village-375f3fae42-large.webp",
             "width": 1600,
             "height": 1056,
+            "location": "桧意森活村"
+          },
+          {
+            "id": "photo-0053",
+            "thumbnail": "assets/travel/destination-03/destination-03-album-01/photo-0053-thumb.webp",
+            "large": "assets/travel/destination-03/destination-03-album-01/photo-0053-large.webp",
+            "width": 1800,
+            "height": 1192,
+            "location": "桧意森活村"
+          },
+          {
+            "id": "photo-0054",
+            "thumbnail": "assets/travel/destination-03/destination-03-album-01/photo-0054-thumb.webp",
+            "large": "assets/travel/destination-03/destination-03-album-01/photo-0054-large.webp",
+            "width": 1800,
+            "height": 1192,
             "location": "桧意森活村"
           }
         ]
