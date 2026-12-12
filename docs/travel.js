@@ -1,4 +1,4 @@
-import {travelData} from './travel-data.js?v=29.11';
+import {travelData} from './travel-data.js?v=29.12';
 import {mountGlobe} from './travel-globe.js?v=10.3';
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -13,9 +13,9 @@ let active=null;
 
 // Album IDs remain stable for existing links. The optional area query groups
 // albums without changing their stored names or the order of their photos.
-function albumGroups(city){
+function albumGroups(city, albums=city.albums||[]){
   const groups=[];
-  for(const album of city.albums||[]){
+  for(const album of albums){
     const parts=String(album.name||city.name).split(/[/／]/).map(part=>part.trim()).filter(Boolean);
     const name=parts[0]||city.name;
     let group=groups.find(item=>item.name===name);
@@ -31,12 +31,15 @@ function selectAlbums(city,params){
   const photos=allPhotos(city).filter(photo=>selected?photo.album.id===selected.id:!group||group.albums.some(entry=>entry.album.id===photo.album.id));
   return {groups,hierarchical,selected,group,photos};
 }
-function albumFilter(city,selection){
-  const {groups,hierarchical,selected,group}=selection;
-  if((city.albums||[]).length<2)return '';
-  if(!hierarchical)return `<nav class="travel-album-filter" aria-label="按地点浏览"><a href="${route(city)}" ${!selected?'aria-current="page"':''}>全部风景</a>${city.albums.map(album=>`<a href="${route(city,album)}" ${selected?.id===album.id?'aria-current="page"':''}>${esc(album.name===city.name?'沿途':album.name)}</a>`).join('')}</nav>`;
-  const children=group&&(group.albums.length>1||group.albums.some(item=>item.nested));
-  return `<nav class="travel-album-filter travel-album-hierarchy" aria-label="按地点浏览"><div class="travel-filter-level"><span class="travel-filter-label">地点</span><div class="travel-filter-links"><a href="${route(city)}" ${!group?'aria-current="page"':''}>全部风景</a>${groups.map(item=>{const direct=item.albums.length===1&&!item.albums[0].nested;return `<a href="${direct?route(city,item.albums[0].album):route(city,null,item.name)}" ${group===item?'aria-current="location"':''}>${esc(item.name===city.name?'沿途':item.name)}</a>`;}).join('')}</div></div>${children?`<div class="travel-filter-level travel-filter-sublevel"><span class="travel-filter-label">景点</span><div class="travel-filter-links"><a href="${route(city,null,group.name)}" ${!selected?'aria-current="page"':''}>全部景点</a>${group.albums.map(item=>`<a href="${route(city,item.album)}" ${selected?.id===item.album.id?'aria-current="page"':''}>${esc(item.label||'沿途')}</a>`).join('')}</div></div>`:''}</nav>`;
+function albumFilter(city,{selected,group}){
+  const albums=(city.albums||[]).filter(album=>album.showInFilters!==false);
+  if(!albums.length||(city.albums||[]).length<2)return '';
+  const groups=albumGroups(city,albums);
+  const hierarchical=groups.some(item=>item.albums.some(entry=>entry.nested));
+  if(!hierarchical)return `<nav class="travel-album-filter" aria-label="按地点浏览"><a href="${route(city)}" ${!selected?'aria-current="page"':''}>全部风景</a>${albums.map(album=>`<a href="${route(city,album)}" ${selected?.id===album.id?'aria-current="page"':''}>${esc(album.name===city.name?'沿途':album.name)}</a>`).join('')}</nav>`;
+  const visibleGroup=groups.find(item=>item.name===group?.name);
+  const children=visibleGroup&&(visibleGroup.albums.length>1||visibleGroup.albums.some(item=>item.nested));
+  return `<nav class="travel-album-filter travel-album-hierarchy" aria-label="按地点浏览"><div class="travel-filter-level"><span class="travel-filter-label">地点</span><div class="travel-filter-links"><a href="${route(city)}" ${!group?'aria-current="page"':''}>全部风景</a>${groups.map(item=>{const direct=item.albums.length===1&&!item.albums[0].nested;return `<a href="${direct?route(city,item.albums[0].album):route(city,null,item.name)}" ${visibleGroup===item?'aria-current="location"':''}>${esc(item.name===city.name?'沿途':item.name)}</a>`;}).join('')}</div></div>${children?`<div class="travel-filter-level travel-filter-sublevel"><span class="travel-filter-label">景点</span><div class="travel-filter-links"><a href="${route(city,null,visibleGroup.name)}" ${!selected?'aria-current="page"':''}>全部景点</a>${visibleGroup.albums.map(item=>`<a href="${route(city,item.album)}" ${selected?.id===item.album.id?'aria-current="page"':''}>${esc(item.label||'沿途')}</a>`).join('')}</div></div>`:''}</nav>`;
 }
 
 function photoButton(photo,index,cls='travel-photo',group='gallery'){
