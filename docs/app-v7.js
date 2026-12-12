@@ -11,8 +11,8 @@ import {mountCreativeGallery} from './creative-gallery.js?v=4.0';
 import {campusPage,getCampusActivity,mountCampusPreviews} from './campus-life.js?v=2.2';
 import {mountPaperLibrary,paperEntry} from './works-library.js?v=37.0';
 import {internshipPage,internshipWorkPage,mountInternship,destroyInternship} from './internship.js?v=30.1';
-import {educationPage,skillsPage,contactPage,mountProfile,destroyProfile} from './profile.js?v=35.6';
-import {mountEducationJourney,destroyEducationJourney} from './education-journey.js?v=30.1';
+import {educationPage,skillsPage,contactPage,mountProfile,destroyProfile} from './profile.js?v=35.7';
+import {mountEducationJourney,destroyEducationJourney} from './education-journey.js?v=30.2';
 import {mountHonors,destroyHonors} from './honors-motion.js?v=30.0';
 
 const home=document.getElementById('home'),view=document.getElementById('page-view'),viewer=document.getElementById('image-viewer');

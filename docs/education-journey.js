@@ -36,7 +36,21 @@ const mcuPhotos = [
   'assets/travel/taiwan-group-photos-d63672f9de-large.webp',
   'assets/travel/taiwan-group-photos-8486b761ef-large.webp',
   'assets/travel/taiwan-group-photos-4fa14ebfb5-large.webp',
-].map(src=>({src,caption:'',alt:'铭传大学交流照片'}));
+].map(src=>({src,thumbnail:src.replace('-large.webp','-thumb.webp'),caption:'',alt:'铭传大学交流照片'}));
+
+function mcuGalleryMarkup() {
+  return `<dialog class="mcu-gallery" id="mcu-gallery" aria-labelledby="mcu-gallery-title">
+    <header class="mcu-gallery-header">
+      <h2 id="mcu-gallery-title">铭传大学 · 照片</h2>
+      <button type="button" class="mcu-gallery-close" data-mcu-gallery-close autofocus>关闭 <span aria-hidden="true">×</span></button>
+    </header>
+    <div class="mcu-photo-grid">${mcuPhotos.map((photo,index)=>`
+      <button type="button" class="mcu-photo-thumbnail" data-mcu-photo="${index}" aria-label="放大第 ${index+1} 张照片" aria-haspopup="dialog">
+        <img src="${photo.thumbnail}" alt="" loading="lazy" decoding="async">
+      </button>`).join('')}
+    </div>
+  </dialog>`;
+}
 
 export function educationJourney(data) {
   const e = escape;
@@ -48,9 +62,10 @@ export function educationJourney(data) {
         <button class="journey-marker" type="button" data-journey-step="${index}" aria-pressed="${index===0}" aria-label="${e(school.period.slice(0,4))}年，${e(school.school)}"><span class="journey-year">${e(school.period.slice(0,4))}</span><span class="journey-city">${e(school.city)}</span><span class="journey-pin" aria-hidden="true"></span></button>
         <div class="journey-school-card"><div class="school-visual"><img class="school-emblem school-emblem--${e(school.id)}" src="${e(school.image)}" alt="${e(school.school)}校徽" width="640" height="640" decoding="async"></div>
           <div class="school-detail"><span class="school-period">${e(school.period)}</span><h2>${e(school.school)}</h2>${school.department?`<p class="school-department">${e(school.department)}</p>`:''}<span class="school-status">${e(school.stateLabel)}</span>
-          ${school.id==='cuc'?`<div class="school-academic-record"><p class="school-grade-summary">GPA${e(data.academic.gpa)}/${e(data.academic.gpaScale)}，排名${e(data.academic.rank)}/${e(data.academic.rankTotal)}</p><div class="school-record-links"><button type="button" class="school-record-link" data-certificate-group="educationRank" data-certificate-index="0">成绩排名 ↗</button><button type="button" class="school-record-link" data-certificate-group="educationTranscript" data-certificate-index="0">成绩单 ↗</button></div></div>`:''}${school.id==='mcu'?`<div class="school-record-links"><button type="button" class="school-record-link" data-certificate-group="educationMcu" data-certificate-index="0">研习證書 ↗</button></div><button type="button" class="school-photo-window" data-mcu-photo-window aria-haspopup="dialog"><img src="assets/travel/taiwan-group-photos-2e0b199cb4-thumb.webp" alt="" width="1600" height="1025" loading="lazy" decoding="async"><span>查看合照 <span aria-hidden="true">↗</span></span></button>`:''}</div></div>
+          ${school.id==='cuc'?`<div class="school-academic-record"><p class="school-grade-summary">GPA${e(data.academic.gpa)}/${e(data.academic.gpaScale)}，排名${e(data.academic.rank)}/${e(data.academic.rankTotal)}</p><div class="school-record-links"><button type="button" class="school-record-link" data-certificate-group="educationRank" data-certificate-index="0">成绩排名 ↗</button><button type="button" class="school-record-link" data-certificate-group="educationTranscript" data-certificate-index="0">成绩单 ↗</button></div></div>`:''}${school.id==='mcu'?`<div class="school-record-links"><button type="button" class="school-record-link" data-certificate-group="educationMcu" data-certificate-index="0">研习證書 ↗</button></div><button type="button" class="school-photo-window" data-mcu-photo-window aria-haspopup="dialog" aria-controls="mcu-gallery"><img src="${mcuPhotos[0].thumbnail}" alt="" width="1600" height="1025" loading="lazy" decoding="async"><span>查看照片 <span aria-hidden="true">↗</span></span></button>`:''}</div></div>
       </li>`).join('')}</ol>
     </div>
+    ${data.education.some(school=>school.id==='mcu')?mcuGalleryMarkup():''}
   </section>`;
 }
 
@@ -87,13 +102,24 @@ export function mountEducationJourney(root=document.getElementById('page-view'),
   const resize=new ResizeObserver(()=>{cancelAnimationFrame(layoutFrame);layoutFrame=requestAnimationFrame(layout);});resize.observe(container);
   const click=event=>{const button=event.target.closest('[data-journey-step]');if(button){intro=false;const i=Number(button.dataset.journeyStep);setActive(i);travelTo(positions[i]);}else if(event.target.closest('.journey-replay'))replay();};
   page.addEventListener('click',click,{signal:abort.signal});
-  page.querySelector('[data-mcu-photo-window]')?.addEventListener('click',()=>{
-    openViewer?.(mcuPhotos,0,'铭传大学',{loop:true});
+  const gallery=page.querySelector('#mcu-gallery');
+  const opener=page.querySelector('[data-mcu-photo-window]');
+  opener?.addEventListener('click',()=>gallery.showModal(),{signal:abort.signal});
+  gallery?.addEventListener('click',event=>{
+    if(event.target.closest('[data-mcu-gallery-close]')) {
+      gallery.close();
+      return;
+    }
+    const photo=event.target.closest('[data-mcu-photo]');
+    if(!photo) return;
+    photo.focus({preventScroll:true});
+    openViewer?.(mcuPhotos,Number(photo.dataset.mcuPhoto),'铭传大学',{loop:true});
   },{signal:abort.signal});
+  gallery?.addEventListener('close',()=>opener?.focus({preventScroll:true}),{signal:abort.signal});
   function replay(){layout();setActive(0);draw(0);intro=true;travelTo(mobile.matches?positions[0]:positions.at(-1),mobile.matches?1000:3800,!mobile.matches);}
   function onScroll(){if(!mobile.matches||intro||reduce.matches)return;const aim=innerHeight*.45;let closest=0,distance=Infinity;stops.forEach((s,i)=>{const b=s.getBoundingClientRect(),delta=Math.abs(b.top+Math.min(b.height,300)/2-aim);if(delta<distance){distance=delta;closest=i;}});if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-3)closest=stops.length-1;if(closest!==active){setActive(closest);travelTo(positions[closest],650);}}
   window.addEventListener('scroll',onScroll,{passive:true,signal:abort.signal});
   reduce.addEventListener('change',()=>{cancelAnimationFrame(frame);intro=false;draw(positions[active]||0);},{signal:abort.signal});
   layout();replay();
-  dispose=()=>{abort.abort();resize.disconnect();cancelAnimationFrame(frame);cancelAnimationFrame(layoutFrame);};
+  dispose=()=>{abort.abort();if(gallery?.open)gallery.close();resize.disconnect();cancelAnimationFrame(frame);cancelAnimationFrame(layoutFrame);};
 }
