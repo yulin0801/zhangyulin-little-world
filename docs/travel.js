@@ -20,9 +20,18 @@ function mixedPhotos(city){
   return mixedPhotosByCity.get(city.id);
 }
 
+const locationParts=path=>path.split(/[/／]/).map(part=>part.trim()).filter(Boolean);
+
 function locationOf(photo){
   const path=photo.location?.trim()||photo.album.name?.trim()||photo.city.name;
-  return path.split(/[/／]/).map(part=>part.trim()).filter(Boolean).pop()||photo.city.name;
+  return locationParts(path).pop()||photo.city.name;
+}
+function viewerCaption(photo){
+  const albumPath=locationParts(photo.album.name||'');
+  const photoPath=locationParts(photo.location||'');
+  const placeParts=photoPath.length?[...albumPath.slice(0,-1),...photoPath]:albumPath;
+  const place=[...new Set([photo.city.name,...placeParts])].join(' / ');
+  return [photo.alt?.trim(),place].filter(Boolean).join(' · ');
 }
 let active=null;
 
@@ -90,16 +99,17 @@ export function mountTravel({openViewer}={}){
   const selection=city&&selectAlbums(city,new URLSearchParams({album:root.dataset.album||'',area:root.dataset.area||''}));
   const gallery=selection?.photos||[];
   const river=root.dataset.travelPage==='landing'?buildRiver():[];
-  function launch(photos,index,showCaptions){
+  function launch(photos,index){
     if(!photos[index]||typeof openViewer!=='function')return;
-    const images=photos.map(photo=>{
-      const place=locationOf(photo);
-      return {src:photo.large||photo.thumbnail,alt:photo.alt||place,caption:showCaptions?place:''};
-    });
+    const images=photos.map(photo=>({
+      src:photo.large||photo.thumbnail,
+      alt:photo.alt||locationOf(photo),
+      caption:viewerCaption(photo)
+    }));
     const title=photos.every(photo=>photo.city.id===photos[index].city.id)?photos[index].city.name:'旅行相册';
     openViewer(images,index,title,{locationOnly:true});
   }
-  root.addEventListener('click',ev=>{const b=ev.target.closest('[data-travel-photo]');if(b&&root.contains(b)){const isRiver=b.dataset.photoGroup==='river';launch(isRiver?river:gallery,Number(b.dataset.travelPhoto),isRiver||selection?.showCaptions);}const toggle=ev.target.closest('[data-travel-motion]');if(toggle){paused=!paused;root.classList.toggle('travel-motion-paused',paused);toggle.setAttribute('aria-pressed',String(paused));toggle.innerHTML=paused?'继续流动 <span aria-hidden="true">▷</span>':'暂停流动 <span aria-hidden="true">Ⅱ</span>';globe?.setPlaying(!paused);}}, {signal});
+  root.addEventListener('click',ev=>{const b=ev.target.closest('[data-travel-photo]');if(b&&root.contains(b)){const isRiver=b.dataset.photoGroup==='river';launch(isRiver?river:gallery,Number(b.dataset.travelPhoto));}const toggle=ev.target.closest('[data-travel-motion]');if(toggle){paused=!paused;root.classList.toggle('travel-motion-paused',paused);toggle.setAttribute('aria-pressed',String(paused));toggle.innerHTML=paused?'继续流动 <span aria-hidden="true">▷</span>':'暂停流动 <span aria-hidden="true">Ⅱ</span>';globe?.setPlaying(!paused);}}, {signal});
   globe=mountGlobe(root.querySelector('.travel-globe'),cities);
   // Keep source/keyboard order stable, while positioning each original-ratio
   // image in the shortest column (adapted from TravelShots PhotoGallery).
