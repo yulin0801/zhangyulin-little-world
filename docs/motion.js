@@ -114,13 +114,15 @@
       return;
     }
 
-    let started;
+    // Don't lose a whole part of the drawing to one slow frame at startup.
+    let previous, time = 0;
     function animate(now) {
-      if (started === undefined) {
-        started = now;
-        run.watchdog = setTimeout(finish, timeline.slide + slideDuration + 350);
+      if (previous === undefined) {
+        run.watchdog = setTimeout(finish, timeline.slide + slideDuration + 8000);
+      } else {
+        time += Math.min(now - previous, 120);
       }
-      const time = now - started;
+      previous = now;
       draw(entry, time / timeline.entry);
       draw(outline, (time - timeline.entry) / (timeline.outline - timeline.entry));
       const detailProgress = (time - timeline.outline) / (timeline.details - timeline.outline);
