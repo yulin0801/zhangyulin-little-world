@@ -5,7 +5,7 @@ body[data-view="home"] #main-content{padding:0}
   isolation:isolate;
   overflow:hidden;
   --serif:"Songti SC","STSong","Source Han Serif SC","SimSun",serif;
-  --caption:clamp(16px,min(1.54vw,2.36svh),26px);
+  --caption:clamp(16px,min(1.43vw,2.15svh),26px);
   --ink:#f6e8d2;--gold:#ffcb86;
   background:radial-gradient(ellipse at 50% 21%,#20273a 0%,#131d32 39%,#0b1427 77%,#080f1f);
 }
@@ -16,8 +16,8 @@ body[data-view="home"] #main-content{padding:0}
   z-index:1;
   left:50%;
   transform:translateX(-50%);
-  top:4.1%;
-  font:500 clamp(28px,min(3.55vw,5.24svh),71px)/1.25 "Kaiti SC","STKaiti",var(--serif);
+  top:2.45%;
+  font:500 clamp(28px,min(3.3vw,4.75svh),71px)/1.25 "Kaiti SC","STKaiti",var(--serif);
   letter-spacing:.1em;
   color:var(--ink);
   white-space:nowrap;
@@ -39,7 +39,17 @@ body[data-view="home"] #main-content{padding:0}
 
 }
 .island-viewport canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
-.room-backdrop{pointer-events:none}
+.room-backdrop,.round-path{pointer-events:none}
+.round-path{transition:opacity .23s}
+#home:is(.in-flight,.quick-trip,.inspecting) .round-path{opacity:0}
+.stand-in{
+  position:absolute;top:var(--stand-y);left:50%;
+  width:var(--doll-size);aspect-ratio:1;
+  transform:translate(-50%,-92%);transform-origin:50% 92%;pointer-events:none;
+  filter:drop-shadow(0 3px 5px #37200f63);
+  background:url("town-walk.webp") 0% 0%/800% 700% no-repeat;
+}
+.is-ready .stand-in{display:none}
 .island-canvas{visibility:hidden;touch-action:none;cursor:grab}
 .is-ready .island-canvas{visibility:visible}
 .island-canvas.is-picking{cursor:pointer}
@@ -123,7 +133,7 @@ html[data-theme="day"] body[data-view="home"]:not(.intro-running) .site-music.mu
   left:50%;transform:translateX(-50%);
 }
 #home:is(.in-flight,.quick-trip) :is(.island-viewport,.island-labels a,.island-reset){pointer-events:none}
-#home:is(.in-flight,.quick-trip) :is(#island-title,.island-labels,.island-controls,.island-theme-switch){
+#home.in-flight .island-labels,#home:is(.in-flight,.quick-trip) :is(#island-title,.island-controls,.island-theme-switch){
   opacity:0;transition:opacity .28s;pointer-events:none;
 }
 #home.in-flight .island-viewport::after,.room-dissolve,#home.quick-trip::after{
@@ -134,16 +144,19 @@ html[data-theme="day"] body[data-view="home"]:not(.intro-running) .site-music.mu
 .room-dissolve{animation:room-fade .42s ease-out both}
 #home.quick-trip::after{
   background:radial-gradient(circle at var(--to-x) var(--to-y),#fffbe2,#ffc075aa 35%,#d3ae7577 72%);
-  animation:room-iris .6s ease both;
+  animation:room-iris .55s .84s ease both;
 }
-#home.quick-trip .island-labels{transform-origin:var(--to-x) var(--to-y);animation:room-near .6s ease-in both}
+#home.quick-trip .stand-in{z-index:2;animation:step-in .26s .88s both}
+#home.quick-trip .island-labels span{opacity:0;transition:opacity .2s}
+@keyframes step-in{to{opacity:0}}
+#home.quick-trip .island-labels{transform-origin:var(--to-x) var(--to-y);animation:room-near .55s .84s ease-in both}
 @keyframes room-near{to{transform:scale(2.3)}}
 @keyframes room-iris{from{clip-path:circle(0 at var(--to-x) var(--to-y))}to{clip-path:circle(150vmax at var(--to-x) var(--to-y))}}
 @keyframes room-fade{to{opacity:0}}
 
 @media(max-aspect-ratio:97/100){
   #home{--caption:clamp(14px,3.7vw,21px)}
-   #home #island-title{top:max(6.8%,55px);font-size:clamp(23px,min(6.4vw,4.32svh),46px)}
+   #home #island-title{top:max(6.2%,51px);font-size:clamp(23px,min(6.4vw,4.32svh),46px)}
   #home .island-controls{bottom:max(.55rem,env(safe-area-inset-bottom));right:.86rem}
   .island-drag-hint{font-size:.72rem}
 }

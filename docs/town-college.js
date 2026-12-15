@@ -111,17 +111,7 @@ export function education(k){
   arch(0xcc9468,.566,.43,1.739,.785,wood);
   arch(dark,.531,.43,1.739,.811,wood);
   arch(0xffbc5b,.492,.484,1.739,.829,lit);
-  for(const s of [-1,1]){
-    const x=s*.25;
-    box(oak,x,.741,.865,.498,.545,.07,0,0,0,wood);
-    box(teak,x,.752,.903,.386,.382,.041,0,0,0,wood);
-    box(oak,x,.752,.929,.318,.321,.024,0,0,0,wood);
-    for(const a of [-.24,.24])box(oak,x+a,1.15,.866,.056,1.333,.072,0,0,0,wood);
-    box(oak,x,1.35,.851,.028,.69,.051);
-    box(oak,x,1.344,.866,.472,.027,.042);
-    box(bronze,s*.059,1.055,.912,.046,.16,.023,0,0,0,metal);
-    rod(bronze,s*.059,1.003,.943,s*.059,1.121,.943,.014,metal);
-  }
+  // Leave the arched transom here. The entrance has two moving doors.
   box(0xa06540,0,1.742,.871,1.063,.081,.053,0,0,0,wood);
   for(let i=1;i<6;i++) rod(oak,0,1.742,.857,.494*Math.cos(i*pi/6),1.742+.494*Math.sin(i*pi/6),.857,.018);
   box(limestone,0,.236,.795,2.1,.472,.795,0,0,0,stone);

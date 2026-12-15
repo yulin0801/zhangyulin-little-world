@@ -78,6 +78,8 @@ function finishPaint(vox,lights,settings) {
       uniform sampler3D field;
       uniform sampler2D grain;
       uniform float daylight, time, focus;
+      uniform mat4 toEntry;
+      uniform float opening;
       uniform vec4 bulbs[5];
       uniform vec3 tones[5];
       varying vec4 paint;
@@ -87,6 +89,12 @@ function finishPaint(vox,lights,settings) {
         return textureLod(field,coord,lod).r;
       }
       void main(){
+        // Cut the existing solid wall only as the hinged leaves swing inward.
+        vec3 hall=vec3(4.);
+        if(opening>0.){
+          hall=(toEntry*vec4(p,1.)).xyz;
+          if(abs(hall.x)<1. && hall.y>-.002 && hall.y<1. && hall.z<.17 && hall.z>-1.6)discard;
+        }
         vec3 N=normalize(n);
         vec3 E=normalize(eye);
         float rim=1.-clamp(dot(normalize(vn),E),0.,1.);
@@ -136,6 +144,10 @@ function finishPaint(vox,lights,settings) {
         }
         if(mat>4.5){
           col=base*mix(1.26,1.02,daylight)+vec3(.095,.046,.02)*focus;
+        }
+        if(opening>0.){
+          float spill=exp(-.83*hall.x*hall.x-.91*hall.z*hall.z);
+          col+=vec3(.53,.29,.095)*spill*opening*(1.1-min(1.,abs(hall.y)));
         }
         col+=(fleck-.5)*.028;
         col=mix(col,vec3(1.)-exp(-(col-.74)*3.85)*.26,step(vec3(.74),col));
@@ -302,7 +314,7 @@ export function buildRoom(draw,daylight,time,seed=141) {
   geo.setAttribute('dye',new T.Float32BufferAttribute(colors,4));
   geo.setIndex(indices);
   geo.computeBoundingBox();
-  const mesh=new T.Mesh(geo,finishPaint(vox,lights,{focus,daylight,time}));
+  const mesh=new T.Mesh(geo,finishPaint(vox,lights,{focus,daylight,time,toEntry:{value:new T.Matrix4()},opening:{value:0}}));
   root.add(mesh);
   for(const src of cache.values())src.dispose();
   return {root,mesh,aim:new T.Vector3(...aim),focus,update(f){

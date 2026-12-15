@@ -1,10 +1,32 @@
 import * as T from './vendor/three.module.min.js';
 import {createIslandCamera} from './island-camera.js?v=41.0';
-import {buildRoom} from './town-materials.js';
-import {education} from './town-college.js';
+import {buildRoom} from './town-materials.js?v=42.0';
+import {education} from './town-college.js?v=42.0';
 import {academic} from './town-library.js';
 import {internships,skills} from './town-studios.js';
-import {life,contact} from './town-street.js';
+import {life,contact} from './town-street.js?v=42.0';
+
+import {createYulin} from './town-yulin.js';
+import {attachEntry} from './town-doors.js';
+
+function footing(){
+  const art=document.createElement('canvas');
+  art.width=art.height=384;
+  const p=art.getContext('2d');
+  p.translate(192,192);
+  const light=p.createRadialGradient(0,0,0,0,0,191);
+  for(const [r,c] of [[0,'#ffdd9990'],[.5,'#ffca7450'],[.82,'#f3b55f25'],[1,'#f5924400']])light.addColorStop(r,c);
+  p.fillStyle=light;p.fillRect(-192,-192,384,384);
+  p.strokeStyle='#ffda98d0';
+  for(const r of [136,150]){
+    p.lineWidth=r===136?1.3:2.5;
+    if(r===150)p.setLineDash([3,9]);
+    p.beginPath();p.arc(0,0,r,0,Math.PI*2);p.stroke();
+  }
+  return new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({
+    map:new T.CanvasTexture(art),transparent:true,depthWrite:false
+  }));
+}
 
 // Soft pooled shadow under the wood and paving. It stays with the base
 // instead of being baked into a background at a particular screen size.
@@ -23,7 +45,7 @@ const V=T.Vector3;
 const {clamp,lerp,smoothstep}=T.MathUtils;
 export function setupIslandScene(home,arrive,map){
   const {altitude}=map;
-  const project=(x,y,z)=>new V(x,(y+z*Math.sin(altitude))/Math.cos(altitude),z);
+  const ground=(x,y)=>new V(x,0,-y/Math.sin(altitude));
 
   const stage=home.querySelector('[data-island-stage]');
   const canvas=stage.querySelector('.island-canvas');
@@ -32,11 +54,20 @@ export function setupIslandScene(home,arrive,map){
   const renderer=new T.WebGLRenderer({canvas,alpha:true,powerPreference:'low-power',antialias:true});
   const scene=new T.Scene();
   const camera=new T.OrthographicCamera(-1,1,1,-1,.05,140);
-  const flightCam=new T.PerspectiveCamera(38,1,.025,145);
+  const tracking=new T.OrthographicCamera(-1,1,1,-1,.025,170);
   const daylight={value:0};
   const time={value:0},shadowMap=makeShadow();
+  const actor=createYulin(daylight),pad=footing();
+  const foot=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({
+    map:shadowMap,transparent:true,opacity:.87,depthWrite:false
+  }));
+  pad.rotation.x=foot.rotation.x=-Math.PI/2;
+  const hub=new V();
+  let dollSize=2;
+  scene.add(pad,foot,actor.root);
   const cities=Object.entries({education,academic,internships,skills,life,contact}).map(([id,draw],i)=>{
     const room=buildRoom(draw,daylight,time,141+1341*i);
+    const entry=attachEntry(room,id,daylight,time);
     const link=stage.querySelector('[data-island="'+id+'"]');
     const node=new T.Group();
     const shadow=new T.Mesh(new T.PlaneGeometry(10.4,8.32),new T.MeshBasicMaterial({
@@ -47,9 +78,10 @@ export function setupIslandScene(home,arrive,map){
     node.add(shadow,room.root);
     scene.add(node);
     room.mesh.userData.city=id;
-    return {...room,id,node,link,shadow,focus:0,sign:new V()};
+    for(const part of entry.panels)part.userData.city=id;
+    return {...room,id,entry,node,link,shadow,focus:0,sign:new V()};
   });
-  const pickable=cities.map(c=>c.mesh);
+  const pickable=cities.flatMap(c=>[c.mesh,...c.entry.panels]);
   const frame={azimuth:0,elevation:altitude,center:[0,0,0],width:1,height:19};
   const ray=new T.Raycaster(),xy=new T.Vector2(),spot=new V();
   let active=false,visible=true,lost=false,redraw=true,hover=null,focus=null;
@@ -83,15 +115,18 @@ export function setupIslandScene(home,arrive,map){
   });
 
   function arrange() {
-    const aspect=width/height;
-    const {narrow,h,w,plan}=map.layout(width,height);
+    const {h,w,plan,mid,doll}=map.layout(width,height);
+    dollSize=doll;
+    hub.copy(ground(0,(.5-mid)*h-.88*doll));
+    pad.position.copy(hub);pad.position.y=-.03;
+    pad.scale.setScalar(doll*2.46);
     frame.height=h;
     frame.width=w;
     cities.forEach((city,i)=>{
       const [px,py,s,yaw]=plan[i];
       const x=(px-.5)*w, y=(.5-py)*h;
       const node=city.node;
-      node.position.copy(project(x,y,-y*(narrow?1.35:1.78)));
+      node.position.copy(ground(x,y));
       city.deck=node.position.clone();
       city.yaw=yaw;
       city.size=s;
@@ -102,7 +137,6 @@ export function setupIslandScene(home,arrive,map){
       city.sign.y-=2.35*s/Math.cos(altitude);
     });
     orbit.resize(width,height);
-    flightCam.aspect=aspect;
     reset.hidden=orbit.isOverview();
   }
 
@@ -116,55 +150,107 @@ export function setupIslandScene(home,arrive,map){
     }
   }
 
-  // A continuous move from the map into an individual diorama. Frame the
-  // whole room first, then ease down to the chosen object inside it.
+  const shortest=a=>Math.atan2(Math.sin(a),Math.cos(a));
+  const up=new V(0,1,0),target=new V(),person=new V(),footingPoint=new V();
+  function figure(pos,yaw,size,cycles,pace,hand,lean=0){
+    actor.root.position.copy(pos);
+    actor.root.scale.setScalar(size);
+    actor.root.rotation.set(lean,yaw,0,'YXZ');
+    actor.pose(time.value,cycles,pace,hand);
+    foot.position.copy(pos);foot.position.y+=.012;
+    foot.scale.set(size*1.26,size*.76,1);
+  }
+  function waiting(){
+    pad.visible=true;
+    pad.material.color.set(daylight.value?0xa5733c:0xffffff);
+    pad.material.opacity=daylight.value?.74:1;
+    figure(hub,-.10,dollSize,0,0,0,-.155);
+  }
   function depart(city){
-    if(trip || !active)return;
+    if(trip||!active)return;
     if(reduced.matches||lost){arrive(city.id);return;}
-    const direction=camera.getWorldDirection(new V()).negate();
-    const center=camera.position.clone().addScaledVector(direction,-45);
-    const heading=Math.atan2(direction.x,direction.z);
-    const startPitch=Math.asin(direction.y);
+    const center=camera.position.clone().addScaledVector(camera.getWorldDirection(new V()),45);
     const pose={position:city.node.position.clone(),pitch:city.node.rotation.x,
       yaw:city.node.rotation.y,size:city.node.scale.x};
-    const gate=city.aim.clone().applyAxisAngle(new V(0,1,0),city.yaw).multiplyScalar(city.size).add(city.deck);
-    const balcony=city.deck.clone().add(new V(0,1.55*city.size,0));
-    trip={city,pose,center,heading,startPitch,gate,balcony,span:camera.top*2,
-      start:performance.now(),duration:2020};
+    const offset=hub.clone().sub(city.deck);
+    const angle=Math.atan2(offset.x,offset.z);
+    // Choose the shoulder from which both the handle and the visitor's hand
+    // are visible. The three cutaway interiors turn to show their side door.
+    const bearing=city.id==='contact'?.48:city.id==='internships'?.45:-.485;
+    trip={city,pose,center,angle,length:offset.length(),bearing,span:camera.top*2,
+      start:performance.now(),duration:2390};
     home.classList.add('in-flight');
     refresh();
   }
-  const target=new V();
-  function fly(t){
-    const {heading,startPitch,center,span,gate,balcony,city}=trip;
-    const approach=smoothstep(t,0,.575);
-    const dive=smoothstep(t,.624,1);
-    const {pose}=trip;
-    city.node.position.lerpVectors(pose.position,city.deck,approach);
-    city.node.rotation.set(pose.pitch*(1-approach),lerp(pose.yaw,city.yaw,approach),0);
-    city.node.scale.setScalar(lerp(pose.size,city.size,approach));
-    const turn=city.yaw<0?1:-1;
-    target.copy(center).lerp(balcony,approach).lerp(gate,dive);
-    const yaw=heading*(1-approach)+turn*(.112*Math.sin(Math.PI*approach)-.22*dive);
-    const pitch=lerp(startPitch,.47,approach)+dive*(city.id==='academic'?.15:-.23);
-    const close=Math.max(11.4,11.45/flightCam.aspect)*city.node.scale.x;
-    const distance=45*Math.pow(close/45,approach)*Math.pow(2.22/close,dive);
-    const angle=lerp(2*Math.atan(span/90),.734,approach);
-    // Extend the lens for near-orthographic projection at the start of the move.
-    const extra=(1-smoothstep(t,0,.485))*380;
-    flightCam.far=distance+extra+115;
-    flightCam.fov=T.MathUtils.radToDeg(2*Math.atan(Math.tan(angle/2)*distance/(distance+extra)));
-    flightCam.position.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch))
-      .multiplyScalar(distance+extra).add(target);
-    flightCam.lookAt(target);
-    flightCam.rotateZ(.027*Math.sin(approach*Math.PI)*turn);
-    flightCam.updateProjectionMatrix();
-    home.style.setProperty('--arrival',smoothstep(t,.848,.998).toFixed(3));
-    return flightCam;
+
+  function follow(t){
+    const {city,pose,center,span,length,angle,bearing}=trip;
+    const {entry:g,node,size,deck,id}=city;
+    const turn=smoothstep(t,0,.099),swing=smoothstep(t,.102,.535);
+    const face=smoothstep(t,.105,.53),approach=smoothstep(t,.036,.62);
+    const opening=smoothstep(t,.65,.83),enter=smoothstep(t,.76,.975);
+    const hand=smoothstep(t,.55,.665)*(1-smoothstep(t,.694,.829));
+    const homeYaw=bearing-g.yaw;
+    const orbitAngle=angle+shortest(bearing-angle)*swing;
+    node.position.lerpVectors(pose.position,deck,face);
+    node.rotation.set(pose.pitch*(1-face),pose.yaw+shortest(homeYaw-pose.yaw)*face,0);
+    node.scale.setScalar(lerp(pose.size,size,face));
+    city.entry.show(t>.02,opening);
+    pad.material.opacity=(daylight.value?.74:1)*(1-smoothstep(t,.06,.23));
+    pad.visible=t<.24;
+
+    // Distances are measured on the ground. The camera circles into an
+    // over-the-shoulder view while she stays on the chosen radial path.
+    const fit=Math.min(g.h*.396,g.w*.88);
+    const scale=lerp(dollSize,fit*size,smoothstep(t,.052,.57));
+    const localX=id==='life'?-.224:id==='contact'?.063:id==='internships'?-.045:-.179;
+    const standOff=fit*.435+.085;
+    const forward=lerp(length,(g.z+standOff)*size,approach)-enter*(standOff+.73)*size;
+    const cross=(g.x+lerp(localX,0,enter))*size*smoothstep(t,.136,.546);
+    let floor=0;
+    if(id==='education'){
+      const dist=forward/size;
+      for(let j=0;j<5;j++)floor+=.082*(1-smoothstep(dist,1.83-.173*j,2.01-.173*j));
+      floor+=.064*(1-smoothstep(dist,1.04,1.23));
+    }else if(id==='contact'){
+      floor=.067*smoothstep(t,.44,.49)+(g.y-.067)*smoothstep(t,.55,.64);
+    }else floor=g.y*smoothstep(t,.50,.605);
+    person.set(cross,floor*size,forward).applyAxisAngle(up,orbitAngle).add(deck);
+    const direction=-.1+shortest(angle+Math.PI+.1)*turn+shortest(bearing-angle)*swing;
+    const poseYaw=direction+(id==='contact'?.16:-.19)*smoothstep(t,.472,.602)*(1-enter);
+    const brisk=smoothstep(t,.012,.095)*(1-smoothstep(t,.543,.633));
+    const passing=smoothstep(t,.744,.80)*(1-smoothstep(t,.946,1));
+    const cycles=4.8*lerp(approach,clamp((t-.04)/.577,0,1),.67)+enter*1.74;
+    figure(person,poseYaw,scale,cycles,brisk+passing,hand,-.155*(1-turn));
+    foot.visible=enter<.6;
+    const aspect=width/height;
+    const near=smoothstep(t,.393,.709);
+    const tilt=lerp(altitude,.24,near);
+    const pan=smoothstep(t,.01,.438);
+    // Follow the walk first, then the sill. Horizontal framing adapts to
+    // narrow screens so that neither the door nor the figure leaves view.
+    footingPoint.set(g.x*size,(g.y+g.h*.52)*size,g.z*size).applyAxisAngle(up,bearing).add(deck);
+    target.copy(deck);target.y+=1.63*size;
+    target.lerp(person,.55);target.y+=scale*.5;
+    target.lerp(footingPoint,.82*near+.18*enter);
+    target.lerp(center,1-pan);
+    const fill=Math.max(7.65,7.05/aspect)*size;
+    const view=lerp(lerp(span,fill,smoothstep(t,.03,.55)),Math.max(g.h*2.57,3.48/aspect)*size,near);
+    const roomSpan=lerp(view,Math.max(g.h*1.17,1.75/aspect)*size,enter);
+    const margin=(2*Math.abs(target.x-person.x)+scale*1.67)/aspect;
+    const extent=Math.max(roomSpan,margin*pan);
+    tracking.top=extent*.5;tracking.bottom=-tracking.top;
+    tracking.right=tracking.top*aspect;tracking.left=-tracking.right;
+    tracking.position.set(0,Math.sin(tilt)*48,Math.cos(tilt)*48).add(target);
+    tracking.lookAt(target);
+    tracking.updateProjectionMatrix();
+    home.style.setProperty('--arrival',smoothstep(t,.882,.995).toFixed(3));
+    return tracking;
   }
 
   function stop(){
-    if(trip)orbit.resize(width,height);
+    if(trip){trip.city.entry.show(false);orbit.resize(width,height);}
+    foot.visible=true;
     trip=null;
     home.classList.remove('in-flight');
     home.style.removeProperty('--arrival');
@@ -198,7 +284,7 @@ export function setupIslandScene(home,arrive,map){
       for(const city of cities){
         const lit=city.id===selected;
         const focusAmount=city.focus=lerp(city.focus,lit?1:0,reducedMotion?1:1-Math.exp(-dt*8));
-        const k=lit?1:1-smoothstep(u,.12,.36);
+        const k=lit?1:1-smoothstep(u,.052,.253);
         city.node.visible=k>.002;
         if(!city.node.visible)continue;
         city.root.scale.setScalar(k);
@@ -207,7 +293,8 @@ export function setupIslandScene(home,arrive,map){
         city.link.classList.toggle('lit',lit);
         city.shadow.material.opacity=(daylight.value?.47:.85)*k;
       }
-      const lens=trip?fly(u):camera;
+      if(!trip)waiting();
+      const lens=trip?follow(u):camera;
       renderer.render(scene,lens);
       stage.classList.add('is-ready');
       reset.hidden=orbit.isOverview()&&document.activeElement!==reset;
@@ -220,7 +307,9 @@ export function setupIslandScene(home,arrive,map){
   function resize(){
     if(!active)return;
     const w=stage.clientWidth,h=stage.clientHeight;
-    if(!w||!h)return;
+    // A mobile toolbar can change the viewport mid-step. Finish the walk
+    // with the same camera, and lay out the map again when it returns.
+    if(!w||!h||trip)return;
     if(w!==width||h!==height){
       width=w;height=h;
       renderer.setPixelRatio(Math.min(devicePixelRatio||1,2,Math.sqrt(2350000/(w*h))));
@@ -254,7 +343,7 @@ export function setupIslandScene(home,arrive,map){
   });
   canvas.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')refresh();});
   for(const key of ['wheel','keydown'])canvas.addEventListener(key,refresh);
-  document.addEventListener('keydown',e=>{if(trip&&e.key==='Escape')stop();});
+  document.addEventListener('keydown',e=>{if(trip&&e.key==='Escape'){stop();resize();}});
   new ResizeObserver(resize).observe(stage);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)refresh();}).observe(stage);
   reduced.addEventListener('change',refresh);
