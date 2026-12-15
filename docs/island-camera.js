@@ -1,10 +1,10 @@
-const MIN_ELEVATION = 0.26;
-const MAX_ELEVATION = 1.24;
+const MIN_ELEVATION = 0.285;
+const MAX_ELEVATION = 0.735;
 const MIN_ZOOM = 0.65;
 const MAX_ZOOM = 4.25;
 const DRAG_THRESHOLD = 6;
 
-export function createIslandCamera({THREE, camera, canvas, onPoint, onHover, onSelect, reduced = false, frame = {}}) {
+export function createIslandCamera({THREE, camera, canvas, onPoint, onHover, onSelect, onOrbit, reduced = false, frame = {}}) {
   const initial = {
     azimuth: frame.azimuth ?? 0.63,
     elevation: frame.elevation ?? 0.68,
@@ -50,11 +50,13 @@ export function createIslandCamera({THREE, camera, canvas, onPoint, onHover, onS
 
   function placeCamera() {
     const distance = 45;
-    const horizontal = distance * Math.cos(current.elevation);
+    // Orbit each model on its own stand so that the six entries remain
+    // visible. Keep the map plane itself parallel to the display.
+    onOrbit(current.azimuth, current.elevation, current.zoom);
     camera.position.set(
-      current.center.x + horizontal * Math.sin(current.azimuth),
-      current.center.y + distance * Math.sin(current.elevation),
-      current.center.z + horizontal * Math.cos(current.azimuth),
+      current.center.x,
+      current.center.y + distance * Math.sin(initial.elevation),
+      current.center.z + distance * Math.cos(initial.elevation),
     );
     camera.lookAt(current.center);
     camera.left = -projection.width / (2 * current.zoom);
@@ -92,38 +94,30 @@ export function createIslandCamera({THREE, camera, canvas, onPoint, onHover, onS
   }
 
   function rotate(x, y) {
-    target.azimuth -= x * 0.006;
-    target.elevation = clamp(target.elevation + y * 0.006, MIN_ELEVATION, MAX_ELEVATION);
+    target.azimuth = clamp(target.azimuth - x * 0.0048, -.68, .68);
+    target.elevation = clamp(target.elevation + y * 0.004, MIN_ELEVATION, MAX_ELEVATION);
   }
 
   function zoomBy(factor, anchor) {
     const next = clamp(target.zoom * factor, MIN_ZOOM, MAX_ZOOM);
     if (next === target.zoom) return;
     if (anchor) {
-      // Keep the point under the cursor steady as the ortho camera zooms. Move
-      // along the ground plane so the center stays at a consistent height.
+      // Preserve the selected screen point as the view changes scale.
       const rect = canvas.getBoundingClientRect();
       const shift = 1 / target.zoom - 1 / next;
-      const x = clamp((anchor.x - rect.left) / rect.width - 0.5, -0.5, 0.5) * projection.width * shift;
-      const z = clamp((anchor.y - rect.top) / rect.height - 0.5, -0.5, 0.5) * projection.height * shift / Math.sin(target.elevation);
-      const sin = Math.sin(target.azimuth);
-      const cos = Math.cos(target.azimuth);
-      target.center.x += x * cos + z * sin;
-      target.center.z += -x * sin + z * cos;
+      target.center.x += ((anchor.x - rect.left) / rect.width - .5) * projection.width * shift;
+      target.center.y -= ((anchor.y - rect.top) / rect.height - .5) * projection.height * shift / Math.cos(initial.elevation);
     }
     target.zoom = next;
     const offset = Math.max(0, 1 - 1 / next);
     const xLimit = (frame.width ?? 29) * 0.55 * offset;
-    const zLimit = (frame.height ?? 21) * 0.75 * offset;
+    const yLimit = (frame.height ?? 21) * .55 * offset / Math.cos(initial.elevation);
     target.center.x = clamp(target.center.x, initial.center.x - xLimit, initial.center.x + xLimit);
-    target.center.z = clamp(target.center.z, initial.center.z - zLimit, initial.center.z + zLimit);
-    if (next <= 1) target.center.y = initial.center.y;
+    target.center.y = clamp(target.center.y, initial.center.y - yLimit, initial.center.y + yLimit);
   }
 
   function reset() {
     target.azimuth = initial.azimuth;
-    // Reset along the shortest arc after a full rotation.
-    current.azimuth += Math.round((initial.azimuth - current.azimuth) / (2 * Math.PI)) * 2 * Math.PI;
     target.elevation = initial.elevation;
     target.zoom = initial.zoom;
     target.center.copy(initial.center);

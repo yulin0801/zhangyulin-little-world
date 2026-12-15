@@ -1,7 +1,23 @@
 import * as T from './vendor/three.module.min.js';
-import {createIslandCamera} from './island-camera.js?v=32.1';
-import {realms,makeKit,makePaint,buildPalace} from './castle-models.js?v=1.0';
-import {createLights} from './castle-lights.js?v=1.0';
+import {createIslandCamera} from './island-camera.js?v=41.0';
+import {buildRoom} from './town-materials.js';
+import {education} from './town-college.js';
+import {academic} from './town-library.js';
+import {internships,skills} from './town-studios.js';
+import {life,contact} from './town-street.js';
+
+// Soft pooled shadow under the wood and paving. It stays with the base
+// instead of being baked into a background at a particular screen size.
+function makeShadow(){
+  const tile=document.createElement('canvas');
+  tile.width=320;tile.height=256;
+  const g=tile.getContext('2d');
+  for(const [blur,alpha] of [[30,.5],[11,.48]]){
+    g.filter='blur('+blur+'px)';
+    g.fillStyle='rgba(19,10,9,'+alpha+')';g.fillRect(69,57,182,142);
+  }
+  return new T.CanvasTexture(tile);
+}
 
 const V=T.Vector3;
 const {clamp,lerp,smoothstep}=T.MathUtils;
@@ -18,41 +34,49 @@ export function setupIslandScene(home,arrive,map){
   const camera=new T.OrthographicCamera(-1,1,1,-1,.05,140);
   const flightCam=new T.PerspectiveCamera(38,1,.025,145);
   const daylight={value:0};
-  const kit=makeKit(makePaint(daylight));
-  const lights=createLights(scene,kit);
-  const cities=realms.map((realm,i)=>{
-    const {root,animate}=buildPalace(kit,realm,lights.glint);
-    const link=stage.querySelector('[data-island="'+realm.id+'"]');
+  const time={value:0},shadowMap=makeShadow();
+  const cities=Object.entries({education,academic,internships,skills,life,contact}).map(([id,draw],i)=>{
+    const room=buildRoom(draw,daylight,time,141+1341*i);
+    const link=stage.querySelector('[data-island="'+id+'"]');
     const node=new T.Group();
-    node.add(root);
+    const shadow=new T.Mesh(new T.PlaneGeometry(10.4,8.32),new T.MeshBasicMaterial({
+      map:shadowMap,transparent:true,depthWrite:false
+    }));
+    shadow.rotation.x=-Math.PI*.5;
+    shadow.position.set(-.06,-.29,.17);
+    node.add(shadow,room.root);
     scene.add(node);
-    node.userData.city=realm.id;
-    const halo=lights.glint(node,0,1.73,-1.16,realm.color,10,.54);
-    const glow=lights.glint(node,0,-.19,2.1,realm.color,4,.33);
-    glow.scale.y=.9;
-    const trail=lights.filament(realm.color,i);
-    return {...realm,node,root,animate,trail,link,halo,glow,focus:0,sign:new V(),door:new V()};
+    room.mesh.userData.city=id;
+    return {...room,id,node,link,shadow,focus:0,sign:new V()};
   });
-  kit.dispose();
-  const pickable=cities.map(c=>c.root);
+  const pickable=cities.map(c=>c.mesh);
   const frame={azimuth:0,elevation:altitude,center:[0,0,0],width:1,height:19};
   const ray=new T.Raycaster(),xy=new T.Vector2(),spot=new V();
   let active=false,visible=true,lost=false,redraw=true,hover=null,focus=null;
-  let width=0,height=0,raf=0,last=0,elapsed=0,trip=null;
+  let width=0,height=0,raf=0,last=0,elapsed=0,trip=null,settle=0;
   function pick(x,y){
     if(trip||!active)return null;
     const r=canvas.getBoundingClientRect();
     xy.set(2*(x-r.left)/width-1,1-2*(y-r.top)/height);
     ray.setFromCamera(xy,camera);
-    for(const hit of ray.intersectObjects(pickable,true)){
-      if(!hit.object.isMesh)continue;
-      let entry=hit.object;
-      while(entry&&!entry.userData.city)entry=entry.parent;
-      if(entry)return entry.userData.city;
+    return ray.intersectObjects(pickable,false)[0]?.object.userData.city??null;
+  }
+  function turnTables(azimuth,elevation,zoom){
+    const delta=elevation-altitude;
+    const shrink=1-Math.max(0,delta)*.55;
+    home.classList.toggle('inspecting',zoom>1.16);
+    for(const city of cities){
+      if(!city.deck)continue;
+      const node=city.node;
+      node.rotation.set(delta,city.yaw-azimuth,0,'XYZ');
+      node.position.copy(city.deck);
+      node.position.y+=city.size*delta*1.9;
+      node.scale.setScalar(city.size*shrink);
+      node.updateMatrixWorld();
     }
-    return null;
   }
   const orbit=createIslandCamera({
+    onOrbit:turnTables,
     THREE:T,camera,canvas,reduced,frame,onPoint:pick,
     onHover:id=>{hover=id;canvas.classList.toggle('is-picking',!!id);refresh();},
     onSelect:id=>cities.find(c=>c.id===id)?.link.click()
@@ -63,27 +87,19 @@ export function setupIslandScene(home,arrive,map){
     const {narrow,h,w,plan}=map.layout(width,height);
     frame.height=h;
     frame.width=w;
-    const hub=lights.hub;
-    hub.position.copy(project(0,narrow?-.84:-1.35,1.4));
-    hub.scale.setScalar(narrow?.64:1);
     cities.forEach((city,i)=>{
       const [px,py,s,yaw]=plan[i];
       const x=(px-.5)*w, y=(.5-py)*h;
       const node=city.node;
-      node.position.copy(project(x,y,-y*(narrow?1.26:1.86)));
+      node.position.copy(project(x,y,-y*(narrow?1.35:1.78)));
+      city.deck=node.position.clone();
+      city.yaw=yaw;
+      city.size=s;
       node.rotation.y=yaw;
       node.scale.setScalar(s);
       node.updateMatrixWorld();
-      city.sign.copy(node.localToWorld(new V(0,-1.37,1.03)));
-      city.door.copy(node.localToWorld(new V(0,.54,1.70)));
-      const bend=(narrow?.57:1.31)*(i%2?-1:1);
-      const c1=hub.position.clone().lerp(city.door,.36);
-      c1.y+=bend;
-      c1.x+=y>0?1.17:-1.12;
-      const c2=city.door.clone().lerp(hub.position,.24);
-      c2.y-=bend*.6;
-      c2.z+=2.18;
-      city.trail.bend(hub.position,c1,c2,city.door);
+      city.sign.copy(node.position);
+      city.sign.y-=2.35*s/Math.cos(altitude);
     });
     orbit.resize(width,height);
     flightCam.aspect=aspect;
@@ -100,8 +116,8 @@ export function setupIslandScene(home,arrive,map){
     }
   }
 
-  // The guide star travels first. Then a perspective camera banks around the
-  // selected tower, lines up with its local doorway, and follows it inside.
+  // A continuous move from the map into an individual diorama. Frame the
+  // whole room first, then ease down to the chosen object inside it.
   function depart(city){
     if(trip || !active)return;
     if(reduced.matches||lost){arrive(city.id);return;}
@@ -109,46 +125,51 @@ export function setupIslandScene(home,arrive,map){
     const center=camera.position.clone().addScaledVector(direction,-45);
     const heading=Math.atan2(direction.x,direction.z);
     const startPitch=Math.asin(direction.y);
-    const turn=Math.atan2(Math.sin(heading-city.node.rotation.y),Math.cos(heading-city.node.rotation.y));
-    const gate=city.door.clone(), balcony=city.node.localToWorld(new V(0,1.73,.48));
-    trip={city,center,heading,startPitch,turn,gate,balcony,span:camera.top*2,
-      start:performance.now(),duration:1660};
+    const pose={position:city.node.position.clone(),pitch:city.node.rotation.x,
+      yaw:city.node.rotation.y,size:city.node.scale.x};
+    const gate=city.aim.clone().applyAxisAngle(new V(0,1,0),city.yaw).multiplyScalar(city.size).add(city.deck);
+    const balcony=city.deck.clone().add(new V(0,1.55*city.size,0));
+    trip={city,pose,center,heading,startPitch,gate,balcony,span:camera.top*2,
+      start:performance.now(),duration:2020};
     home.classList.add('in-flight');
     refresh();
   }
   const target=new V();
   function fly(t){
-    const {heading,turn,startPitch,center,span,gate,balcony,city}=trip;
-    const approach=smoothstep(t,.06,.70);
-    const dive=smoothstep(t,.58,1);
+    const {heading,startPitch,center,span,gate,balcony,city}=trip;
+    const approach=smoothstep(t,0,.575);
+    const dive=smoothstep(t,.624,1);
+    const {pose}=trip;
+    city.node.position.lerpVectors(pose.position,city.deck,approach);
+    city.node.rotation.set(pose.pitch*(1-approach),lerp(pose.yaw,city.yaw,approach),0);
+    city.node.scale.setScalar(lerp(pose.size,city.size,approach));
+    const turn=city.yaw<0?1:-1;
     target.copy(center).lerp(balcony,approach).lerp(gate,dive);
-    const yaw=heading-turn*approach+Math.sin(approach*Math.PI)*.16;
-    const pitch=lerp(startPitch,.18,approach)-dive*.14;
-    // Match the orthographic framing on frame one, then widen the field of view.
-    const close=Math.max(8.2,6.7/flightCam.aspect);
-    const pan=1-smoothstep(t,.0,.43);
-    const distance=45*Math.pow(close/45,approach)*Math.pow(.49/close,dive);
-    const angle=lerp(2*Math.atan(span/90),.74,approach);
-    const extra=pan*185;
-    flightCam.far=distance+extra+95;
+    const yaw=heading*(1-approach)+turn*(.112*Math.sin(Math.PI*approach)-.22*dive);
+    const pitch=lerp(startPitch,.47,approach)+dive*(city.id==='academic'?.15:-.23);
+    const close=Math.max(11.4,11.45/flightCam.aspect)*city.node.scale.x;
+    const distance=45*Math.pow(close/45,approach)*Math.pow(2.22/close,dive);
+    const angle=lerp(2*Math.atan(span/90),.734,approach);
+    // Extend the lens for near-orthographic projection at the start of the move.
+    const extra=(1-smoothstep(t,0,.485))*380;
+    flightCam.far=distance+extra+115;
     flightCam.fov=T.MathUtils.radToDeg(2*Math.atan(Math.tan(angle/2)*distance/(distance+extra)));
     flightCam.position.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch))
       .multiplyScalar(distance+extra).add(target);
     flightCam.lookAt(target);
-    flightCam.rotateZ(.056*Math.sin(approach*Math.PI)*(city.node.position.x>0?-1:1));
+    flightCam.rotateZ(.027*Math.sin(approach*Math.PI)*turn);
     flightCam.updateProjectionMatrix();
-    home.style.setProperty('--arrival',smoothstep(t,.838,.99).toFixed(3));
-    lights.hub.visible=t<.49;
+    home.style.setProperty('--arrival',smoothstep(t,.848,.998).toFixed(3));
     return flightCam;
   }
 
   function stop(){
+    if(trip)orbit.resize(width,height);
     trip=null;
     home.classList.remove('in-flight');
     home.style.removeProperty('--arrival');
-    lights.hub.visible=true;
     for(const c of cities){
-      c.node.visible=c.trail.group.visible=true;
+      c.node.visible=true;
       c.link.classList.remove('lit');
       c.focus=0;
     }
@@ -156,7 +177,7 @@ export function setupIslandScene(home,arrive,map){
     canvas.classList.remove('is-picking');
     refresh();
   }
-  function refresh(){redraw=true;schedule();}
+  function refresh(){redraw=true;settle=performance.now()+1080;schedule();}
   function schedule(){
     if(active&&!lost&&visible&&!document.hidden&&!raf)raf=requestAnimationFrame(render);
   }
@@ -165,39 +186,36 @@ export function setupIslandScene(home,arrive,map){
     if(!active||lost||document.hidden||!width||!height)return;
     const reducedMotion=reduced.matches;
     const dt=last?clamp((now-last)/1000,0,.08):.016;
-    if(!trip&&!redraw&&!reducedMotion && dt<.026){schedule();return;}
+    if(!trip&&!redraw&&!reducedMotion && now>settle && dt<.041){schedule();return;}
     last=now;
     const moved=!trip&&orbit.tick(dt);
     if(moved||redraw||!reducedMotion||trip){
       if(!trip&&(moved||redraw))positionLinks();
       if(!reducedMotion)elapsed+=dt;
-      const time=reducedMotion?0:elapsed;
+      time.value=reducedMotion?0:elapsed;
       const u=trip?clamp((now-trip.start)/trip.duration,0,1):0;
       const selected=trip?.city.id||focus||hover;
-      lights.animate(time);
       for(const city of cities){
         const lit=city.id===selected;
         const focusAmount=city.focus=lerp(city.focus,lit?1:0,reducedMotion?1:1-Math.exp(-dt*8));
-        const k=lit?1:1-smoothstep(u,.22,.53);
-        city.node.visible=city.trail.group.visible=k>.002;
+        const k=lit?1:1-smoothstep(u,.12,.36);
+        city.node.visible=k>.002;
         if(!city.node.visible)continue;
         city.root.scale.setScalar(k);
-        city.root.position.y=reducedMotion?0:(.067*Math.sin(time*1.15+cities.indexOf(city)*1.6)+focusAmount*.13)*(1-smoothstep(u,0,.49));
-        city.animate(time);
-        city.trail.tick(focusAmount,trip&&lit?smoothstep(u,0,.67):-1);
+        city.root.position.y=reducedMotion?0:focusAmount*.12*(1-smoothstep(u,0,.4));
+        city.update(focusAmount);
         city.link.classList.toggle('lit',lit);
-        city.halo.material.opacity=(.47+focusAmount*.47)*k;
-        city.glow.material.opacity=.27+focusAmount*.35;
+        city.shadow.material.opacity=(daylight.value?.47:.85)*k;
       }
       const lens=trip?fly(u):camera;
-      lights.rushTo(lens,trip?.gate,u,trip?.city.color);
       renderer.render(scene,lens);
       stage.classList.add('is-ready');
       reset.hidden=orbit.isOverview()&&document.activeElement!==reset;
       redraw=false;
       if(trip&&(u>=1||reducedMotion)){arrive(trip.city.id);return;}
     }
-    if(!reducedMotion||trip)schedule();
+    // Let the GPU sleep on an untouched overview, especially on phones.
+    if(trip||(!reducedMotion&&(moved||now<settle||hover||focus||home.classList.contains('inspecting'))))schedule();
   }
   function resize(){
     if(!active)return;
@@ -205,7 +223,7 @@ export function setupIslandScene(home,arrive,map){
     if(!w||!h)return;
     if(w!==width||h!==height){
       width=w;height=h;
-      renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.85,Math.sqrt(2850000/(w*h))));
+      renderer.setPixelRatio(Math.min(devicePixelRatio||1,2,Math.sqrt(2350000/(w*h))));
       renderer.setSize(w,h,false);
       arrange();
     }
@@ -219,7 +237,7 @@ export function setupIslandScene(home,arrive,map){
     link.addEventListener('pointerleave',dim);
     link.addEventListener('focus',()=>{
       light();
-      if(link.classList.contains('beyond'))orbit.focus(city.node.position,1.25);
+      if(link.classList.contains('beyond'))orbit.reset();
     });
     link.addEventListener('blur',dim);
     link.addEventListener('click',e=>{
@@ -230,11 +248,11 @@ export function setupIslandScene(home,arrive,map){
   }
   reset.addEventListener('click',()=>{
     orbit.reset();
-    canvas.focus({preventScroll:true});
+    canvas.focus({preventScroll:true});refresh();
     if(reduced.matches){orbit.tick(1/60);positionLinks();reset.hidden=true;}
     refresh();
   });
-  canvas.addEventListener('pointermove',()=>{if(reduced.matches)refresh();});
+  canvas.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')refresh();});
   for(const key of ['wheel','keydown'])canvas.addEventListener(key,refresh);
   document.addEventListener('keydown',e=>{if(trip&&e.key==='Escape')stop();});
   new ResizeObserver(resize).observe(stage);
