@@ -194,7 +194,7 @@ export function setIslandHomeActive(value) {
   active=value;
   if(!active)cancelPreviewFlight();
   if(active&&!loading&&!navigator.connection?.saveData){
-    loading=import('./island-scene.js?v=42.0')
+    loading=import('./island-scene.js?v=42.1')
       .then(({setupIslandScene})=>{
         factory=setupIslandScene;
         activate();

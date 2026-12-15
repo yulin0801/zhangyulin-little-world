@@ -249,16 +249,22 @@ export function setupIslandScene(home,arrive,map){
   }
 
   function stop(){
-    if(trip){trip.city.entry.show(false);orbit.resize(width,height);}
+    const previous=trip;
+    previous?.city.entry.show(false);
     foot.visible=true;
     trip=null;
     home.classList.remove('in-flight');
     home.style.removeProperty('--arrival');
     for(const c of cities){
       c.node.visible=true;
+      c.root.scale.setScalar(1);
+      c.root.position.y=0;
       c.link.classList.remove('lit');
       c.focus=0;
     }
+    // Restore hit geometry synchronously, even if Back is pressed and a
+    // second house is tapped before the first overview frame is drawn.
+    if(previous)orbit.resize(width,height);
     hover=focus=null;
     canvas.classList.remove('is-picking');
     refresh();

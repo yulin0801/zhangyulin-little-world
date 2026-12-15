@@ -8,7 +8,7 @@
     poster.rel='preload';poster.as='image';poster.href='town-map.webp';
     document.head.append(poster);
     if(!navigator.connection?.saveData){
-      for(const src of ['island-home.js?v=42.0','island-scene.js?v=42.0','island-camera.js?v=41.0',
+      for(const src of ['island-home.js?v=42.1','island-scene.js?v=42.1','island-camera.js?v=41.0',
         'town-materials.js?v=42.0','town-library.js','town-college.js?v=42.0','town-street.js?v=42.0','town-studios.js',
         'town-yulin.js','town-facades.js','town-doors.js',
         'vendor/three.module.min.js','vendor/three.core.min.js']){
@@ -125,10 +125,10 @@
 <noscript><p class="noscript">请启用 JavaScript 以切换页面和查看作品图片。</p></noscript><script type="module" async>
   // The rest of the portfolio has its own module tree. Lay out the six
   // links as soon as the small home controller is available.
-  import {setIslandHomeActive} from './island-home.js?v=42.0';
+  import {setIslandHomeActive} from './island-home.js?v=42.1';
   if((!location.hash||location.hash==='#/home'||location.hash==='#/')&&
     !document.querySelector('[data-island]').style.getPropertyValue('--still-width')){
     setIslandHomeActive(true);
   }
 </script>
-<script type="module" src="app-v7.js?v=42.0"></script><script type="module" async src="music-player.js?v=1.4"></script></body></html>
+<script type="module" src="app-v7.js?v=42.1"></script><script type="module" async src="music-player.js?v=1.4"></script></body></html>
