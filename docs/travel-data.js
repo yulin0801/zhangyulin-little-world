@@ -3337,6 +3337,62 @@ export const travelCities = [
             "width": 1192,
             "height": 1800,
             "location": "北京 / 故宫"
+          },
+          {
+            "id": "beijing-26",
+            "thumbnail": "assets/travel/beijing-26-thumb.webp",
+            "large": "assets/travel/beijing-26-large.webp",
+            "width": 1280,
+            "height": 1706,
+            "location": "故宫"
+          },
+          {
+            "id": "beijing-27",
+            "thumbnail": "assets/travel/beijing-27-thumb.webp",
+            "large": "assets/travel/beijing-27-large.webp",
+            "width": 1280,
+            "height": 1706,
+            "location": "故宫"
+          },
+          {
+            "id": "beijing-28",
+            "thumbnail": "assets/travel/beijing-28-thumb.webp",
+            "large": "assets/travel/beijing-28-large.webp",
+            "width": 1280,
+            "height": 1706,
+            "location": "故宫"
+          },
+          {
+            "id": "beijing-29",
+            "thumbnail": "assets/travel/beijing-29-thumb.webp",
+            "large": "assets/travel/beijing-29-large.webp",
+            "width": 1280,
+            "height": 1706,
+            "location": "故宫"
+          },
+          {
+            "id": "beijing-30",
+            "thumbnail": "assets/travel/beijing-30-thumb.webp",
+            "large": "assets/travel/beijing-30-large.webp",
+            "width": 1280,
+            "height": 1706,
+            "location": "故宫"
+          },
+          {
+            "id": "beijing-31",
+            "thumbnail": "assets/travel/beijing-31-thumb.webp",
+            "large": "assets/travel/beijing-31-large.webp",
+            "width": 1280,
+            "height": 1706,
+            "location": "故宫"
+          },
+          {
+            "id": "beijing-32",
+            "thumbnail": "assets/travel/beijing-32-thumb.webp",
+            "large": "assets/travel/beijing-32-large.webp",
+            "width": 1280,
+            "height": 1706,
+            "location": "故宫"
           }
         ]
       },
@@ -3565,6 +3621,331 @@ export const travelCities = [
             "location": "北京 / 奥林匹克森林公园南园"
           }
         ]
+      },
+      {
+        "id": "beijing-tiantan",
+        "name": "天坛",
+        "photos": [
+          {
+            "id": "beijing-24",
+            "thumbnail": "assets/travel/beijing-24-thumb.webp",
+            "large": "assets/travel/beijing-24-large.webp",
+            "width": 1280,
+            "height": 1706,
+            "location": "天坛"
+          }
+        ]
+      },
+      {
+        "id": "beijing-yuanmingyuan",
+        "name": "圆明园",
+        "photos": [
+          {
+            "id": "beijing-23",
+            "thumbnail": "assets/travel/beijing-23-thumb.webp",
+            "large": "assets/travel/beijing-23-large.webp",
+            "width": 1706,
+            "height": 1280,
+            "location": "圆明园"
+          }
+        ]
+      },
+      {
+        "id": "beijing-national-art-museum",
+        "name": "中国美术馆",
+        "photos": [
+          {
+            "id": "beijing-14",
+            "thumbnail": "assets/travel/beijing-14-thumb.webp",
+            "large": "assets/travel/beijing-14-large.webp",
+            "width": 1280,
+            "height": 1706,
+            "location": "中国美术馆"
+          },
+          {
+            "id": "beijing-15",
+            "thumbnail": "assets/travel/beijing-15-thumb.webp",
+            "large": "assets/travel/beijing-15-large.webp",
+            "width": 1280,
+            "height": 1706,
+            "location": "中国美术馆"
+          },
+          {
+            "id": "beijing-16",
+            "thumbnail": "assets/travel/beijing-16-thumb.webp",
+            "large": "assets/travel/beijing-16-large.webp",
+            "width": 1706,
+            "height": 1280,
+            "location": "中国美术馆"
+          },
+          {
+            "id": "beijing-17",
+            "thumbnail": "assets/travel/beijing-17-thumb.webp",
+            "large": "assets/travel/beijing-17-large.webp",
+            "width": 1280,
+            "height": 1706,
+            "location": "中国美术馆"
+          },
+          {
+            "id": "beijing-18",
+            "thumbnail": "assets/travel/beijing-18-thumb.webp",
+            "large": "assets/travel/beijing-18-large.webp",
+            "width": 1280,
+            "height": 1706,
+            "location": "中国美术馆"
+          },
+          {
+            "id": "beijing-19",
+            "thumbnail": "assets/travel/beijing-19-thumb.webp",
+            "large": "assets/travel/beijing-19-large.webp",
+            "width": 1706,
+            "height": 1280,
+            "location": "中国美术馆"
+          },
+          {
+            "id": "beijing-20",
+            "thumbnail": "assets/travel/beijing-20-thumb.webp",
+            "large": "assets/travel/beijing-20-large.webp",
+            "width": 1706,
+            "height": 1280,
+            "location": "中国美术馆"
+          }
+        ]
+      },
+      {
+        "id": "beijing-capital-theatre",
+        "name": "首都剧院",
+        "photos": [
+          {
+            "id": "beijing-33",
+            "thumbnail": "assets/travel/beijing-33-thumb.webp",
+            "large": "assets/travel/beijing-33-large.webp",
+            "width": 1706,
+            "height": 1280,
+            "location": "首都剧院"
+          },
+          {
+            "id": "beijing-34",
+            "thumbnail": "assets/travel/beijing-34-thumb.webp",
+            "large": "assets/travel/beijing-34-large.webp",
+            "width": 1706,
+            "height": 1280,
+            "location": "首都剧院"
+          },
+          {
+            "id": "beijing-35",
+            "thumbnail": "assets/travel/beijing-35-thumb.webp",
+            "large": "assets/travel/beijing-35-large.webp",
+            "width": 1706,
+            "height": 1280,
+            "location": "首都剧院"
+          },
+          {
+            "id": "beijing-36",
+            "thumbnail": "assets/travel/beijing-36-thumb.webp",
+            "large": "assets/travel/beijing-36-large.webp",
+            "width": 1706,
+            "height": 1280,
+            "location": "首都剧院"
+          }
+        ]
+      },
+      {
+        "id": "beijing-798",
+        "name": "798",
+        "photos": [
+          {
+            "id": "beijing-07",
+            "thumbnail": "assets/travel/beijing-07-thumb.webp",
+            "large": "assets/travel/beijing-07-large.webp",
+            "width": 960,
+            "height": 1280,
+            "location": "798"
+          },
+          {
+            "id": "beijing-08",
+            "thumbnail": "assets/travel/beijing-08-thumb.webp",
+            "large": "assets/travel/beijing-08-large.webp",
+            "width": 814,
+            "height": 1800,
+            "location": "798"
+          },
+          {
+            "id": "beijing-09",
+            "thumbnail": "assets/travel/beijing-09-thumb.webp",
+            "large": "assets/travel/beijing-09-large.webp",
+            "width": 1800,
+            "height": 814,
+            "location": "798"
+          }
+        ]
+      },
+      {
+        "id": "beijing-sanlitun",
+        "name": "三里屯",
+        "photos": [
+          {
+            "id": "beijing-10",
+            "thumbnail": "assets/travel/beijing-10-thumb.webp",
+            "large": "assets/travel/beijing-10-large.webp",
+            "width": 1280,
+            "height": 1706,
+            "location": "三里屯"
+          },
+          {
+            "id": "beijing-11",
+            "thumbnail": "assets/travel/beijing-11-thumb.webp",
+            "large": "assets/travel/beijing-11-large.webp",
+            "width": 1242,
+            "height": 1800,
+            "location": "三里屯"
+          },
+          {
+            "id": "beijing-12",
+            "thumbnail": "assets/travel/beijing-12-thumb.webp",
+            "large": "assets/travel/beijing-12-large.webp",
+            "width": 1278,
+            "height": 852,
+            "location": "三里屯"
+          },
+          {
+            "id": "beijing-13",
+            "thumbnail": "assets/travel/beijing-13-thumb.webp",
+            "large": "assets/travel/beijing-13-large.webp",
+            "width": 1280,
+            "height": 852,
+            "location": "三里屯"
+          }
+        ]
+      },
+      {
+        "id": "beijing-bird-nest",
+        "name": "鸟巢",
+        "photos": [
+          {
+            "id": "beijing-37",
+            "thumbnail": "assets/travel/beijing-37-thumb.webp",
+            "large": "assets/travel/beijing-37-large.webp",
+            "width": 1280,
+            "height": 1706,
+            "location": "鸟巢"
+          },
+          {
+            "id": "beijing-38",
+            "thumbnail": "assets/travel/beijing-38-thumb.webp",
+            "large": "assets/travel/beijing-38-large.webp",
+            "width": 1683,
+            "height": 1262,
+            "location": "鸟巢"
+          },
+          {
+            "id": "beijing-39",
+            "thumbnail": "assets/travel/beijing-39-thumb.webp",
+            "large": "assets/travel/beijing-39-large.webp",
+            "width": 1706,
+            "height": 1280,
+            "location": "鸟巢"
+          },
+          {
+            "id": "beijing-40",
+            "thumbnail": "assets/travel/beijing-40-thumb.webp",
+            "large": "assets/travel/beijing-40-large.webp",
+            "width": 1800,
+            "height": 1013,
+            "location": "鸟巢"
+          }
+        ]
+      },
+      {
+        "id": "beijing-70th-anniversary",
+        "name": "70周年校庆",
+        "photos": [
+          {
+            "id": "beijing-01",
+            "thumbnail": "assets/travel/beijing-01-thumb.webp",
+            "large": "assets/travel/beijing-01-large.webp",
+            "width": 1706,
+            "height": 1280,
+            "location": "70周年校庆"
+          },
+          {
+            "id": "beijing-02",
+            "thumbnail": "assets/travel/beijing-02-thumb.webp",
+            "large": "assets/travel/beijing-02-large.webp",
+            "width": 1706,
+            "height": 1280,
+            "location": "70周年校庆"
+          },
+          {
+            "id": "beijing-03",
+            "thumbnail": "assets/travel/beijing-03-thumb.webp",
+            "large": "assets/travel/beijing-03-large.webp",
+            "width": 974,
+            "height": 1800,
+            "location": "70周年校庆"
+          },
+          {
+            "id": "beijing-04",
+            "thumbnail": "assets/travel/beijing-04-thumb.webp",
+            "large": "assets/travel/beijing-04-large.webp",
+            "width": 1001,
+            "height": 1800,
+            "location": "70周年校庆"
+          },
+          {
+            "id": "beijing-05",
+            "thumbnail": "assets/travel/beijing-05-thumb.webp",
+            "large": "assets/travel/beijing-05-large.webp",
+            "width": 702,
+            "height": 1800,
+            "location": "70周年校庆"
+          },
+          {
+            "id": "beijing-06",
+            "thumbnail": "assets/travel/beijing-06-thumb.webp",
+            "large": "assets/travel/beijing-06-large.webp",
+            "width": 867,
+            "height": 1800,
+            "location": "70周年校庆"
+          }
+        ]
+      },
+      {
+        "id": "beijing-military-training",
+        "name": "军训",
+        "photos": [
+          {
+            "id": "beijing-21",
+            "thumbnail": "assets/travel/beijing-21-thumb.webp",
+            "large": "assets/travel/beijing-21-large.webp",
+            "width": 1706,
+            "height": 1280,
+            "location": "军训"
+          },
+          {
+            "id": "beijing-22",
+            "thumbnail": "assets/travel/beijing-22-thumb.webp",
+            "large": "assets/travel/beijing-22-large.webp",
+            "width": 1706,
+            "height": 1280,
+            "location": "军训"
+          }
+        ]
+      },
+      {
+        "id": "beijing-all",
+        "name": "北京",
+        "photos": [
+          {
+            "id": "beijing-25",
+            "thumbnail": "assets/travel/beijing-25-thumb.webp",
+            "large": "assets/travel/beijing-25-large.webp",
+            "width": 1280,
+            "height": 1706,
+            "location": "北京"
+          }
+        ],
+        "showInFilters": false
       }
     ]
   },
@@ -6904,8 +7285,33 @@ export const travelCities = [
             "height": 1350,
             "thumbnail": "assets/travel/destination-10/destination-10-album-01/photo-0308-thumb.webp",
             "location": "西昌"
+          },
+          {
+            "id": "xichang-01",
+            "thumbnail": "assets/travel/xichang-01-thumb.webp",
+            "large": "assets/travel/xichang-01-large.webp",
+            "width": 1663,
+            "height": 1477,
+            "location": "西昌"
+          },
+          {
+            "id": "xichang-02",
+            "thumbnail": "assets/travel/xichang-02-thumb.webp",
+            "large": "assets/travel/xichang-02-large.webp",
+            "width": 1655,
+            "height": 1364,
+            "location": "西昌"
+          },
+          {
+            "id": "xichang-03",
+            "thumbnail": "assets/travel/xichang-03-thumb.webp",
+            "large": "assets/travel/xichang-03-large.webp",
+            "width": 1658,
+            "height": 1225,
+            "location": "西昌"
           }
-        ]
+        ],
+        "showInFilters": false
       }
     ]
   },
