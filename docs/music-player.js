@@ -34,7 +34,7 @@ function mountMusic() {
   player.setAttribute('aria-label', '背景音乐');
   player.innerHTML = `<span class="music-note" aria-hidden="true">♫</span>
     <span class="music-title" data-music-title><span class="music-title-strip"><span class="music-title-text"></span><span class="music-title-repeat" aria-hidden="true"></span></span></span>
-    <button type="button" data-music-toggle aria-label="播放背景音乐"><span class="music-start" aria-hidden="true">轻触播放音乐</span><span class="music-symbol" aria-hidden="true"></span></button>
+    <button type="button" data-music-toggle aria-label="播放背景音乐"><span class="music-symbol" aria-hidden="true"></span></button>
     <button type="button" data-music-next aria-label="下一首背景音乐" title="下一首背景音乐"><span class="music-skip" aria-hidden="true"></span></button>`;
   const title = player.querySelector('[data-music-title]');
   const titleStrip = title.firstElementChild;
@@ -86,10 +86,7 @@ function mountMusic() {
     const action = {error: '重试背景音乐', paused: '播放背景音乐', blocked: '播放背景音乐', foreground: '取消自动恢复背景音乐', loading: '暂停背景音乐', playing: '暂停背景音乐'}[state];
     player.dataset.state = state;
     toggle.setAttribute('aria-label', action);
-    const waiting = '轻触页面即可播放背景音乐。';
-    if (state === 'blocked') toggle.setAttribute('aria-description', waiting);
-    else toggle.removeAttribute('aria-description');
-    toggle.title = state === 'blocked' ? action + '（' + waiting + '）' : action;
+    toggle.title = action;
   }
 
   function suspend() {
@@ -198,12 +195,14 @@ function mountMusic() {
   for (const type of ['pointerdown', 'mousedown', 'pointerup', 'touchend', 'click', 'keydown']) {
     document.addEventListener(type, retryOnGesture, {capture: true, passive: true});
   }
-  // Some in-app browsers finish initializing media after the initial play request.
-  document.addEventListener('WeixinJSBridgeReady', () => {
+  // Some browsers only decide autoplay once the element is connected or
+  // the embedded media player is ready. Keep the same track and controls.
+  function retryAutoplay() {
     if (blocked && audio.paused) play();
-  }, {once: true});
+  }
+  document.addEventListener('WeixinJSBridgeReady', retryAutoplay, {once: true});
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && blocked) play();
+    if (document.visibilityState === 'visible') retryAutoplay();
   });
 
   audio.addEventListener('ended', () => { if (audio.ended) advance(); });
@@ -252,6 +251,7 @@ function mountMusic() {
       host.append(home);
     }
     document.body.append(audio);
+    retryAutoplay();
     placeControls();
     measureTitle();
     const titleSizes = new ResizeObserver(measureTitle);
