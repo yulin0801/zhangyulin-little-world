@@ -285,12 +285,70 @@ for(const root of [view,paperBody]){
 }
 document.getElementById('viewer-close').addEventListener('click',closeViewer);
 viewer.addEventListener('close',()=>{document.body.classList.remove('viewer-open');if(savedFocus?.isConnected)savedFocus.focus({preventScroll:true});});
-function stepViewer(delta){
+function adjacentImage(delta){
  const length=viewerGallery.length;
  const next=viewerIndex+delta;
- viewerIndex=viewerLoop?(next+length)%length:Math.max(0,Math.min(length-1,next));
+ return viewerLoop?(next+length)%length:Math.max(0,Math.min(length-1,next));
+}
+function stepViewer(delta){
+ const next=adjacentImage(delta);
+ if(viewerIndex===next)return;
+ viewerIndex=next;
  updateViewer();
 }
+// Handle one finger only while the picture fits the screen. Zoomed photos
+// keep their native scrolling, and the browser owns pinch-to-zoom.
+let swipe=null;
+const reducedSwipeMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function canSwipe(){
+ return viewer.open&&viewerGallery.length>1&&!viewerScroll.classList.contains('is-zoomed')&&
+  (window.visualViewport?.scale??1)<=1.01;
+}
+function resetSwipe(){
+ swipe=null;
+ viewerImage.style.removeProperty('transform');
+}
+viewer.addEventListener('touchstart',event=>{
+ resetSwipe();
+ if(!canSwipe()||event.touches.length!==1||!viewerScroll.contains(event.target))return;
+ const finger=event.touches[0];
+ swipe={id:finger.identifier,x:finger.clientX,y:finger.clientY,width:viewerScroll.clientWidth};
+},{passive:true});
+viewerScroll.addEventListener('touchmove',event=>{
+ if(!swipe)return;
+ if(event.touches.length!==1||!canSwipe())return resetSwipe();
+ const finger=event.touches[0],dx=finger.clientX-swipe.x,dy=finger.clientY-swipe.y;
+ if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx))return resetSwipe();
+ if(Math.abs(dx)<8&&!swipe.started)return;
+ swipe.started=true;
+ const next=adjacentImage(dx<0?1:-1);
+ // Warm just the requested photo, never the whole album.
+ if(next!==viewerIndex&&!swipe.preload&&!navigator.connection?.saveData){
+  swipe.preload=new Image();
+  swipe.preload.src=viewerGallery[next].src;
+ }
+ if(!reducedSwipeMotion.matches){
+  const shift=dx*(next===viewerIndex ? 0.12 : 0.5);
+  viewerImage.style.transform='translateX('+shift+'px)';
+ }
+},{passive:true});
+viewerScroll.addEventListener('touchend',event=>{
+ if(!swipe)return;
+ const start=swipe, finger=event.changedTouches[0], offset=viewerImage.style.transform;
+ resetSwipe();
+ if(!canSwipe()||event.touches.length||finger?.identifier!==start.id)return;
+ const dx=finger.clientX-start.x,dy=finger.clientY-start.y;
+ const direction=dx<0?1:-1;
+ const change=Math.abs(dx)>=Math.min(64,Math.max(36,start.width*.12))&&
+  Math.abs(dx)>Math.abs(dy)*1.4&&adjacentImage(direction)!==viewerIndex;
+ if(change)stepViewer(direction);
+ if(!reducedSwipeMotion.matches&&(change||offset)){
+  const from=change?'translateX('+(direction*36)+'px)':offset;
+  viewerImage.animate?.([{transform:from},{transform:'none'}],{duration:170,easing:'ease-out'});
+ }
+},{passive:true});
+viewer.addEventListener('touchcancel',resetSwipe);
+viewer.addEventListener('close',resetSwipe);
 document.getElementById('viewer-prev').addEventListener('click',()=>{stepViewer(-1);});
 document.getElementById('viewer-next').addEventListener('click',()=>{stepViewer(1);});
 document.getElementById('viewer-zoom').addEventListener('click',()=>{const zoom=viewerScroll.classList.toggle('is-zoomed');document.getElementById('viewer-zoom').textContent=zoom?'适合屏幕 −':'放大 ＋';document.getElementById('viewer-zoom').setAttribute('aria-label',zoom?'图片适合屏幕':'放大图片');if(zoom)viewerScroll.focus({preventScroll:true});});

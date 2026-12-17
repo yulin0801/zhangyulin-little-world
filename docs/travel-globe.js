@@ -8,29 +8,29 @@ const offsets={海参崴:[105,-200],云南:[-120,105],北京:[-74,-150],台湾:[
 const RAD=Math.PI/180;
 const sphere=land.map(ring=>ring.map(([lng,lat])=>[lng*RAD,lat*RAD]));
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const margin=8,minGap=3;
 
 // Keep each label on its preferred side of the globe, then pack each column
 // vertically. Separate column bounds prevent overlaps across both groups.
 function layoutLabels(items,width,height){
-  const margin=8,middle=width/2,columnGap=12,placed=[];
+  const middle=width/2,placed=[];
   for(const side of [-1,1]){
     const column=items.filter(item=>item.side===side).sort((a,b)=>a.targetY-b.targetY||a.order-b.order);
     if(!column.length)continue;
     const totalHeight=column.reduce((sum,item)=>sum+item.h*2,0);
     const gap=column.length>1?Math.min(8,Math.max(0,(height-margin*2-totalHeight)/(column.length-1))):0;
-    // The current destinations fit at 240×300 and above. On unusually tall
-    // text settings, leave overflow destinations in the always-visible list.
-    let used=0;
-    const fitting=column.filter(item=>{if(used+item.h*2>height-margin*2+1e-6)return false;used+=item.h*2+gap;return true;});
-    fitting.forEach((item,index)=>{
-      const minX=side<0?margin+item.w:middle+columnGap/2+item.w;
-      const maxX=side<0?middle-columnGap/2-item.w:width-margin-item.w;
-      item.lx=clamp(item.targetX,minX,maxX);
-      item.ly=Math.max(clamp(item.targetY,margin+item.h,height-margin-item.h),index?fitting[index-1].ly+fitting[index-1].h+item.h+gap:margin+item.h);
+    column.forEach((item,index)=>{
+      const prev=column[index-1];
+      item.ly=Math.max(item.targetY,prev?prev.ly+prev.h+item.h+gap:margin+item.h);
     });
-    for(let i=fitting.length-1;i>=0;i--){
-      const item=fitting[i],next=fitting[i+1];
+    for(let i=column.length-1;i>=0;i--){
+      const item=column[i],next=column[i+1];
       item.ly=Math.min(item.ly,next?next.ly-next.h-item.h-gap:height-margin-item.h);
+      // Arc both columns around a clear, draggable centre, even on phones.
+      const dy=item.ly*2/height-1;
+      const clearance=Math.min(width*.28,height*.42)*(1-.58*dy*dy);
+      const distance=Math.min(middle-margin-item.w,Math.max(clearance+item.w,side*(item.targetX-middle)));
+      item.lx=middle+side*distance;
       placed.push(item);
     }
   }
@@ -67,7 +67,7 @@ export function mountGlobe(root,cities){
     for(const ring of sphere){const pts=ring.map(([l,p])=>project(l,p));if(!pts.some(p=>p[2]>0))continue;ctx.beginPath();pts.forEach(([x,y,z],i)=>{if(z<0){const norm=Math.hypot(x,y)||1;x/=norm;y/=norm;}const px=cx+x*r,py=cy-y*r;if(!i)ctx.moveTo(px,py);else ctx.lineTo(px,py);});ctx.closePath();ctx.fill();ctx.stroke();}
     ctx.restore();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle='#c69bb44d';ctx.lineWidth=1;ctx.stroke();
     const visibleLabels=[];
-    links.forEach(({el,city,order})=>{
+    links.forEach(({el,city,order,w,h,side})=>{
       const coord=centres[city.name],[x,y,z]=project(coord[0]*RAD,coord[1]*RAD);
       const px=cx+x*r,py=cy-y*r,shown=z>.03&&px>10&&px<width-10&&py>10&&py<height-10;
       // Explicit display also overrides the marker's CSS display:flex when
@@ -75,10 +75,9 @@ export function mountGlobe(root,cities){
       el.hidden=!shown;el.style.display=shown?'flex':'none';
       if(!shown)return;
       const off=offsets[city.name],scale=Math.min(1,width/620);
-      visibleLabels.push({el,order,px,py,side:off[0]<0?-1:1,w:(el.offsetWidth||82)/2,h:(el.offsetHeight||36)/2,targetX:px+off[0]*scale,targetY:py+off[1]*scale});
+      visibleLabels.push({el,order,px,py,side,w,h,targetX:px+off[0]*scale,targetY:py+off[1]*scale});
     });
-    const placed=layoutLabels(visibleLabels,width,height),placedElements=new Set(placed.map(item=>item.el));
-    visibleLabels.forEach(({el})=>{if(!placedElements.has(el)){el.hidden=true;el.style.display='none';}});
+    const placed=layoutLabels(visibleLabels,width,height);
     placed.forEach(({el,px,py,lx,ly,w,side})=>{
       el.style.left=lx+'px';el.style.top=ly+'px';
       ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(lx-side*(w-3),ly);ctx.strokeStyle='#aa688fa6';ctx.lineWidth=.8;ctx.stroke();
@@ -88,7 +87,24 @@ export function mountGlobe(root,cities){
   function frame(t){raf=0;if(dead||!playing||!visible||mq.matches||touched)return;if(!start)start=t;if(t-last>40){lon=108+Math.sin((t-start)/13000)*6;draw();last=t;}raf=requestAnimationFrame(frame);}
   function animate(){if(!raf&&playing&&visible&&!mq.matches&&!touched)raf=requestAnimationFrame(frame);}
   function stop(){touched=true;if(raf)cancelAnimationFrame(raf);raf=0;}
-  function resize(){const b=stage.getBoundingClientRect();width=Math.max(240,b.width);height=Math.max(300,b.height);const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);draw();}
+  function resize(){
+    // Reserve space for every destination, including those temporarily behind
+    // the globe. The stage should never grow or shrink as the visitor drags.
+    const rows={left:0,right:0};
+    for(const {el} of links){el.hidden=false;el.style.display='flex';}
+    for(const link of links){
+      link.side=offsets[link.city.name][0]<0?-1:1;
+      link.w=link.el.offsetWidth/2;
+      link.h=link.el.offsetHeight/2;
+      rows[link.side<0?'left':'right']+=link.h*2+minGap;
+    }
+    stage.style.minHeight=(Math.max(rows.left,rows.right)+2*margin-minGap)+'px';
+    const b=stage.getBoundingClientRect();
+    width=Math.max(240,b.width);height=Math.max(300,b.height);
+    const dpr=Math.min(devicePixelRatio||1,2);
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+    draw();
+  }
   const ro=new ResizeObserver(resize);ro.observe(stage);
   const io=new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting??true;if(visible)animate();else{cancelAnimationFrame(raf);raf=0;}},{threshold:.05});io.observe(root);
   on(canvas,'pointerdown',ev=>{if(ev.button!==0)return;stop();drag={x:ev.clientX,y:ev.clientY,lon,lat};canvas.setPointerCapture(ev.pointerId);canvas.classList.add('is-dragging');});

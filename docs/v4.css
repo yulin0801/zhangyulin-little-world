@@ -6,3 +6,5 @@ html{scroll-behavior:auto;scroll-padding-top:118px}body{min-width:300px}body[dat
 @media(max-width:350px){.hero-copy h1{font-size:39px}.hero-actions .hero-link{font-size:11px;gap:8px}.hero-actions{gap:20px}.hero{min-height:750px;height:750px}.hero-greeting{font-size:11px}.site-header nav{font-size:10px}.email-link{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.page{animation:none}}
 h1[tabindex="-1"]:focus{outline:none}.card-image:not(.video-still)>img{object-fit:contain}.course-grid .card-image{aspect-ratio:16/9}
+
+.viewer-scroll:not(.is-zoomed) { overflow: hidden; touch-action: pan-y pinch-zoom; overscroll-behavior-x: contain; }

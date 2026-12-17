@@ -99,12 +99,15 @@ body.paper-dialog-open { overflow: hidden; }
 }
 .paper-dialog-bar :is(a,button) { min-height: 44px; display: inline-flex; align-items: center; gap: .35rem; padding: .28rem .25rem; border: 0; background: none; font-size: .875rem; color: #ffcfda; }
 .paper-dialog-bar :is(a,button):hover { color: #fff1eb; }
-.paper-dialog-scroll { padding: clamp(.9rem,4vw,2rem); min-height: 0; overflow: auto; overscroll-behavior: contain; }
+/* The sticky toolbar must meet the dialog bar at the scrollport edge.
+   Inset the content instead so a scrolled page cannot peek above it. */
+.paper-dialog-scroll { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+#paper-dialog-body { padding: clamp(.9rem,4vw,2rem); }
 .paper-reader-dialog .detail-heading { margin: .2rem 0 1.15rem; }
 .paper-reader-dialog .detail-heading h2 { margin: .6rem 0 0; color: #fff1eb; font: 400 clamp(1.38rem,3.3vw,2.15rem)/1.32 "Songti SC","STSong","SimSun",serif; overflow-wrap: anywhere; }
 .paper-reader-dialog .detail-heading h2[lang="en"] { font-family: Georgia,serif; }
 .paper-reader-dialog .reader-layout { display: block; }
-.paper-reader-dialog .reader-toolbar { top: -1px; }
+.paper-reader-dialog .reader-toolbar { top: 0; }
 .paper-reader-dialog .reader-pages figure { scroll-margin-top: 5rem; }
 [data-theme="day"] .paper-topics button { background: #fffafd; }
 [data-theme="day"] .paper-topics button[aria-pressed="true"] { background: #efbec9; }
