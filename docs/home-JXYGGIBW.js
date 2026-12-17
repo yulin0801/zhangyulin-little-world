@@ -1,0 +1,1 @@
+import{a as t}from"./part-chunk-PM7DX6IC.js";import"./part-chunk-ZZDJAIWU.js";(!location.hash||location.hash==="#/home"||location.hash==="#/")&&!document.querySelector("[data-island]").style.getPropertyValue("--still-width")&&t(!0);
