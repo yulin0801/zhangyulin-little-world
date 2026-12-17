@@ -76,6 +76,17 @@ body.intro-running .site-music {
   color: inherit;
   cursor: pointer;
 }
+.site-music .music-start { display: none; }
+.site-music[data-state="blocked"] .music-title { display: none; }
+.site-music[data-state="blocked"] [data-music-toggle] {
+  display: inline-flex;
+  width: auto;
+  padding-inline: 4px 7px;
+  gap: 7px;
+  border-radius: 1em;
+  font: inherit;
+}
+.site-music[data-state="blocked"] .music-start { display: inline; }
 .site-music button:hover { background: rgb(128 131 137 / 19%); }
 .site-music button:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
 .site-music .music-symbol, .site-music .music-skip { display: inline-flex; align-items: center; }

@@ -24,13 +24,9 @@ function shuffleCycle(available, previous) {
 function mountMusic() {
   if (document.getElementById('site-music')) return;
 
-  const home = document.querySelector('.site-header .wordmark');
+  let home, content;
   const host = document.createElement('div');
   host.className = 'music-home-group';
-  if (home) {
-    home.before(host);
-    host.append(home);
-  }
   const player = document.createElement('div');
   player.id = 'site-music';
   player.className = 'site-music';
@@ -38,7 +34,7 @@ function mountMusic() {
   player.setAttribute('aria-label', '背景音乐');
   player.innerHTML = `<span class="music-note" aria-hidden="true">♫</span>
     <span class="music-title" data-music-title><span class="music-title-strip"><span class="music-title-text"></span><span class="music-title-repeat" aria-hidden="true"></span></span></span>
-    <button type="button" data-music-toggle aria-label="播放背景音乐"><span class="music-symbol" aria-hidden="true"></span></button>
+    <button type="button" data-music-toggle aria-label="播放背景音乐"><span class="music-start" aria-hidden="true">轻触播放音乐</span><span class="music-symbol" aria-hidden="true"></span></button>
     <button type="button" data-music-next aria-label="下一首背景音乐" title="下一首背景音乐"><span class="music-skip" aria-hidden="true"></span></button>`;
   const title = player.querySelector('[data-music-title]');
   const titleStrip = title.firstElementChild;
@@ -46,7 +42,7 @@ function mountMusic() {
   const titleRepeat = title.querySelector('.music-title-repeat');
   const toggle = player.querySelector('[data-music-toggle]');
   const nextButton = player.querySelector('[data-music-next]');
-  const content = document.getElementById('site-content');
+
 
   // The opening animation temporarily makes #site-content inert. Keep the
   // same controls available above it, then dock them next to the home link.
@@ -56,8 +52,8 @@ function mountMusic() {
     if (player.parentNode !== parent) parent.append(player);
     player.classList.toggle('music-floating', floating);
   }
-  placeControls();
   function measureTitle() {
+    if (!title.isConnected) return;
     const available = title.getBoundingClientRect().width;
     const width = titleText.getBoundingClientRect().width;
     const overflowing = available > 0 && width > available + 0.25;
@@ -66,20 +62,13 @@ function mountMusic() {
       title.style.setProperty('--music-title-duration', ((width + 18) / 22 + 1).toFixed(2) + 's');
     }
   }
-  const titleSizes = new ResizeObserver(measureTitle);
-  titleSizes.observe(title);
-  titleSizes.observe(titleText);
-  const placement = new MutationObserver(placeControls);
-  placement.observe(document.body, {attributes: true, attributeFilter: ['data-view']});
-  if (content) placement.observe(content, {attributes: true, attributeFilter: ['inert']});
-
   const audio = document.createElement('audio');
   audio.id = 'site-bgm-audio';
-  audio.preload = 'none';
+  audio.preload = 'auto';
   audio.muted = false;
   audio.volume = 0.24;
   audio.hidden = true;
-  document.body.append(audio);
+  audio.setAttribute('playsinline', '');
 
   let current = null;
   let queue = [];
@@ -90,6 +79,7 @@ function mountMusic() {
   let hasForeground = false;
   let exhausted = false;
   const failed = new Set();
+  let useAAC = !!audio.canPlayType('audio/mp4; codecs="mp4a.40.2"');
 
   function render() {
     const state = exhausted ? 'error' : !wantsMusic ? 'paused' : hasForeground ? 'foreground' : blocked ? 'blocked' : pending || audio.paused ? 'loading' : 'playing';
@@ -112,6 +102,13 @@ function mountMusic() {
 
   function skipFailed() {
     if (exhausted || !current || failed.has(current)) return;
+    if (useAAC) {
+      useAAC = false;
+      request++;
+      pending = false;
+      if (wantsMusic && !hasForeground) play();
+      return;
+    }
     failed.add(current);
     advance();
   }
@@ -121,7 +118,7 @@ function mountMusic() {
     const attempt = ++request;
     audio.autoplay = true;
     audio.preload = 'auto';
-    const source = new URL('./assets/' + current.file + '.mp3', import.meta.url).href;
+    const source = new URL(useAAC ? './' + current.file + '.m4a' : './assets/' + current.file + '.mp3', document.baseURI).href;
     if (audio.src !== source) audio.src = source;
     blocked = false;
     pending = true;
@@ -160,7 +157,7 @@ function mountMusic() {
     titleRepeat.dataset.copy = current.title;
     title.title = current.title + ' · ' + current.artist;
     measureTitle();
-    for (const animation of titleStrip.getAnimations()) animation.currentTime = 0;
+    if (titleStrip.isConnected) for (const animation of titleStrip.getAnimations()) animation.currentTime = 0;
     render();
     if (wantsMusic && !hasForeground) play();
   }
@@ -201,6 +198,10 @@ function mountMusic() {
   for (const type of ['pointerdown', 'mousedown', 'pointerup', 'touchend', 'click', 'keydown']) {
     document.addEventListener(type, retryOnGesture, {capture: true, passive: true});
   }
+  // Some in-app browsers finish initializing media after the initial play request.
+  document.addEventListener('WeixinJSBridgeReady', () => {
+    if (blocked && audio.paused) play();
+  }, {once: true});
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && blocked) play();
   });
@@ -239,20 +240,47 @@ function mountMusic() {
       if (event.target instanceof HTMLMediaElement && event.target !== audio) checkForeground();
     }, true);
   }
-  const routedView = document.getElementById('page-view');
-  if (routedView) {
-    new MutationObserver(records => {
-      for (const record of records) {
-        for (const node of record.removedNodes) {
-          if (!(node instanceof Element) || node.isConnected) continue;
-          const media = node.matches('audio, video') ? [node] : node.querySelectorAll('audio, video');
-          for (const item of media) if (!item.paused) item.pause();
-        }
-      }
-      checkForeground();
-    }).observe(routedView, {childList: true});
-  }
+  // This script runs first, in <head>. Start a single track immediately,
+  // without waiting for the DOM, styles, intro or scene modules.
   advance();
+
+  function attachPlayer() {
+    home = document.querySelector('.site-header .wordmark');
+    content = document.getElementById('site-content');
+    if (home) {
+      home.before(host);
+      host.append(home);
+    }
+    document.body.append(audio);
+    placeControls();
+    measureTitle();
+    const titleSizes = new ResizeObserver(measureTitle);
+    titleSizes.observe(title);
+    titleSizes.observe(titleText);
+    const placement = new MutationObserver(placeControls);
+    placement.observe(document.body, {attributes: true, attributeFilter: ['data-view']});
+    if (content) placement.observe(content, {attributes: true, attributeFilter: ['inert']});
+
+    const routedView = document.getElementById('page-view');
+    if (routedView) {
+      new MutationObserver(records => {
+        for (const record of records) {
+          for (const node of record.removedNodes) {
+            if (!(node instanceof Element) || node.isConnected) continue;
+            const media = node.matches('audio, video') ? [node] : node.querySelectorAll('audio, video');
+            for (const item of media) if (!item.paused) item.pause();
+          }
+        }
+        checkForeground();
+      }).observe(routedView, {childList: true});
+    }
+  }
+  if (document.readyState === 'loading') {
+    // 'interactive' precedes deferred modules and DOMContentLoaded.
+    document.addEventListener('readystatechange', attachPlayer, {once: true});
+  } else {
+    attachPlayer();
+  }
 }
 
 mountMusic();

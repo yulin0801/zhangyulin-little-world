@@ -183,6 +183,12 @@ html[data-theme="day"] .campus-page {
 }
 .campus-figure { grid-column: span 2; margin: 0; min-width: 0; }
 .campus-figure:nth-child(-n+2) { grid-column: span 3; }
+/* Two landscape photos above the four vertical photo strips. */
+@media (min-width: 701px) {
+  .campus-gallery--anniversary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .campus-gallery--anniversary .campus-figure { grid-column: span 1; }
+  .campus-gallery--anniversary .campus-figure:nth-child(-n+2) { grid-column: span 2; }
+}
 .campus-photo {
   display: block;
   position: relative;

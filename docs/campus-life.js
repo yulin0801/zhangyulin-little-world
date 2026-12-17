@@ -24,7 +24,35 @@ const swimActivity = {
   })
 };
 
-export const campusActivities = [swimActivity, ...campusConferences];
+function campusPhoto(number, width, height, alt) {
+  const file = 'assets/travel/beijing-' + number;
+  return {src: file + '-large.webp', thumb: file + '-thumb.webp', width, height, alt};
+}
+
+const anniversary = {
+  id: '70th-anniversary',
+  title: '70周年校庆',
+  photos: [
+    campusPhoto('01', 1706, 1280, '中国传媒大学70周年校庆舞台'),
+    campusPhoto('02', 1706, 1280, '校庆舞台上的大合影'),
+    campusPhoto('03', 974, 1800, '校庆合影三连拍'),
+    campusPhoto('04', 1001, 1800, '校庆会场里的合照'),
+    campusPhoto('05', 702, 1800, '校庆典礼和舞台演出'),
+    campusPhoto('06', 867, 1800, '手持小旗在校庆现场留影')
+  ]
+};
+
+const militaryTraining = {
+  id: 'military-training',
+  title: '军训',
+  photos: [
+    campusPhoto('21', 1706, 1280, '穿着迷彩服在宿舍合影'),
+    campusPhoto('22', 1706, 1280, '军训期间的夜间合照')
+  ]
+};
+
+const photoAlbums = [swimActivity, anniversary, militaryTraining];
+export const campusActivities = [...photoAlbums, ...campusConferences];
 
 const latestConference = campusConferences[0];
 const conferenceGroup = {
@@ -59,13 +87,14 @@ function dateAndCount(activity) {
   if (activity.summary) return `<span class="campus-meta">${escapeHtml(activity.summary)}</span>`;
   if (activity.isGroup) return `<span class="campus-meta">${activity.groupCount} 场会议</span>`;
   const date = activity.date;
-  const displayDate = activity.dateLabel ?? date.replaceAll('-', '.');
+  const displayDate = activity.dateLabel ?? date?.replaceAll('-', '.');
+  const time = date ? `<time datetime="${escapeHtml(date)}">${escapeHtml(displayDate)}</time>` : '';
   const materialCount = activity.photos.filter(photo => photo.isMaterial).length;
   const items = [`${activity.photos.length - materialCount} 张照片`];
   if (materialCount) items.push(`${materialCount} 份图文材料`);
   if (activity.documents?.length) items.push(`${activity.documents.length} 份 PDF`);
   const location = activity.location ? `<span>${escapeHtml(activity.location)}</span>` : '';
-  return `<span class="campus-meta"><time datetime="${escapeHtml(date)}">${escapeHtml(displayDate)}</time>${location}<span>${items.join(' · ')}</span></span>`;
+  return `<span class="campus-meta">${time}${location}<span>${items.join(' · ')}</span></span>`;
 }
 
 function wrap(index, length) {
@@ -266,7 +295,7 @@ function indexPage() {
   return `<section class="page campus-page">
     <a class="back-link" href="#/life">← 返回生活足迹</a>
     <header class="campus-heading"><h1 tabindex="-1">校园生活</h1></header>
-    <div class="campus-albums">${[swimActivity, conferenceGroup, theatreActivity, volunteerGroup].map(activityLink).join('')}</div>
+    <div class="campus-albums">${[...photoAlbums, conferenceGroup, theatreActivity, volunteerGroup].map(activityLink).join('')}</div>
   </section>`;
 }
 
@@ -300,7 +329,7 @@ function activityPage(activity) {
     <a class="back-link" href="${isConference ? campusRoot + '/conferences' : campusRoot}">← 返回${isConference ? '参加会议' : '校园生活'}</a>
     <header class="campus-heading">${activityTitle(activity, 'h1')}${dateAndCount(activity)}</header>
     ${isConference ? '<h2 class="campus-meeting-heading">会议现场</h2>' : ''}
-    <div class="campus-gallery">${scenes.join('')}</div>
+    <div class="campus-gallery${activity === anniversary ? ' campus-gallery--anniversary' : ''}">${scenes.join('')}</div>
     ${materials.length ? `<section class="campus-meeting-materials"><h2 class="campus-meeting-heading">评审与录用材料</h2><div class="campus-gallery">${materials.join('')}</div></section>` : ''}
     ${activity.documents?.length ? `<section class="campus-meeting-documents"><h2 class="campus-meeting-heading">论文原文</h2>${activity.documents.map(doc => `<a class="campus-open" href="${escapeHtml(doc.href)}" target="_blank" rel="noopener">打开${escapeHtml(doc.title)}（PDF，${doc.pages} 页）<span aria-hidden="true">↗</span></a>`).join('')}</section>` : ''}
   </section>`;
